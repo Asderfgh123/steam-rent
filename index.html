@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SteamRent — Аренда Steam аккаунтов</title>
+
+  <!-- Шрифт Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #070709;
+      color: #fafafa;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Анимированный звёздный фон */
+    #starfield {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Карточка игры в стиле SupplyMe */
+    .game-card {
+      position: relative;
+      background-color: #0e0e11;
+      border: 1px solid #1f1f25;
+      border-radius: 16px;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      overflow: hidden;
+    }
+
+    .game-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(255, 255, 255, 0.045),
+        transparent 55%
+      );
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .game-card:hover::before {
+      opacity: 1;
+    }
+
+    .game-card:hover {
+      border-color: #32323d;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.88);
+    }
+
+    .game-card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Плавный сдвиг стрелки на кнопке */
+    .cta-btn .arrow-icon {
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+    }
+    .cta-btn:hover .arrow-icon {
+      transform: translateX(4px);
+      color: #ffffff;
+    }
+
+    /* Скрытие скроллбара у категорий на мобильных */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Кастомный скроллбар страницы */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070709;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #23232a;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #383844;
+    }
+
+    /* Анимация модалки */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-fade-in { animation: fadeIn 0.18s ease forwards; }
+    .animate-scale-in { animation: scaleIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-white/20 selection:text-white">
+  <!-- Звёздный фон -->
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <!-- ==================== ШАПКА (HEADER) ==================== -->
+  <header class="sticky top-0 z-40 w-full bg-[#070709]/80 backdrop-blur-md border-b border-[#1f1f25]">
+    <div class="max-w-[1220px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Логотип -->
+      <a href="#catalog" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-8 h-8 rounded-lg bg-[#141418] border border-[#27272f] flex items-center justify-center shadow-[0_0_16px_rgba(255,255,255,0.07)] group-hover:border-[#3e3e4a] transition-colors">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M13 2L4.5 13.5H11.5L10.5 22L19.5 10.5H12.5L13 2Z" fill="white"/>
+          </svg>
+        </div>
+        <span id="headerBrandName" class="text-[17px] font-bold tracking-tight text-white">SteamRent</span>
+      </a>
+
+      <!-- Навигация (Desktop) -->
+      <nav class="hidden md:flex items-center gap-7 text-[14px] font-medium text-[#a1a1aa]">
+        <a href="#catalog" class="text-white transition-colors">Каталог</a>
+        <button type="button" onclick="openModal('howToRentModal')" class="hover:text-white transition-colors">Как арендовать</button>
+        <a id="navSupportLink" href="https://funpay.com/users/15978460/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Поддержка</a>
+      </nav>
+
+      <!-- Правая часть: Валюта + Белая кнопка FunPay + Мобильное меню -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Переключатель валют -->
+        <div class="relative">
+          <button
+            type="button"
+            id="currencyBtn"
+            onclick="toggleCurrencyMenu()"
+            class="h-9 px-2.5 rounded-lg text-[13px] font-medium text-zinc-300 hover:text-white hover:bg-white/[0.06] border border-transparent hover:border-[#27272f] transition-colors flex items-center gap-1.5"
+            aria-label="Выбрать валюту"
+          >
+            <span id="currentCurrencyLabel">RUB</span>
+            <svg class="w-3.5 h-3.5 text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div
+            id="currencyMenu"
+            class="hidden absolute right-0 mt-2 w-28 rounded-xl bg-[#0e0e11] border border-[#27272f] shadow-2xl py-1.5 z-50"
+          >
+            <button type="button" onclick="setCurrency('RUB')" class="w-full px-3 py-1.5 text-left text-[13px] text-zinc-300 hover:bg-white/[0.07] hover:text-white flex items-center justify-between">
+              <span>RUB</span><span class="text-[11px] text-zinc-500">₽</span>
+            </button>
+            <button type="button" onclick="setCurrency('USD')" class="w-full px-3 py-1.5 text-left text-[13px] text-zinc-300 hover:bg-white/[0.07] hover:text-white flex items-center justify-between">
+              <span>USD</span><span class="text-[11px] text-zinc-500">$</span>
+            </button>
+            <button type="button" onclick="setCurrency('USDT')" class="w-full px-3 py-1.5 text-left text-[13px] text-zinc-300 hover:bg-white/[0.07] hover:text-white flex items-center justify-between">
+              <span>USDT</span><span class="text-[11px] text-zinc-500">₮</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Главная белая кнопка FunPay -->
+        <a
+          id="headerFunpayBtn"
+          href="https://funpay.com/users/15978460/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="h-9 px-3.5 sm:px-4 rounded-xl bg-white text-[#070709] text-[13px] font-semibold hover:bg-zinc-200 hover:shadow-[0_0_20px_rgba(255,255,255,0.2)] transition-all flex items-center gap-2 shrink-0"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span>FunPay</span>
+        </a>
+
+        <!-- Кнопка мобильного меню -->
+        <button
+          type="button"
+          onclick="toggleMobileMenu()"
+          class="md:hidden h-9 w-9 rounded-lg text-zinc-300 hover:text-white hover:bg-white/[0.06] flex items-center justify-center"
+          aria-label="Меню"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="8" x2="20" y2="8"/>
+            <line x1="4" y1="16" x2="20" y2="16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Мобильное меню -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-[#1f1f25] bg-[#0b0b0e]/95 backdrop-blur-xl px-4 py-3 space-y-1">
+      <a href="#catalog" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-white bg-white/[0.06]">Каталог</a>
+      <button type="button" onclick="toggleMobileMenu(); openModal('howToRentModal')" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-[#a1a1aa] hover:bg-white/[0.05] hover:text-white">Как арендовать</button>
+      <a id="mobileSupportLink" href="https://funpay.com/users/15978460/" target="_blank" rel="noopener noreferrer" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-[#a1a1aa] hover:bg-white/[0.05] hover:text-white">Поддержка (FunPay) ↗</a>
+    </div>
+  </header>
+
+  <!-- ==================== ОСНОВНОЙ КОНТЕНТ ==================== -->
+  <main id="catalog" class="relative z-10 flex-1 w-full max-w-[1220px] mx-auto px-4 sm:px-6 pt-7 pb-20">
+    <!-- Панель управления каталогом (Toolbar) -->
+    <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 mb-4">
+      <!-- Левая группа -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1">
+        <!-- Поиск -->
+        <div class="relative flex-1 max-w-full sm:max-w-[300px]">
+          <svg class="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Игра или категория..."
+            class="w-full h-10 pl-10 pr-9 rounded-xl bg-[#0e0e11] border border-[#1f1f25] text-[13.5px] text-white placeholder-[#71717a] focus:outline-none focus:border-[#3a3a46] transition-colors"
+          />
+          <kbd class="hidden sm:inline-flex items-center justify-center w-5 h-5 text-[11px] font-medium text-zinc-500 bg-white/[0.04] border border-[#27272f] rounded-md absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">/</kbd>
+        </div>
+
+        <!-- Сортировка -->
+        <div class="relative">
+          <select
+            id="sortSelect"
+            class="w-full sm:w-auto h-10 pl-3.5 pr-9 rounded-xl bg-[#0e0e11] border border-[#1f1f25] text-[13.5px] text-zinc-200 focus:outline-none focus:border-[#3a3a46] appearance-none cursor-pointer transition-colors"
+          >
+            <option value="default">По умолчанию</option>
+            <option value="price_asc">Сначала дешевле</option>
+            <option value="price_desc">Сначала дороже</option>
+            <option value="alpha">По алфавиту</option>
+          </select>
+          <svg class="w-4 h-4 text-zinc-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <!-- Переключатель вида: Карточки | Список -->
+        <div class="inline-flex h-10 p-1 rounded-xl bg-[#0e0e11] border border-[#1f1f25] self-start sm:self-auto">
+          <button
+            type="button"
+            id="viewGridBtn"
+            onclick="setViewMode('grid')"
+            class="px-3.5 rounded-lg text-[13px] font-medium transition-all bg-white/[0.12] text-white"
+          >
+            Карточки
+          </button>
+          <button
+            type="button"
+            id="viewListBtn"
+            onclick="setViewMode('list')"
+            class="px-3.5 rounded-lg text-[13px] font-medium transition-all text-[#a1a1aa] hover:text-white"
+          >
+            Список
+          </button>
+        </div>
+      </div>
+
+      <!-- Правая группа: Счётчик + В наличии -->
+      <div class="flex items-center justify-between sm:justify-end gap-5 text-[13px]">
+        <span class="text-[#a1a1aa] tabular-nums">
+          Игр: <strong id="gamesCount" class="text-white font-medium">6</strong>
+        </span>
+
+        <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+          <input id="availableOnlyToggle" type="checkbox" class="sr-only peer" />
+          <div class="relative w-9 h-5 bg-[#27272e] rounded-full peer peer-checked:bg-[#22c55e] transition-colors after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:w-4 after:h-4 after:bg-white after:rounded-full after:transition-transform peer-checked:after:translate-x-4"></div>
+          <span class="text-zinc-200 font-medium">В наличии</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Фильтр категорий -->
+    <section id="categoryPills" class="flex items-center gap-2 overflow-x-auto pb-2 mb-5 no-scrollbar">
+      <!-- Рендерятся из JS -->
+    </section>
+
+    <!-- Подпись секции -->
+    <div class="mb-4">
+      <p class="text-[13px] font-medium text-[#71717a] tracking-wide">Аккаунты с играми Steam</p>
+    </div>
+
+    <!-- Сетка / Список игр -->
+    <section id="catalogContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Карточки рендерятся динамически -->
+    </section>
+
+    <!-- Пустое состояние -->
+    <div id="emptyState" class="hidden py-20 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-[#0e0e11] border border-[#1f1f25] mx-auto mb-4 flex items-center justify-center text-zinc-500">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </div>
+      <p class="text-zinc-200 font-medium mb-1">Игры не найдены</p>
+      <p class="text-sm text-[#a1a1aa] mb-4">Попробуйте изменить запрос или сбросить фильтры</p>
+      <button type="button" onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-medium text-white transition-colors">
+        Сбросить фильтры
+      </button>
+    </div>
+  </main>
+
+  <!-- ==================== ФУТЕР ==================== -->
+  <footer class="relative z-10 border-t border-[#1f1f25] py-6 text-[12.5px] text-[#a1a1aa]">
+    <div class="max-w-[1220px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p>© <span id="footerYear">2026</span> <span id="footerBrandName">SteamRent</span>. Безопасная сделка через гаранта FunPay.</p>
+      <div class="flex items-center gap-5">
+        <button type="button" onclick="openModal('howToRentModal')" class="hover:text-white transition-colors">Как арендовать</button>
+        <a id="footerFunpayLink" href="https://funpay.com/users/15978460/" target="_blank" rel="noopener noreferrer" class="text-white hover:underline transition-colors">Профиль на FunPay ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== МОДАЛКА "КАК АРЕНДОВАТЬ" ==================== -->
+  <div id="howToRentModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-black/75 backdrop-blur-sm animate-fade-in" onclick="closeModal('howToRentModal')"></div>
+    <div class="relative w-full max-w-md rounded-2xl bg-[#0e0e11] border border-[#27272f] p-6 shadow-2xl animate-scale-in">
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="text-lg font-bold text-white">Как арендовать через FunPay</h2>
+        <button type="button" onclick="closeModal('howToRentModal')" class="p-1.5 rounded-lg text-zinc-500 hover:text-white hover:bg-white/[0.06]">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="space-y-3 mb-5">
+        <div class="flex gap-3.5 p-3.5 rounded-xl bg-[#151519] border border-[#23232a]">
+          <div class="w-7 h-7 rounded-lg bg-white text-[#070709] font-bold text-xs flex items-center justify-center shrink-0">1</div>
+          <div>
+            <h3 class="text-sm font-semibold text-white">Выберите игру в каталоге</h3>
+            <p class="text-xs text-[#a1a1aa] mt-0.5">Нажмите «Выбрать тариф →» на карточке нужной игры — откроется мой профиль на FunPay.</p>
+          </div>
+        </div>
+        <div class="flex gap-3.5 p-3.5 rounded-xl bg-[#151519] border border-[#23232a]">
+          <div class="w-7 h-7 rounded-lg bg-white text-[#070709] font-bold text-xs flex items-center justify-center shrink-0">2</div>
+          <div>
+            <h3 class="text-sm font-semibold text-white">Оплатите нужное количество часов</h3>
+            <p class="text-xs text-[#a1a1aa] mt-0.5">Все сделки защищены гарантией FunPay — оплата безопасна и моментальна.</p>
+          </div>
+        </div>
+        <div class="flex gap-3.5 p-3.5 rounded-xl bg-[#151519] border border-[#23232a]">
+          <div class="w-7 h-7 rounded-lg bg-white text-[#070709] font-bold text-xs flex items-center justify-center shrink-0">3</div>
+          <div>
+            <h3 class="text-sm font-semibold text-white">Получите данные и играйте</h3>
+            <p class="text-xs text-[#a1a1aa] mt-0.5">Автовыдача 24/7 сразу отправит логин, пароль и код Steam Guard в чат заказа.</p>
+          </div>
+        </div>
+      </div>
+
+      <a
+        id="modalFunpayBtn"
+        href="https://funpay.com/users/15978460/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="w-full py-2.5 px-4 rounded-xl bg-white text-[#070709] hover:bg-zinc-200 text-sm font-semibold transition-colors flex items-center justify-center gap-2"
+      >
+        <span>Перейти на FunPay</span>
+        <span>↗</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- ==================== КОНФИГ И ЛОГИКА ==================== -->
+  <script>
+    // =========================================================================
+    // 1. ОСНОВНЫЕ НАСТРОЙКИ САЙТА
+    // Все кнопки на сайте ведут на FUNPAY_URL, если у конкретной игры не указана своя ссылка.
+    // =========================================================================
+    const FUNPAY_URL = "https://funpay.com/users/15978460/";
+
+    const SITE_CONFIG = {
+      siteName: "SteamRent",
+      funpayProfileUrl: FUNPAY_URL,
+      currencies: {
+        RUB: { label: "RUB", symbol: "₽", rate: 1, decimals: 2 },
+        USD: { label: "USD", symbol: "$", rate: 1 / 96, decimals: 2 },
+        USDT: { label: "USDT", symbol: "USDT", rate: 1 / 96, decimals: 2 },
+      },
+    };
+
+    // Список категорий в фильтре под поиском
+    const CATEGORIES = [
+      "Все игры",
+      "Автовыдача",
+      "Онлайн",
+      "Сюжетные",
+      "Песочница / Кооп",
+    ];
+
+    // =========================================================================
+    // 2. КАТАЛОГ ИГР (можешь за 5 секунд добавить новую игру или поменять цену)
+    // - priceRub: цена в рублях
+    // - funpayUrl: оставь пустым "", чтобы ссылка вела на общий FUNPAY_URL,
+    //              либо вставь прямую ссылку на конкретный лот FunPay.
+    // =========================================================================
+    const GAMES_DATA = [
+      {
+        id: "terraria",
+        name: "Terraria",
+        priceRub: 1.02,
+        priceNote: "От 1 часа",
+        inStock: true,
+        tags: ["От 1 часа", "Steam", "Аренда"],
+        categories: ["Песочница / Кооп"],
+        funpayUrl: "",
+        iconStyle: "background: linear-gradient(135deg, #10b981 0%, #047857 100%); box-shadow: 0 4px 16px -4px rgba(16,185,129,0.45);",
+        iconSvg: `<svg viewBox="0 0 24 24" class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L6.5 11H10L7.5 16H16.5L14 11H17.5L12 3Z"/><path d="M12 16V21"/></svg>`,
+      },
+      {
+        id: "burglin-gnomes",
+        name: "Burglin' Gnomes",
+        priceRub: 1.19,
+        priceNote: "От 1 часа",
+        inStock: true,
+        tags: ["Автовыдача", "Онлайн", "От 1 часа", "Steam"],
+        categories: ["Автовыдача", "Онлайн", "Песочница / Кооп"],
+        funpayUrl: "",
+        iconStyle: "background: linear-gradient(135deg, #a3e635 0%, #7c3aed 100%); box-shadow: 0 4px 16px -4px rgba(124,58,237,0.45);",
+        iconSvg: `<svg viewBox="0 0 24 24" class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L6 15H18L12 3Z"/><path d="M5 15C5 18 8 20 12 20C16 20 19 18 19 15"/></svg>`,
+      },
+      {
+        id: "meccha-chameleon",
+        name: "MECCHA CHAMELEON",
+        priceRub: 0.85,
+        priceNote: "Цена за 1 час",
+        inStock: true,
+        tags: ["Автовыдача 24/7", "1 час", "Steam"],
+        categories: ["Автовыдача"],
+        funpayUrl: "",
+        iconStyle: "background: linear-gradient(135deg, #22c55e 0%, #0f766e 100%); box-shadow: 0 4px 16px -4px rgba(34,197,94,0.45);",
+        iconSvg: `<svg viewBox="0 0 24 24" class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.8-6 10-6 10 6 10 6-3.8 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.8"/><path d="M12 9.2V14.8"/></svg>`,
+      },
+      {
+        id: "detroit-become-human",
+        name: "DETROIT: BECOME HUMAN",
+        priceRub: 1.10,
+        priceNote: "Цена за 1 час",
+        inStock: true,
+        tags: ["Автовыдача", "От 1 часа", "Сюжет", "Steam"],
+        categories: ["Автовыдача", "Сюжетные"],
+        funpayUrl: "",
+        iconStyle: "background: linear-gradient(135deg, #38bdf8 0%, #1d4ed8 100%); box-shadow: 0 4px 16px -4px rgba(56,189,248,0.45);",
+        iconSvg: `<svg viewBox="0 0 24 24" class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.5"/><polygon points="12 8.2 15.5 14.5 8.5 14.5"/></svg>`,
+      },
+      {
+        id: "minecraft-dungeons-2",
+        name: "Minecraft Dungeons II",
+        priceRub: 2.50,
+        priceNote: "Цена за 1 час",
+        inStock: true,
+        tags: ["Автовыдача", "Онлайн", "1 час", "Steam"],
+        categories: ["Автовыдача", "Онлайн", "Песочница / Кооп"],
+        funpayUrl: "",
+        iconStyle: "background: linear-gradient(135deg, #10b981 0%, #eab308 100%); box-shadow: 0 4px 16px -4px rgba(234,179,8,0.4);",
+        iconSvg: `<svg viewBox="0 0 24 24" class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z"/><path d="M12 12L20 7.5M12 12V21M12 12L4 7.5"/></svg>`,
+      },
+      {
+        id: "peak",
+        name: "PEAK",
+        priceRub: 0.71,
+        priceNote: "От 1 часа",
+        inStock: true,
+        tags: ["Автовыдача", "От 1 часа", "Steam"],
+        categories: ["Автовыдача", "Песочница / Кооп"],
+        funpayUrl: "",
+        iconStyle: "background: linear-gradient(135deg, #67e8f9 0%, #2563eb 100%); box-shadow: 0 4px 16px -4px rgba(103,232,249,0.45);",
+        iconSvg: `<svg viewBox="0 0 24 24" class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19L10.5 6L15 13.5L17.5 10L21 19H3Z"/><path d="M8.5 9.5L10.5 11L12.5 9.5"/></svg>`,
+      },
+    ];
+
+    // =========================================================================
+    // 3. СОСТОЯНИЕ ПРИЛОЖЕНИЯ
+    // =========================================================================
+    const state = {
+      currency: "RUB",
+      search: "",
+      sort: "default",
+      viewMode: "grid", // "grid" | "list"
+      onlyAvailable: false,
+      category: "Все игры",
+    };
+
+    // =========================================================================
+    // 4. ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+    // =========================================================================
+    function formatPrice(rubAmount) {
+      const cfg = SITE_CONFIG.currencies[state.currency];
+      const converted = rubAmount * cfg.rate;
+      const formatted = converted.toFixed(cfg.decimals);
+      return `${formatted} ${cfg.symbol}`;
+    }
+
+    function getTargetUrl(game) {
+      return game.funpayUrl && game.funpayUrl.trim() !== ""
+        ? game.funpayUrl
+        : SITE_CONFIG.funpayProfileUrl;
+    }
+
+    function renderStatusBadge(inStock) {
+      if (inStock) {
+        return `<span class="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#22c55e] shrink-0">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#22c55e] shadow-[0_0_8px_#22c55e]"></span>
+          В наличии
+        </span>`;
+      }
+      return `<span class="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#eab308] shrink-0">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#eab308] shadow-[0_0_8px_#eab308]"></span>
+        Нет в наличии
+      </span>`;
+    }
+
+    // =========================================================================
+    // 5. РЕНДЕР КАТЕГОРИЙ И КАТАЛОГА
+    // =========================================================================
+    function renderCategories() {
+      const container = document.getElementById("categoryPills");
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const active = state.category === cat;
+        return `
+          <button
+            type="button"
+            onclick="setCategory('${cat}')"
+            class="px-3.5 py-1.5 rounded-xl text-[13px] font-medium whitespace-nowrap transition-all border ${
+              active
+                ? "bg-white text-[#070709] border-white"
+                : "bg-[#0e0e11] text-[#a1a1aa] border-[#1f1f25] hover:text-white hover:border-[#32323d]"
+            }"
+          >${cat}</button>
+        `;
+      }).join("");
+    }
+
+    function getFilteredGames() {
+      const q = state.search.trim().toLowerCase();
+      let list = GAMES_DATA.filter((game) => {
+        if (state.onlyAvailable && !game.inStock) return false;
+        if (state.category !== "Все игры" && !game.categories.includes(state.category)) return false;
+        if (!q) return true;
+        return (
+          game.name.toLowerCase().includes(q) ||
+          game.tags.some((t) => t.toLowerCase().includes(q)) ||
+          game.categories.some((c) => c.toLowerCase().includes(q))
+        );
+      });
+
+      if (state.sort === "price_asc") {
+        list.sort((a, b) => a.priceRub - b.priceRub);
+      } else if (state.sort === "price_desc") {
+        list.sort((a, b) => b.priceRub - a.priceRub);
+      } else if (state.sort === "alpha") {
+        list.sort((a, b) => a.name.localeCompare(b.name, "ru"));
+      }
+      return list;
+    }
+
+    function renderCatalog() {
+      const container = document.getElementById("catalogContainer");
+      const emptyState = document.getElementById("emptyState");
+      const items = getFilteredGames();
+
+      document.getElementById("gamesCount").textContent = items.length;
+
+      if (items.length === 0) {
+        container.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+      emptyState.classList.add("hidden");
+
+      if (state.viewMode === "grid") {
+        container.className = "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5";
+        container.innerHTML = items.map(renderGridCard).join("");
+      } else {
+        container.className = "flex flex-col gap-3";
+        container.innerHTML = items.map(renderListRow).join("");
+      }
+
+      attachHoverGlow();
+    }
+
+    function renderGridCard(game) {
+      const url = getTargetUrl(game);
+      const tagsHtml = game.tags
+        .map(
+          (tag) =>
+            `<span class="px-2.5 py-1 rounded-[6px] bg-[#17171c] border border-[#26262e] text-[11.5px] font-medium text-zinc-300">${tag}</span>`
+        )
+        .join("");
+
+      return `
+        <article class="game-card p-5 sm:p-6 flex flex-col justify-between group">
+          <div>
+            <!-- Верхняя строка: Иконка + Статус -->
+            <div class="flex items-start justify-between gap-3 mb-5">
+              <div class="w-11 h-11 rounded-[12px] flex items-center justify-center shrink-0" style="${game.iconStyle}">
+                ${game.iconSvg}
+              </div>
+              ${renderStatusBadge(game.inStock)}
+            </div>
+
+            <!-- Заголовок игры -->
+            <h2 class="text-[19px] font-semibold tracking-tight text-white leading-snug mb-3.5">${game.name}</h2>
+
+            <!-- Строка тегов -->
+            <div class="flex flex-wrap gap-1.5 mb-8">
+              ${tagsHtml}
+            </div>
+          </div>
+
+          <div>
+            <!-- Нижний блок цены -->
+            <div class="flex items-baseline justify-between gap-2 mb-4">
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-[12px] text-[#71717a]">От</span>
+                <span class="text-[20px] font-bold tracking-tight text-white tabular-nums">${formatPrice(game.priceRub)}</span>
+              </div>
+              <span class="text-[12px] text-[#71717a]">${game.priceNote}</span>
+            </div>
+
+            <!-- Кнопка-ссылка сразу на FunPay -->
+            <a
+              href="${url}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cta-btn w-full py-2.5 px-4 rounded-xl bg-[#151519] hover:bg-[#1c1c22] border border-[#27272f] hover:border-[#3c3c48] text-[13.5px] font-medium text-white flex items-center justify-between transition-all"
+            >
+              <span>Выбрать тариф</span>
+              <span class="arrow-icon text-[#a1a1aa]">→</span>
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderListRow(game) {
+      const url = getTargetUrl(game);
+      const tagsHtml = game.tags
+        .map(
+          (tag) =>
+            `<span class="px-2 py-0.5 rounded-[6px] bg-[#17171c] border border-[#26262e] text-[11px] text-zinc-300">${tag}</span>`
+        )
+        .join("");
+
+      return `
+        <article class="game-card p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 group">
+          <div class="flex items-center gap-4 min-w-0">
+            <div class="w-11 h-11 rounded-[12px] flex items-center justify-center shrink-0" style="${game.iconStyle}">
+              ${game.iconSvg}
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-3 flex-wrap">
+                <h2 class="text-[16px] font-semibold text-white">${game.name}</h2>
+                ${renderStatusBadge(game.inStock)}
+              </div>
+              <div class="flex flex-wrap gap-1.5 mt-1.5">${tagsHtml}</div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between sm:justify-end gap-5 shrink-0 pt-3 sm:pt-0 border-t sm:border-t-0 border-[#1f1f25]">
+            <div class="text-left sm:text-right">
+              <div class="flex items-baseline gap-1.5 sm:justify-end">
+                <span class="text-[11.5px] text-[#71717a]">От</span>
+                <span class="text-[17px] font-bold text-white tabular-nums">${formatPrice(game.priceRub)}</span>
+              </div>
+              <span class="text-[11.5px] text-[#71717a]">${game.priceNote}</span>
+            </div>
+            <a
+              href="${url}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cta-btn py-2.5 px-4 rounded-xl bg-[#151519] hover:bg-[#1c1c22] border border-[#27272f] hover:border-[#3c3c48] text-[13px] font-medium text-white flex items-center gap-2.5 transition-all"
+            >
+              <span>Выбрать тариф</span>
+              <span class="arrow-icon text-[#a1a1aa]">→</span>
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    function attachHoverGlow() {
+      document.querySelectorAll(".game-card").forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+          card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+        });
+      });
+    }
+
+    // =========================================================================
+    // 6. УПРАВЛЕНИЕ UI
+    // =========================================================================
+    function setCategory(cat) {
+      state.category = cat;
+      renderCategories();
+      renderCatalog();
+    }
+
+    function toggleCurrencyMenu() {
+      document.getElementById("currencyMenu").classList.toggle("hidden");
+    }
+
+    function setCurrency(curr) {
+      state.currency = curr;
+      document.getElementById("currentCurrencyLabel").textContent = SITE_CONFIG.currencies[curr].label;
+      document.getElementById("currencyMenu").classList.add("hidden");
+      renderCatalog();
+    }
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      const gridBtn = document.getElementById("viewGridBtn");
+      const listBtn = document.getElementById("viewListBtn");
+      if (mode === "grid") {
+        gridBtn.className = "px-3.5 rounded-lg text-[13px] font-medium transition-all bg-white/[0.12] text-white";
+        listBtn.className = "px-3.5 rounded-lg text-[13px] font-medium transition-all text-[#a1a1aa] hover:text-white";
+      } else {
+        listBtn.className = "px-3.5 rounded-lg text-[13px] font-medium transition-all bg-white/[0.12] text-white";
+        gridBtn.className = "px-3.5 rounded-lg text-[13px] font-medium transition-all text-[#a1a1aa] hover:text-white";
+      }
+      renderCatalog();
+    }
+
+    function resetFilters() {
+      state.search = "";
+      state.sort = "default";
+      state.onlyAvailable = false;
+      state.category = "Все игры";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("sortSelect").value = "default";
+      document.getElementById("availableOnlyToggle").checked = false;
+      renderCategories();
+      renderCatalog();
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("mobileMenu").classList.toggle("hidden");
+    }
+
+    // =========================================================================
+    // 7. АНИМИРОВАННЫЙ ЗВЁЗДНЫЙ ФОН
+    // =========================================================================
+    function initStarfield() {
+      const canvas = document.getElementById("starfield");
+      const ctx = canvas.getContext("2d");
+      let w = 0;
+      let h = 0;
+      let stars = [];
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        const count = Math.min(120, Math.floor((w * h) / 14500));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.25 + 0.35,
+          vx: (Math.random() - 0.5) * 0.12,
+          vy: (Math.random() - 0.5) * 0.12,
+          alpha: Math.random() * 0.55 + 0.15,
+          phase: Math.random() * Math.PI * 2,
+        }));
+      }
+
+      function loop() {
+        ctx.clearRect(0, 0, w, h);
+        for (const s of stars) {
+          s.x += s.vx;
+          s.y += s.vy;
+          s.phase += 0.015;
+          if (s.x < 0) s.x = w;
+          if (s.x > w) s.x = 0;
+          if (s.y < 0) s.y = h;
+          if (s.y > h) s.y = 0;
+
+          const a = s.alpha * (0.65 + 0.35 * Math.sin(s.phase));
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${a.toFixed(3)})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(loop);
+      }
+
+      window.addEventListener("resize", resize);
+      resize();
+      loop();
+    }
+
+    // =========================================================================
+    // 8. ИНИЦИАЛИЗАЦИЯ
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      document.title = `${SITE_CONFIG.siteName} — Аренда Steam аккаунтов`;
+      document.getElementById("headerBrandName").textContent = SITE_CONFIG.siteName;
+      document.getElementById("footerBrandName").textContent = SITE_CONFIG.siteName;
+      document.getElementById("footerYear").textContent = new Date().getFullYear();
+
+      // Проставляем ссылку FUNPAY_URL во все статичные кнопки и ссылки
+      ["headerFunpayBtn", "navSupportLink", "mobileSupportLink", "footerFunpayLink", "modalFunpayBtn"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = SITE_CONFIG.funpayProfileUrl;
+      });
+
+      // Фильтры
+      document.getElementById("searchInput").addEventListener("input", (e) => {
+        state.search = e.target.value;
+        renderCatalog();
+      });
+
+      document.getElementById("sortSelect").addEventListener("change", (e) => {
+        state.sort = e.target.value;
+        renderCatalog();
+      });
+
+      document.getElementById("availableOnlyToggle").addEventListener("change", (e) => {
+        state.onlyAvailable = e.target.checked;
+        renderCatalog();
+      });
+
+      // Горячие клавиши "/" и Esc
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "/" && document.activeElement.tagName !== "INPUT") {
+          e.preventDefault();
+          document.getElementById("searchInput").focus();
+        }
+        if (e.key === "Escape") {
+          closeModal("howToRentModal");
+          document.getElementById("currencyMenu").classList.add("hidden");
+        }
+      });
+
+      // Закрытие меню валют по клику вне
+      document.addEventListener("click", (e) => {
+        const menu = document.getElementById("currencyMenu");
+        const btn = document.getElementById("currencyBtn");
+        if (!menu.contains(e.target) && !btn.contains(e.target)) {
+          menu.classList.add("hidden");
+        }
+      });
+
+      renderCategories();
+      renderCatalog();
+      initStarfield();
+    });
+  </script>
+</body>
+</html>
