@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SteamRent — Аренда Steam аккаунтов</title>
-  <meta name="description" content="Аренда Steam аккаунтов от 0.50 ₽. Автовыдача 24/7, оформление напрямую через FunPay." />
+  <meta name="description" content="Аренда Steam аккаунтов от 0.50 ₽. Более 1400 успешных заказов, 1.5 года на FunPay, автовыдача 24/7." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -285,10 +285,230 @@
       z-index: 1;
     }
 
+    /* ============================================================
+       NEW TOP HERO SECTION (Stats + Interactive 3D Crystal)
+       ============================================================ */
+    .hero {
+      padding: 36px 0 30px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-strong);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #f4f6f9;
+      box-shadow: 0 0 10px rgba(244, 246, 249, 0.75);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      font-size: clamp(1.95rem, 3.6vw, 2.85rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .hero-title-accent {
+      background: linear-gradient(135deg, #ffffff 15%, #b8c6dc 65%, #7f95b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: 0.96rem;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.55;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 20px;
+      border-radius: 11px;
+      background: var(--active-bg);
+      color: var(--active-text);
+      font-size: 0.87rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.16s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 6px 20px rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-primary:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 26px rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 42px;
+      padding: 0 17px;
+      border-radius: 11px;
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-elevated);
+      border-color: var(--border-glow);
+      color: var(--text);
+    }
+
+    /* Trust Stats Strip */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+
+    .stat-card {
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .stat-card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-glass-hover);
+    }
+
+    .stat-value {
+      font-size: 1.28rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 3px;
+    }
+
+    .stat-label {
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    /* Interactive 3D Model Stage */
+    .hero-visual {
+      position: relative;
+      width: 100%;
+      height: 340px;
+      border-radius: 22px;
+      background: radial-gradient(
+        circle at 50% 48%,
+        rgba(148, 163, 214, 0.11) 0%,
+        rgba(96, 130, 210, 0.04) 38%,
+        rgba(12, 14, 17, 0.52) 72%,
+        rgba(12, 14, 17, 0.74) 100%
+      );
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .hero-visual:active {
+      cursor: grabbing;
+    }
+
+    #hero3dCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-3d-hint {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(5, 6, 8, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--muted);
+      font-size: 0.71rem;
+      font-weight: 500;
+      pointer-events: none;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
     /* Main Content & Compact Control Panel */
     .main {
       flex: 1;
       padding: 28px 0 56px;
+      scroll-margin-top: 64px;
     }
 
     .controls-panel {
@@ -611,7 +831,7 @@
       --sheen-opacity: 0;
     }
 
-    /* (a) Glowing border tracking cursor proximity */
+    /* Glowing border tracking cursor proximity */
     .game-card::before {
       content: "";
       position: absolute;
@@ -632,7 +852,7 @@
       mask-composite: exclude;
     }
 
-    /* (b) Inner translucent surface sheen under cursor */
+    /* Inner translucent surface sheen under cursor */
     .game-card::after {
       content: "";
       position: absolute;
@@ -1120,6 +1340,15 @@
 
     /* Responsive Breakpoints */
     @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .hero-visual {
+        height: 290px;
+      }
+
       .games-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -1163,6 +1392,32 @@
         padding: 0 14px;
       }
 
+      .hero {
+        padding: 24px 0 24px;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .stat-card {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 11px 14px;
+      }
+
+      .stat-value {
+        margin-bottom: 0;
+        font-size: 1.14rem;
+      }
+
+      .hero-visual {
+        height: 250px;
+      }
+
       .games-grid {
         grid-template-columns: 1fr;
       }
@@ -1204,7 +1459,7 @@
     <!-- Sticky Top Header -->
     <header class="header">
       <div class="container header-inner">
-        <a href="#catalog" class="brand" aria-label="SteamRent — Главная">
+        <a href="#top" class="brand" aria-label="SteamRent — Главная">
           <span class="brand-icon" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
               <path d="M13 2L4.5 13.2h6.2L9.8 22l9.7-11.5h-6.4L13 2z"/>
@@ -1246,7 +1501,64 @@
       </div>
     </header>
 
-    <!-- Main Catalog Section -->
+    <!-- NEW Top Hero Section with Trust Stats + Interactive 3D Crystal -->
+    <section class="hero" id="top" aria-label="О сервисе SteamRent">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="hero-badge">
+              <span class="hero-badge-dot" aria-hidden="true"></span>
+              <span>Автовыдача 24/7 · Оплата через FunPay</span>
+            </div>
+
+            <h1 class="hero-title">
+              Аренда Steam аккаунтов <span class="hero-title-accent">от 0.50 ₽</span>
+            </h1>
+
+            <p class="hero-subtitle">
+              Играй в топовые игры без переплат. Выбирай нужный лот в каталоге и получай данные для входа сразу после оплаты на FunPay.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#catalog" class="btn-primary glow-target">
+                <span>Выбрать игру</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14"/>
+                  <path d="M19 12l-7 7-7-7"/>
+                </svg>
+              </a>
+
+              <button type="button" id="heroHowToBtn" class="btn-secondary glow-target">
+                <span>Как арендовать</span>
+              </button>
+            </div>
+
+            <div class="hero-stats" aria-label="Статистика магазина">
+              <div class="stat-card">
+                <div class="stat-value">1 400+</div>
+                <div class="stat-label">Успешных заказов</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">1.5 года</div>
+                <div class="stat-label">Надёжной работы на FunPay</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">24/7</div>
+                <div class="stat-label">Мгновенная автовыдача</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive 3D Model Stage -->
+          <div class="hero-visual" id="hero3dStage" aria-label="Интерактивная 3D-модель кристалла">
+            <canvas id="hero3dCanvas"></canvas>
+            <span class="hero-3d-hint">Покрути мышкой</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Catalog Section (Identical structure & data) -->
     <main class="main" id="catalog">
       <div class="container">
         <!-- Compact Control Panel -->
@@ -1309,7 +1621,7 @@
 
         <!-- Section Heading -->
         <div class="section-head">
-          <h1 class="section-title">Аккаунты с играми Steam</h1>
+          <h2 class="section-title">Аккаунты с играми Steam</h2>
           <span id="rateNote" class="rate-note"></span>
         </div>
 
@@ -1318,7 +1630,7 @@
       </div>
     </main>
 
-    <!-- Minimal Footer (No Support / No Telegram) -->
+    <!-- Minimal Footer -->
     <footer class="footer">
       <div class="container footer-inner">
         <span>© 2026 SteamRent · Оплата и выдача проходят на FunPay</span>
@@ -1618,6 +1930,7 @@
       // Modal elements
       const modalEl = document.getElementById("howToModal");
       const openHowToBtn = document.getElementById("openHowToBtn");
+      const heroHowToBtn = document.getElementById("heroHowToBtn");
       const closeHowToBtn = document.getElementById("closeHowToBtn");
       const modalDoneBtn = document.getElementById("modalDoneBtn");
 
@@ -1743,7 +2056,7 @@
                 </div>
 
                 <div class="list-info">
-                  <h2 class="card-title">${escapeHtml(game.title)}</h2>
+                  <h3 class="card-title">${escapeHtml(game.title)}</h3>
                   <div class="tags-row">${tagsHtml}</div>
                 </div>
 
@@ -1788,7 +2101,7 @@
                 <span class="status-badge"><span class="status-dot"></span><span>В наличии</span></span>
               </div>
 
-              <h2 class="card-title">${escapeHtml(game.title)}</h2>
+              <h3 class="card-title">${escapeHtml(game.title)}</h3>
               <div class="tags-row">${tagsHtml}</div>
 
               <div class="card-bottom">
@@ -1880,6 +2193,7 @@
       }
 
       openHowToBtn.addEventListener("click", openModal);
+      heroHowToBtn.addEventListener("click", openModal);
       closeHowToBtn.addEventListener("click", closeModal);
       modalDoneBtn.addEventListener("click", closeModal);
       modalEl.addEventListener("click", function (e) {
@@ -1888,6 +2202,7 @@
 
       /* Smooth Global Cursor Glow + Card Border/Surface Sheen + Parallax Source */
       const canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      const catalogSection = document.getElementById("catalog");
       let parallaxTargetX = 0;
       let parallaxTargetY = 0;
       let parallaxX = 0;
@@ -1899,6 +2214,10 @@
         let currentX = targetX;
         let currentY = targetY;
         let spotlightStarted = false;
+        let cardGlowRaf = null;
+        let lastPointerX = targetX;
+        let lastPointerY = targetY;
+        let lastGlowBtn = null;
 
         function animateSpotlight() {
           currentX += (targetX - currentX) * 0.14;
@@ -1908,10 +2227,43 @@
           requestAnimationFrame(animateSpotlight);
         }
 
+        function updateCardProximityGlow() {
+          cardGlowRaf = null;
+          if (!catalogSection) return;
+
+          const catRect = catalogSection.getBoundingClientRect();
+          const inCatalogBounds =
+            lastPointerY >= catRect.top - 170 &&
+            lastPointerY <= catRect.bottom + 170 &&
+            lastPointerX >= catRect.left - 170 &&
+            lastPointerX <= catRect.right + 170;
+
+          if (!inCatalogBounds) return;
+
+          const cards = gridEl.querySelectorAll(".game-card");
+          for (let i = 0; i < cards.length; i++) {
+            const card = cards[i];
+            const rect = card.getBoundingClientRect();
+            const dx = Math.max(rect.left - lastPointerX, 0, lastPointerX - rect.right);
+            const dy = Math.max(rect.top - lastPointerY, 0, lastPointerY - rect.bottom);
+            const dist = Math.hypot(dx, dy);
+
+            if (dist < 170) {
+              card.style.setProperty("--mx", `${(lastPointerX - rect.left).toFixed(1)}px`);
+              card.style.setProperty("--my", `${(lastPointerY - rect.top).toFixed(1)}px`);
+              card.style.setProperty("--border-opacity", (1 - dist / 170).toFixed(2));
+            } else {
+              card.style.setProperty("--border-opacity", "0");
+            }
+          }
+        }
+
         document.addEventListener("pointermove", function (e) {
           if (e.pointerType !== "mouse") return;
           targetX = e.clientX;
           targetY = e.clientY;
+          lastPointerX = e.clientX;
+          lastPointerY = e.clientY;
           parallaxTargetX = (e.clientX / window.innerWidth - 0.5) * 2;
           parallaxTargetY = (e.clientY / window.innerHeight - 0.5) * 2;
 
@@ -1921,31 +2273,20 @@
             requestAnimationFrame(animateSpotlight);
           }
 
-          // Update card border glow & surface sheen based on cursor proximity
-          const cards = gridEl.querySelectorAll(".game-card");
-          cards.forEach(function (card) {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            card.style.setProperty("--mx", `${x.toFixed(1)}px`);
-            card.style.setProperty("--my", `${y.toFixed(1)}px`);
-
-            const dx = Math.max(rect.left - e.clientX, 0, e.clientX - rect.right);
-            const dy = Math.max(rect.top - e.clientY, 0, e.clientY - rect.bottom);
-            const dist = Math.hypot(dx, dy);
-            if (dist < 170) {
-              card.style.setProperty("--border-opacity", (1 - dist / 170).toFixed(2));
-            } else {
-              card.style.setProperty("--border-opacity", "0");
-            }
-          });
+          // Batch card proximity calculations via rAF and skip when hovering Hero
+          if (!cardGlowRaf) {
+            cardGlowRaf = requestAnimationFrame(updateCardProximityGlow);
+          }
 
           // Local shine on buttons & chips
-          const glowBtn = e.target.closest(".glow-target");
+          const glowBtn = e.target.closest ? e.target.closest(".glow-target") : null;
           if (glowBtn) {
+            lastGlowBtn = glowBtn;
             const rect = glowBtn.getBoundingClientRect();
             glowBtn.style.setProperty("--bx", `${(e.clientX - rect.left).toFixed(1)}px`);
             glowBtn.style.setProperty("--by", `${(e.clientY - rect.top).toFixed(1)}px`);
+          } else if (lastGlowBtn) {
+            lastGlowBtn = null;
           }
         }, { passive: true });
 
@@ -1959,7 +2300,380 @@
         });
       }
 
-      /* Side-Focused Snowflakes & Winter Particles Canvas */
+      /* ============================================================
+         INTERACTIVE 3D GEOMETRIC CRYSTAL + OUTER WIREFRAME + ORBITS
+         Delta-time clamped, smooth exponential hover damping,
+         cached bounding rect, IntersectionObserver pause when offscreen
+         ============================================================ */
+      const heroStage = document.getElementById("hero3dStage");
+      const heroCanvas = document.getElementById("hero3dCanvas");
+      const hCtx = heroCanvas.getContext("2d");
+
+      let hWidth = 0;
+      let hHeight = 0;
+      let hDpr = 1;
+      let stageRect = null;
+      let heroVisible = true;
+      let heroRafId = null;
+      let lastHeroTime = 0;
+
+      // Unit icosahedron core vertices & faces
+      const PHI = (1 + Math.sqrt(5)) / 2;
+      const RAW_VERTS = [
+        [-1,  PHI, 0], [ 1,  PHI, 0], [-1, -PHI, 0], [ 1, -PHI, 0],
+        [ 0, -1,  PHI], [ 0,  1,  PHI], [ 0, -1, -PHI], [ 0,  1, -PHI],
+        [ PHI, 0, -1], [ PHI, 0,  1], [-PHI, 0, -1], [-PHI, 0,  1]
+      ].map(function (v) {
+        const len = Math.hypot(v[0], v[1], v[2]);
+        return { x: v[0] / len, y: v[1] / len, z: v[2] / len };
+      });
+
+      const ICO_FACES = [
+        [0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11],
+        [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8],
+        [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9],
+        [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]
+      ];
+
+      // Outer wireframe octahedron crystal (scaled 1.32x)
+      const OUTER_VERTS = [
+        { x: 0, y: 1.32, z: 0 },
+        { x: 0, y: -1.32, z: 0 },
+        { x: 1.32, y: 0, z: 0 },
+        { x: -1.32, y: 0, z: 0 },
+        { x: 0, y: 0, z: 1.32 },
+        { x: 0, y: 0, z: -1.32 }
+      ];
+
+      const OUTER_EDGES = [
+        [0, 2], [0, 3], [0, 4], [0, 5],
+        [1, 2], [1, 3], [1, 4], [1, 5],
+        [2, 4], [4, 3], [3, 5], [5, 2]
+      ];
+
+      // Orbiting 3D star particles
+      const ORBIT_PARTICLES = Array.from({ length: 30 }, function (_, idx) {
+        const theta = (idx / 30) * Math.PI * 2 + Math.random() * 0.4;
+        const phi = (Math.random() - 0.5) * Math.PI * 0.85;
+        const dist = 1.48 + Math.random() * 0.62;
+        return {
+          x: Math.cos(theta) * Math.cos(phi) * dist,
+          y: Math.sin(phi) * dist,
+          z: Math.sin(theta) * Math.cos(phi) * dist,
+          size: 1.0 + Math.random() * 1.6,
+          phase: Math.random() * Math.PI * 2
+        };
+      });
+
+      // Cleanly separated rotation states: auto-spin + drag inertia + smooth hover tilt
+      let baseRotX = 0.35;
+      let baseRotY = 0.55;
+      let dragVelX = 0;
+      let dragVelY = 0;
+      let hoverTargetX = 0;
+      let hoverTargetY = 0;
+      let hoverCurrentX = 0;
+      let hoverCurrentY = 0;
+      let isDragging3D = false;
+      let lastDragX = 0;
+      let lastDragY = 0;
+      let ringTime = 0;
+
+      function refreshStageRect() {
+        stageRect = heroStage.getBoundingClientRect();
+      }
+
+      function resizeHero3D() {
+        refreshStageRect();
+        hDpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        hWidth = Math.max(100, stageRect.width);
+        hHeight = Math.max(100, stageRect.height);
+        heroCanvas.width = Math.floor(hWidth * hDpr);
+        heroCanvas.height = Math.floor(hHeight * hDpr);
+        hCtx.setTransform(hDpr, 0, 0, hDpr, 0, 0);
+      }
+
+      function rotate3D(p, rx, ry) {
+        const cosY = Math.cos(ry);
+        const sinY = Math.sin(ry);
+        const x1 = p.x * cosY + p.z * sinY;
+        const z1 = -p.x * sinY + p.z * cosY;
+
+        const cosX = Math.cos(rx);
+        const sinX = Math.sin(rx);
+        const y2 = p.y * cosX + z1 * sinX;
+        const z2 = -p.y * sinX + z1 * cosX;
+
+        return { x: x1, y: y2, z: z2 };
+      }
+
+      function project3D(p, scale, fov, cx, cy) {
+        const factor = (scale * fov) / Math.max(0.5, fov - p.z);
+        return {
+          x: cx + p.x * factor,
+          y: cy + p.y * factor,
+          z: p.z,
+          factor: factor
+        };
+      }
+
+      function drawOrbitRing(radius, tiltX, tiltZ, spin, colorStr, ax, ay, scale, fov, cx, cy) {
+        const segs = 64;
+        const cosTX = Math.cos(tiltX);
+        const sinTX = Math.sin(tiltX);
+        const cosTZ = Math.cos(tiltZ);
+        const sinTZ = Math.sin(tiltZ);
+
+        hCtx.beginPath();
+        for (let i = 0; i <= segs; i++) {
+          const a = (i / segs) * Math.PI * 2 + spin;
+          const x = Math.cos(a) * radius;
+          const z = Math.sin(a) * radius;
+
+          const y1 = -z * sinTX;
+          const z1 = z * cosTX;
+          const x2 = x * cosTZ - y1 * sinTZ;
+          const y2 = x * sinTZ + y1 * cosTZ;
+
+          const rp = rotate3D({ x: x2, y: y2, z: z1 }, ax, ay);
+          const proj = project3D(rp, scale, fov, cx, cy);
+          if (i === 0) hCtx.moveTo(proj.x, proj.y);
+          else hCtx.lineTo(proj.x, proj.y);
+        }
+        hCtx.strokeStyle = colorStr;
+        hCtx.lineWidth = 1.1;
+        hCtx.stroke();
+      }
+
+      function renderHero3D(now) {
+        if (!heroVisible) {
+          heroRafId = null;
+          return;
+        }
+
+        if (!lastHeroTime) lastHeroTime = now;
+        // Clamp delta-time to prevent any rotation jump on frame hiccups
+        const dt = Math.min((now - lastHeroTime) / 1000, 0.05);
+        lastHeroTime = now;
+
+        ringTime += dt * 0.72;
+
+        if (!isDragging3D) {
+          // Gentle frame-rate-independent auto-rotation + drag inertia
+          baseRotX += (0.14 + dragVelX) * dt;
+          baseRotY += (0.42 + dragVelY) * dt;
+          const inertiaDecay = Math.exp(-4.2 * dt);
+          dragVelX *= inertiaDecay;
+          dragVelY *= inertiaDecay;
+        }
+
+        // Frame-rate-independent exponential smoothing for hover tilt (zero snapping)
+        const hoverSmooth = 1 - Math.exp(-6 * dt);
+        hoverCurrentX += (hoverTargetX - hoverCurrentX) * hoverSmooth;
+        hoverCurrentY += (hoverTargetY - hoverCurrentY) * hoverSmooth;
+
+        hCtx.clearRect(0, 0, hWidth, hHeight);
+
+        const cx = hWidth * 0.5;
+        const cy = hHeight * 0.5;
+        const scale = Math.min(hWidth, hHeight) * 0.265;
+        const fov = 4.4;
+        const ax = baseRotX + hoverCurrentX * 0.34;
+        const ay = baseRotY + hoverCurrentY * 0.34;
+
+        // Soft cool silver/ice-blue core halo (NO green)
+        const halo = hCtx.createRadialGradient(cx, cy, scale * 0.1, cx, cy, scale * 1.9);
+        halo.addColorStop(0, "rgba(180, 200, 240, 0.15)");
+        halo.addColorStop(0.5, "rgba(130, 148, 225, 0.055)");
+        halo.addColorStop(1, "rgba(5, 6, 8, 0)");
+        hCtx.fillStyle = halo;
+        hCtx.beginPath();
+        hCtx.arc(cx, cy, scale * 1.9, 0, Math.PI * 2);
+        hCtx.fill();
+
+        // Two tilted glowing orbital rings
+        drawOrbitRing(1.52, 1.05, 0.35, ringTime * 0.7, "rgba(210, 224, 248, 0.22)", ax, ay, scale, fov, cx, cy);
+        drawOrbitRing(1.78, -0.82, -0.48, -ringTime * 0.5, "rgba(155, 170, 235, 0.16)", ax, ay, scale, fov, cx, cy);
+
+        // Floating 3D star particles
+        for (let i = 0; i < ORBIT_PARTICLES.length; i++) {
+          const pt = ORBIT_PARTICLES[i];
+          const rp = rotate3D(pt, ax * 0.85, ay * 0.85 + ringTime * 0.25);
+          const proj = project3D(rp, scale, fov, cx, cy);
+          const depthAlpha = Math.max(0.12, Math.min(0.85, (rp.z + 1.8) * 0.32));
+          const twinkle = 0.75 + Math.sin(ringTime * 2.2 + pt.phase) * 0.25;
+          hCtx.fillStyle = `rgba(226, 234, 248, ${(depthAlpha * twinkle).toFixed(3)})`;
+          hCtx.beginPath();
+          hCtx.arc(proj.x, proj.y, pt.size * (proj.factor / scale) * 0.85, 0, Math.PI * 2);
+          hCtx.fill();
+        }
+
+        // Outer wireframe crystal (counter-rotated slightly for depth)
+        const outerProj = OUTER_VERTS.map(function (v) {
+          const rp = rotate3D(v, -ax * 0.55, -ay * 0.65);
+          return project3D(rp, scale, fov, cx, cy);
+        });
+        hCtx.strokeStyle = "rgba(196, 212, 244, 0.22)";
+        hCtx.lineWidth = 0.9;
+        hCtx.beginPath();
+        for (let i = 0; i < OUTER_EDGES.length; i++) {
+          const pA = outerProj[OUTER_EDGES[i][0]];
+          const pB = outerProj[OUTER_EDGES[i][1]];
+          hCtx.moveTo(pA.x, pA.y);
+          hCtx.lineTo(pB.x, pB.y);
+        }
+        hCtx.stroke();
+
+        // Faceted icosahedron core
+        const transformed = RAW_VERTS.map(function (v) {
+          return rotate3D(v, ax, ay);
+        });
+        const projected = transformed.map(function (v) {
+          return project3D(v, scale, fov, cx, cy);
+        });
+
+        const lightDir = { x: -0.45, y: -0.58, z: 0.68 };
+        const sortedFaces = ICO_FACES.map(function (face) {
+          const a = transformed[face[0]];
+          const b = transformed[face[1]];
+          const c = transformed[face[2]];
+
+          const ux = b.x - a.x, uy = b.y - a.y, uz = b.z - a.z;
+          const vx = c.x - a.x, vy = c.y - a.y, vz = c.z - a.z;
+          let nx = uy * vz - uz * vy;
+          let ny = uz * vx - ux * vz;
+          let nz = ux * vy - uy * vx;
+          const nLen = Math.hypot(nx, ny, nz) || 1;
+          nx /= nLen; ny /= nLen; nz /= nLen;
+
+          // Ensure outward-facing normal
+          const fcx = (a.x + b.x + c.x) / 3;
+          const fcy = (a.y + b.y + c.y) / 3;
+          const fcz = (a.z + b.z + c.z) / 3;
+          if (nx * fcx + ny * fcy + nz * fcz < 0) {
+            nx = -nx; ny = -ny; nz = -nz;
+          }
+
+          return { face: face, avgZ: fcz, nx: nx, ny: ny, nz: nz };
+        }).sort(function (f1, f2) {
+          return f1.avgZ - f2.avgZ;
+        });
+
+        for (let i = 0; i < sortedFaces.length; i++) {
+          const item = sortedFaces[i];
+          const p0 = projected[item.face[0]];
+          const p1 = projected[item.face[1]];
+          const p2 = projected[item.face[2]];
+
+          const diff = Math.max(0, item.nx * lightDir.x + item.ny * lightDir.y + item.nz * lightDir.z);
+          const isFront = item.nz > 0;
+
+          const baseR = Math.round(18 + diff * 46);
+          const baseG = Math.round(24 + diff * 54);
+          const baseB = Math.round(40 + diff * 86);
+          const fillAlpha = isFront ? (0.34 + diff * 0.28) : 0.14;
+
+          hCtx.beginPath();
+          hCtx.moveTo(p0.x, p0.y);
+          hCtx.lineTo(p1.x, p1.y);
+          hCtx.lineTo(p2.x, p2.y);
+          hCtx.closePath();
+
+          hCtx.fillStyle = `rgba(${baseR}, ${baseG}, ${baseB}, ${fillAlpha.toFixed(3)})`;
+          hCtx.fill();
+
+          const edgeAlpha = isFront ? (0.32 + diff * 0.45) : 0.11;
+          hCtx.strokeStyle = `rgba(232, 240, 255, ${edgeAlpha.toFixed(3)})`;
+          hCtx.lineWidth = isFront ? 1.1 : 0.65;
+          hCtx.stroke();
+        }
+
+        // Front hemisphere glowing vertices
+        for (let i = 0; i < projected.length; i++) {
+          const v = transformed[i];
+          const p = projected[i];
+          if (v.z > -0.25) {
+            const alpha = Math.max(0.25, Math.min(0.95, (v.z + 0.5) * 0.85));
+            hCtx.fillStyle = `rgba(244, 248, 255, ${alpha.toFixed(3)})`;
+            hCtx.beginPath();
+            hCtx.arc(p.x, p.y, 2.1, 0, Math.PI * 2);
+            hCtx.fill();
+          }
+        }
+
+        heroRafId = requestAnimationFrame(renderHero3D);
+      }
+
+      function startHero3D() {
+        if (!heroRafId && heroVisible) {
+          lastHeroTime = 0;
+          heroRafId = requestAnimationFrame(renderHero3D);
+        }
+      }
+
+      // Smooth pointer interactions using cached bounding rect
+      heroStage.addEventListener("pointerenter", function () {
+        refreshStageRect();
+      }, { passive: true });
+
+      heroStage.addEventListener("pointerdown", function (e) {
+        refreshStageRect();
+        isDragging3D = true;
+        lastDragX = e.clientX;
+        lastDragY = e.clientY;
+        dragVelX = 0;
+        dragVelY = 0;
+        if (heroStage.setPointerCapture) {
+          heroStage.setPointerCapture(e.pointerId);
+        }
+      });
+
+      heroStage.addEventListener("pointermove", function (e) {
+        if (isDragging3D) {
+          const dx = e.clientX - lastDragX;
+          const dy = e.clientY - lastDragY;
+          lastDragX = e.clientX;
+          lastDragY = e.clientY;
+          baseRotY += dx * 0.01;
+          baseRotX += dy * 0.01;
+          dragVelY = Math.max(-8, Math.min(8, dx * 0.28));
+          dragVelX = Math.max(-8, Math.min(8, dy * 0.28));
+        } else if (e.pointerType === "mouse" && stageRect && stageRect.width > 0 && stageRect.height > 0) {
+          // Normalized to [-1, 1], smoothly damped in rAF loop
+          const nx = ((e.clientX - stageRect.left) / stageRect.width) * 2 - 1;
+          const ny = ((e.clientY - stageRect.top) / stageRect.height) * 2 - 1;
+          hoverTargetY = Math.max(-1, Math.min(1, nx));
+          hoverTargetX = Math.max(-1, Math.min(1, ny));
+        }
+      }, { passive: true });
+
+      function stopDrag3D() {
+        isDragging3D = false;
+      }
+
+      heroStage.addEventListener("pointerup", stopDrag3D);
+      heroStage.addEventListener("pointercancel", stopDrag3D);
+      heroStage.addEventListener("pointerleave", function () {
+        isDragging3D = false;
+        hoverTargetX = 0;
+        hoverTargetY = 0;
+      });
+
+      // Pause 3D loop when scrolled out of view
+      if ("IntersectionObserver" in window) {
+        const heroObserver = new IntersectionObserver(function (entries) {
+          heroVisible = Boolean(entries[0] && entries[0].isIntersecting);
+          if (heroVisible) {
+            refreshStageRect();
+            startHero3D();
+          }
+        }, { threshold: 0.02 });
+        heroObserver.observe(heroStage);
+      }
+
+      /* ============================================================
+         SIDE-FOCUSED SNOWFLAKES & WINTER PARTICLES CANVAS
+         ============================================================ */
       const ctx = snowCanvas.getContext("2d");
       let width = 0;
       let height = 0;
@@ -1969,14 +2683,11 @@
 
       function pickParticleX(zone) {
         if (zone === "left") {
-          // Heavily weighted to 0–24% of viewport width
           return Math.random() * 0.24 * width;
         }
         if (zone === "right") {
-          // Heavily weighted to 76–100% of viewport width
           return (0.76 + Math.random() * 0.24) * width;
         }
-        // Very sparse delicate points across center
         return (0.24 + Math.random() * 0.52) * width;
       }
 
@@ -1987,15 +2698,12 @@
         if (r < 0.44) zone = "left";
         else if (r < 0.88) zone = "right";
 
-        // 3 particle types:
-        // "dot" (tiny crisp round flake/star), "bokeh" (larger soft depth flake), "crystal" (6-ray geometric flake)
         let type = "dot";
         const typeRoll = Math.random();
         if (zone !== "center") {
           if (typeRoll > 0.86) type = "crystal";
           else if (typeRoll > 0.68) type = "bokeh";
         } else {
-          // Keep center strictly subtle tiny dots
           type = "dot";
         }
 
@@ -2035,7 +2743,7 @@
       }
 
       function initSnow() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         width = window.innerWidth;
         height = window.innerHeight;
         snowCanvas.width = Math.floor(width * dpr);
@@ -2045,7 +2753,7 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
         const isMobile = width < 700;
-        const count = isMobile ? 46 : Math.min(135, Math.max(85, Math.floor((width * height) / 11000)));
+        const count = isMobile ? 42 : Math.min(115, Math.max(75, Math.floor((width * height) / 12500)));
         particles = [];
         for (let i = 0; i < count; i++) {
           particles.push(createParticle(true));
@@ -2069,7 +2777,6 @@
           ctx.lineTo(cos * radius, sin * radius);
           ctx.stroke();
 
-          // Tiny crisp branch ticks on larger flakes
           if (radius >= 4.2) {
             const bStart = radius * 0.56;
             const bLen = radius * 0.3;
@@ -2087,6 +2794,11 @@
       }
 
       function renderSnow() {
+        if (!state.snowEnabled) {
+          snowRafId = null;
+          return;
+        }
+
         ctx.clearRect(0, 0, width, height);
 
         parallaxX += (parallaxTargetX - parallaxX) * 0.05;
@@ -2129,11 +2841,7 @@
           }
         }
 
-        if (state.snowEnabled) {
-          snowRafId = requestAnimationFrame(renderSnow);
-        } else {
-          snowRafId = null;
-        }
+        snowRafId = requestAnimationFrame(renderSnow);
       }
 
       snowToggleBtn.addEventListener("click", function () {
@@ -2151,12 +2859,23 @@
       let resizeTimer;
       window.addEventListener("resize", function () {
         clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(initSnow, 140);
+        resizeTimer = setTimeout(function () {
+          initSnow();
+          resizeHero3D();
+        }, 140);
       });
 
-      initSnow();
-      renderSnow();
-      render();
+      window.addEventListener("scroll", function () {
+        if (heroVisible) refreshStageRect();
+      }, { passive: true });
+
+      window.onload = function () {
+        initSnow();
+        renderSnow();
+        resizeHero3D();
+        startHero3D();
+        render();
+      };
     })();
   </script>
 </body>
