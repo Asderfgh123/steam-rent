@@ -2641,7 +2641,7 @@
       }
 
       /* ============================================================
-         SIDE-FOCUSED SNOWFLAKES & WINTER PARTICLES CANVAS
+         FULLSCREEN SNOWFLAKES & WINTER PARTICLES CANVAS
          ============================================================ */
       const ctx = snowCanvas.getContext("2d");
       let width = 0;
@@ -2650,52 +2650,34 @@
       let particles = [];
       let snowRafId = null;
 
-      function pickParticleX(zone) {
-        if (zone === "left") {
-          return Math.random() * 0.24 * width;
-        }
-        if (zone === "right") {
-          return (0.76 + Math.random() * 0.24) * width;
-        }
-        return (0.24 + Math.random() * 0.52) * width;
+      function pickParticleX() {
+        return Math.random() * width;
       }
 
       function createParticle(randomY) {
         const isMobile = width < 700;
-        const r = Math.random();
-        let zone = "center";
-        if (r < 0.44) zone = "left";
-        else if (r < 0.88) zone = "right";
-
         let type = "dot";
         const typeRoll = Math.random();
-        if (zone !== "center") {
-          if (typeRoll > 0.86) type = "crystal";
-          else if (typeRoll > 0.68) type = "bokeh";
-        } else {
-          type = "dot";
-        }
+        if (typeRoll > 0.86) type = "crystal";
+        else if (typeRoll > 0.68) type = "bokeh";
 
-        const isCenter = zone === "center";
         const radius =
           type === "crystal"
             ? (isMobile ? 2.6 + Math.random() * 2.2 : 3.2 + Math.random() * 3.4)
             : type === "bokeh"
               ? (isMobile ? 2.0 + Math.random() * 2.2 : 2.8 + Math.random() * 3.6)
-              : (isCenter ? 0.65 + Math.random() * 0.95 : 0.75 + Math.random() * 1.55);
+              : (0.75 + Math.random() * 1.55);
 
-        const baseAlpha = isCenter
-          ? 0.08 + Math.random() * 0.14
-          : type === "bokeh"
+        const baseAlpha =
+          type === "bokeh"
             ? 0.12 + Math.random() * 0.18
             : type === "crystal"
-              ? 0.26 + Math.random() * 0.34
-              : 0.18 + Math.random() * 0.52;
+              ? 0.24 + Math.random() * 0.32
+              : 0.18 + Math.random() * 0.48;
 
         return {
-          zone: zone,
           type: type,
-          x: pickParticleX(zone),
+          x: pickParticleX(),
           y: randomY ? Math.random() * height : -12 - Math.random() * 40,
           radius: radius,
           speedY: type === "bokeh" ? 0.22 + Math.random() * 0.32 : 0.34 + Math.random() * 0.68,
@@ -2722,7 +2704,7 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
         const isMobile = width < 700;
-        const count = isMobile ? 42 : Math.min(115, Math.max(75, Math.floor((width * height) / 12500)));
+        const count = isMobile ? 55 : Math.min(145, Math.max(95, Math.floor((width * height) / 10000)));
         particles = [];
         for (let i = 0; i < count; i++) {
           particles.push(createParticle(true));
@@ -2783,7 +2765,7 @@
 
           if (p.y > height + 18) {
             p.y = -14;
-            p.x = pickParticleX(p.zone);
+            p.x = pickParticleX();
           }
 
           const twinkle = 0.72 + Math.sin(p.twinklePhase) * 0.28;
