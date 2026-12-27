@@ -364,7 +364,6 @@
        ============================================================ */
     .hero {
       padding: 36px 0 30px;
-      border-bottom: 1px solid var(--border);
     }
 
     .hero-grid {
@@ -2221,7 +2220,7 @@
             </div>
 
             <div class="controls-right">
-              <span class="games-counter">Игр: <strong id="gamesCount">13</strong></span>
+              <span class="games-counter">Игр: <strong id="gamesCount">18</strong></span>
 
               <label class="toggle-label">
                 <input type="checkbox" id="inStockToggle" class="toggle-input" checked />
@@ -2234,12 +2233,12 @@
           </div>
 
           <div class="chips-row" role="group" aria-label="Категории игр">
-            <button type="button" class="chip glow-target active" data-category="all"><span>Все игры</span><span class="chip-count" data-cat-count="all">13</span></button>
-            <button type="button" class="chip glow-target" data-category="auto"><span>Автовыдача</span><span class="chip-count" data-cat-count="auto">12</span></button>
-            <button type="button" class="chip glow-target" data-category="online"><span>Онлайн</span><span class="chip-count" data-cat-count="online">7</span></button>
+            <button type="button" class="chip glow-target active" data-category="all"><span>Все игры</span><span class="chip-count" data-cat-count="all">18</span></button>
+            <button type="button" class="chip glow-target" data-category="auto"><span>Автовыдача</span><span class="chip-count" data-cat-count="auto">17</span></button>
+            <button type="button" class="chip glow-target" data-category="online"><span>Онлайн</span><span class="chip-count" data-cat-count="online">12</span></button>
             <button type="button" class="chip glow-target" data-category="story"><span>Сюжетные</span><span class="chip-count" data-cat-count="story">2</span></button>
-            <button type="button" class="chip glow-target" data-category="sandbox"><span>Песочница / Кооп</span><span class="chip-count" data-cat-count="sandbox">7</span></button>
-            <button type="button" class="chip glow-target" data-category="horror"><span>Хоррор</span><span class="chip-count" data-cat-count="horror">4</span></button>
+            <button type="button" class="chip glow-target" data-category="sandbox"><span>Песочница / Кооп</span><span class="chip-count" data-cat-count="sandbox">11</span></button>
+            <button type="button" class="chip glow-target" data-category="horror"><span>Хоррор</span><span class="chip-count" data-cat-count="horror">5</span></button>
           </div>
         </section>
 
@@ -2360,7 +2359,11 @@
         flask: `<path d="M9.5 3h5M10.5 3v5.4l-4.8 8.3A2 2 0 0 0 7.4 19.7h9.2a2 2 0 0 0 1.7-3l-4.8-8.3V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.6 15h8.8" fill="none" stroke="currentColor" stroke-width="1.6"/>`,
         corridor: `<rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="8.5" y="8.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 4l4.5 4.5M20 4l-4.5 4.5M4 20l4.5-4.5M20 20l-4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.4"/>`,
         exit: `<path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>`,
-        star: `<path d="M12 3.5l2.6 5.3 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.8L12 3.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>`
+        star: `<path d="M12 3.5l2.6 5.3 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.8L12 3.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>`,
+        fish: `<path d="M4 12s3.5-5 9-5c3.2 0 5.5 1.8 7 5-1.5 3.2-3.8 5-7 5-5.5 0-9-5-9-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 12L2 9v6l2-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="15.5" cy="11.2" r="1.1" fill="currentColor"/>`,
+        camera: `<rect x="3.5" y="6.5" width="17" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="9.4" r="0.9" fill="currentColor"/>`,
+        truck: `<path d="M2.5 15.5V8.5h11v7M13.5 10.5h4.2l2.8 3v2h-2M2.5 15.5h2.2M8.7 15.5h5.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.7" cy="16" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.8" cy="16" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/>`,
+        shield: `<path d="M12 3.2l7.2 3v5.8c0 4.4-3 7.6-7.2 9-4.2-1.4-7.2-4.6-7.2-9V6.2l7.2-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 7.5v9M8.5 11.5h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>`
       };
 
       // Strictly NO green colors anywhere in gradients, glows, or rgb accents
@@ -2637,6 +2640,111 @@
           gradient: "linear-gradient(135deg, #ef4444, #991b1b)",
           glow: "rgba(239, 68, 68, 0.34)",
           rgb: "239, 68, 68"
+        },
+        {
+          id: "how-to-fish",
+          appId: 4001890,
+          covers: [
+            "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4001890/header.jpg",
+            "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4001890/280684ffc5f512083f4e81a551df2b9ae3ff71db/library_capsule.jpg",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4001890/280684ffc5f512083f4e81a551df2b9ae3ff71db/library_capsule.jpg"
+          ],
+          title: "How to Fish",
+          price: 1.22,
+          caption: "От 1 часа",
+          tags: ["Автовыдача 24/7", "Онлайн", "Кооп", "Steam"],
+          categories: ["auto", "online", "hour", "sandbox"],
+          auto: true,
+          inStock: true,
+          url: "https://funpay.com/lots/offer?id=86753181",
+          icon: "fish",
+          gradient: "linear-gradient(135deg, #38bdf8, #0284c7)",
+          glow: "rgba(56, 189, 248, 0.34)",
+          rgb: "56, 189, 248"
+        },
+        {
+          id: "bodycam",
+          appId: 2406770,
+          covers: [
+            "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2406770/header.jpg",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2406770/header.jpg",
+            "https://cdn.akamai.steamstatic.com/steam/apps/2406770/header.jpg"
+          ],
+          title: "Bodycam",
+          price: 1.22,
+          caption: "От 1 часа",
+          tags: ["Автовыдача 24/7", "Онлайн", "Шутер", "Steam"],
+          categories: ["auto", "online", "hour"],
+          auto: true,
+          inStock: true,
+          url: "https://funpay.com/lots/offer?id=86755942",
+          icon: "camera",
+          gradient: "linear-gradient(135deg, #64748b, #1e293b)",
+          glow: "rgba(148, 163, 184, 0.34)",
+          rgb: "148, 163, 184"
+        },
+        {
+          id: "sons-of-the-forest",
+          appId: 1326470,
+          covers: [
+            "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1326470/header.jpg",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1326470/header.jpg",
+            "https://cdn.akamai.steamstatic.com/steam/apps/1326470/header.jpg"
+          ],
+          title: "Sons Of The Forest",
+          price: 1.22,
+          caption: "От 1 часа",
+          tags: ["Автовыдача 24/7", "Кооп", "Хоррор", "Steam"],
+          categories: ["auto", "online", "hour", "sandbox", "horror"],
+          auto: true,
+          inStock: true,
+          url: "https://funpay.com/lots/offer?id=86756177",
+          icon: "forest",
+          gradient: "linear-gradient(135deg, #dc2626, #451a03)",
+          glow: "rgba(220, 38, 38, 0.34)",
+          rgb: "220, 38, 38"
+        },
+        {
+          id: "snowrunner",
+          appId: 1465360,
+          covers: [
+            "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1465360/header.jpg",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1465360/header.jpg",
+            "https://cdn.akamai.steamstatic.com/steam/apps/1465360/header.jpg"
+          ],
+          title: "SnowRunner",
+          price: 1.22,
+          caption: "От 1 часа",
+          tags: ["Автовыдача 24/7", "Симулятор", "Кооп", "Steam"],
+          categories: ["auto", "online", "hour", "sandbox"],
+          auto: true,
+          inStock: true,
+          url: "https://funpay.com/lots/offer?id=86756572",
+          icon: "truck",
+          gradient: "linear-gradient(135deg, #60a5fa, #1e3a8a)",
+          glow: "rgba(96, 165, 250, 0.34)",
+          rgb: "96, 165, 250"
+        },
+        {
+          id: "valheim",
+          appId: 892970,
+          covers: [
+            "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/892970/header.jpg",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/892970/header.jpg",
+            "https://cdn.akamai.steamstatic.com/steam/apps/892970/header.jpg"
+          ],
+          title: "Valheim",
+          price: 1.22,
+          caption: "От 1 часа",
+          tags: ["Автовыдача 24/7", "Онлайн", "Выживание", "Steam"],
+          categories: ["auto", "online", "hour", "sandbox"],
+          auto: true,
+          inStock: true,
+          url: "https://funpay.com/lots/offer?id=86757075",
+          icon: "shield",
+          gradient: "linear-gradient(135deg, #f59e0b, #7c2d12)",
+          glow: "rgba(245, 158, 11, 0.34)",
+          rgb: "245, 158, 11"
         }
       ];
 
