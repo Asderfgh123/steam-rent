@@ -1266,6 +1266,74 @@
       margin-bottom: 16px;
     }
 
+    /* Official Steam Game Cover Banner inside Card */
+    .card-cover {
+      position: relative;
+      margin: -20px -20px 16px -20px;
+      aspect-ratio: 460 / 215;
+      overflow: hidden;
+      background: var(--cover-bg, linear-gradient(135deg, #1b2232, #0c0e11));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .card-cover-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-cover-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0;
+      transform: scale(1.001);
+      transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-cover-img.is-loaded {
+      opacity: 1;
+    }
+
+    .card-cover-img.is-failed {
+      display: none;
+    }
+
+    .game-card:hover .card-cover-img.is-loaded {
+      transform: scale(1.06);
+    }
+
+    .card-cover-scrim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(5, 6, 8, 0.14) 0%,
+        rgba(12, 14, 17, 0.08) 42%,
+        rgba(12, 14, 17, 0.92) 100%
+      );
+    }
+
+    .card-cover .status-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(7, 9, 13, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.74rem;
+    }
+
     .game-icon {
       width: 44px;
       height: 44px;
@@ -1443,6 +1511,35 @@
     }
 
     .games-grid.is-list .card-top .status-badge {
+      display: none;
+    }
+
+    .games-grid.is-list .card-cover {
+      margin: 0;
+      width: 112px;
+      height: 54px;
+      aspect-ratio: auto;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      flex-shrink: 0;
+    }
+
+    .games-grid.is-list .card-cover .game-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+    }
+
+    .games-grid.is-list .card-cover .game-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .games-grid.is-list .card-cover-scrim {
+      background: linear-gradient(180deg, transparent 55%, rgba(12, 14, 17, 0.35) 100%);
+    }
+
+    .games-grid.is-list .card-cover .status-badge {
       display: none;
     }
 
@@ -1857,6 +1954,16 @@
         display: inline-flex;
       }
 
+      .games-grid.is-list .card-cover {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 460 / 215;
+      }
+
+      .games-grid.is-list .card-cover .status-badge {
+        display: inline-flex;
+      }
+
       .games-grid.is-list .card-bottom {
         justify-content: space-between;
       }
@@ -2260,6 +2367,12 @@
       const GAMES = [
         {
           id: "terraria",
+          appId: 105600,
+          covers: [
+            "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/105600/header.jpg",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/105600/header.jpg",
+            "https://cdn.akamai.steamstatic.com/steam/apps/105600/header.jpg"
+          ],
           title: "Terraria",
           price: 1.22,
           caption: "От 1 часа",
@@ -2275,6 +2388,12 @@
         },
         {
           id: "burglin-gnomes",
+          appId: 3844970,
+          covers: [
+            "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3844970/d6127e4eabda23e1d1c727a1875e6b6cb0e634ae/header.jpg",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3844970/d6127e4eabda23e1d1c727a1875e6b6cb0e634ae/header.jpg",
+            "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3844970/header.jpg"
+          ],
           title: "Burglin' Gnomes",
           price: 1.22,
           caption: "От 1 часа",
@@ -2290,6 +2409,12 @@
         },
         {
           id: "meccha-chameleon",
+          appId: 4704690,
+          covers: [
+            "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4704690/163e2a742e5fb8e1f5d1e3a890da98f04ab809d4/header.jpg",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4704690/163e2a742e5fb8e1f5d1e3a890da98f04ab809d4/header.jpg",
+            "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4704690/ac3c3c6d61e772101de5f95ac08b425e1b878ca8/library_capsule_2x.jpg"
+          ],
           title: "MECCHA CHAMELEON",
           price: 1.22,
           caption: "Цена за 1 час",
@@ -2305,6 +2430,12 @@
         },
         {
           id: "detroit-become-human",
+          appId: 1222140,
+          covers: [
+            "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1222140/header.jpg",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1222140/header.jpg",
+            "https://cdn.akamai.steamstatic.com/steam/apps/1222140/header.jpg"
+          ],
           title: "DETROIT: BECOME HUMAN",
           price: 1.22,
           caption: "Цена за 1 час",
@@ -2320,6 +2451,12 @@
         },
         {
           id: "minecraft-dungeons-ii",
+          appId: 1912410,
+          covers: [
+            "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1912410/86cbba83c1aaffa0b0efa4197ce29c2264ea9dc2/header.jpg",
+            "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1912410/b17fc442c94f80ae6746ea3bd6995905f11c7651/header.jpg",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1912410/86cbba83c1aaffa0b0efa4197ce29c2264ea9dc2/header.jpg"
+          ],
           title: "Minecraft Dungeons II",
           price: 2.50,
           caption: "Цена за 1 час",
@@ -2335,6 +2472,12 @@
         },
         {
           id: "peak",
+          appId: 3527290,
+          covers: [
+            "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3527290/31bac6b2eccf09b368f5e95ce510bae2baf3cfcd/header.jpg",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3527290/31bac6b2eccf09b368f5e95ce510bae2baf3cfcd/header.jpg",
+            "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3527290/e8f91974f9a7469500fe1aed44a62c9467d328c9/capsule_231x87_alt_assets_3.jpg"
+          ],
           title: "PEAK",
           price: 1.22,
           caption: "От 1 часа",
@@ -2350,6 +2493,12 @@
         },
         {
           id: "the-forest",
+          appId: 242760,
+          covers: [
+            "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/242760/header.jpg",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/242760/header.jpg",
+            "https://cdn.akamai.steamstatic.com/steam/apps/242760/header.jpg"
+          ],
           title: "THE FOREST",
           price: 1.22,
           caption: "Цена за 1 час",
@@ -2365,6 +2514,12 @@
         },
         {
           id: "rv-there-yet",
+          appId: 3949040,
+          covers: [
+            "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3949040/cae24b4ed7f4531be51f0d63f785b7d253f92dc3/header.jpg",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3949040/cae24b4ed7f4531be51f0d63f785b7d253f92dc3/header.jpg",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3949040/ed2f7080c6622688a72a86ca85af600f2a2bdfb9/ss_ed2f7080c6622688a72a86ca85af600f2a2bdfb9.1920x1080.jpg"
+          ],
           title: "RV There Yet?",
           price: 1.22,
           caption: "Цена за 1 час",
@@ -2380,6 +2535,12 @@
         },
         {
           id: "repo",
+          appId: 3241660,
+          covers: [
+            "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3241660/fda868129a96b58493b4935c7e2c3390b4ebb108/capsule_616x353.jpg",
+            "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3241660/header.jpg",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3241660/fda868129a96b58493b4935c7e2c3390b4ebb108/capsule_616x353.jpg"
+          ],
           title: "R.E.P.O.",
           price: 1.22,
           caption: "Цена за 1 день",
@@ -2395,6 +2556,12 @@
         },
         {
           id: "schedule-i",
+          appId: 3164500,
+          covers: [
+            "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3164500/header.jpg",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3164500/header.jpg",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3164500/ss_74961b6f52d7694b12c272c37d69551fc08a1ccb.1920x1080.jpg"
+          ],
           title: "Schedule I",
           price: 1.22,
           caption: "Цена за 1 день",
@@ -2410,6 +2577,12 @@
         },
         {
           id: "backrooms-escape-together",
+          appId: 2141730,
+          covers: [
+            "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2141730/header.jpg",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2141730/header.jpg",
+            "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2141730/4caad38e0abc643fc2723b00aa70429fac2e5d16/ss_4caad38e0abc643fc2723b00aa70429fac2e5d16.1920x1080.jpg"
+          ],
           title: "Backrooms: Escape Together",
           price: 1.22,
           caption: "Цена за 1 день",
@@ -2425,6 +2598,12 @@
         },
         {
           id: "escape-the-backrooms",
+          appId: 1943950,
+          covers: [
+            "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1943950/f3dac53a5d3e68a4bb67786872b4693260049b26/header.jpg",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1943950/f3dac53a5d3e68a4bb67786872b4693260049b26/header.jpg",
+            "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1943950/header.jpg"
+          ],
           title: "Escape the Backrooms",
           price: 1.22,
           caption: "Цена за 1 час",
@@ -2440,6 +2619,12 @@
         },
         {
           id: "far-cry-6-goty",
+          appId: 2369390,
+          covers: [
+            "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2369390/64af0c6b70ef233bbdff1e5ffe0e397481efb3c9/header.jpg",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2369390/64af0c6b70ef233bbdff1e5ffe0e397481efb3c9/header.jpg",
+            "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2369390/header.jpg"
+          ],
           title: "FAR CRY 6 GAME OF THE YEAR EDITION",
           price: 2.10,
           caption: "Цена за 1 день",
@@ -2595,9 +2780,35 @@
           const iconSvg = ICONS[game.icon] || ICONS.cube;
           const safeUrl = game.url || PROFILE_URL;
           const cardRgb = game.rgb || "180, 205, 255";
+          const coverList = Array.isArray(game.covers) && game.covers.length
+            ? game.covers
+            : (game.appId
+              ? [
+                  `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${game.appId}/header.jpg`,
+                  `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${game.appId}/header.jpg`
+                ]
+              : []);
+          const coverPrimary = coverList[0] || "";
+          const coverFallbacks = coverList.slice(1).join("|");
           const tagsHtml = game.tags.map(function (tag) {
             return `<span class="tag-pill">${escapeHtml(tag)}</span>`;
           }).join("");
+
+          const coverHtml = `
+            <div class="card-cover" style="--cover-bg: ${game.gradient};">
+              <div class="card-cover-fallback" aria-hidden="true">
+                <div
+                  class="game-icon"
+                  style="background: ${game.gradient}; --icon-glow: ${game.glow};"
+                >
+                  <svg viewBox="0 0 24 24">${iconSvg}</svg>
+                </div>
+              </div>
+              ${coverPrimary ? `<img class="card-cover-img" src="${escapeHtml(coverPrimary)}" data-fallbacks="${escapeHtml(coverFallbacks)}" alt="${escapeHtml(game.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />` : ""}
+              <div class="card-cover-scrim" aria-hidden="true"></div>
+              <span class="status-badge"><span class="status-dot"></span><span>В наличии</span></span>
+            </div>
+          `;
 
           if (state.view === "list") {
             return `
@@ -2608,16 +2819,7 @@
                 class="game-card scroll-reveal"
                 style="--card-rgb: ${cardRgb};"
               >
-                <div class="card-top">
-                  <div
-                    class="game-icon"
-                    style="background: ${game.gradient}; --icon-glow: ${game.glow};"
-                    aria-hidden="true"
-                  >
-                    <svg viewBox="0 0 24 24">${iconSvg}</svg>
-                  </div>
-                  <span class="status-badge"><span class="status-dot"></span><span>В наличии</span></span>
-                </div>
+                ${coverHtml}
 
                 <div class="list-info">
                   <h3 class="card-title">${escapeHtml(game.title)}</h3>
@@ -2655,16 +2857,7 @@
               class="game-card scroll-reveal"
               style="--card-rgb: ${cardRgb};"
             >
-              <div class="card-top">
-                <div
-                  class="game-icon"
-                  style="background: ${game.gradient}; --icon-glow: ${game.glow};"
-                  aria-hidden="true"
-                >
-                  <svg viewBox="0 0 24 24">${iconSvg}</svg>
-                </div>
-                <span class="status-badge"><span class="status-dot"></span><span>В наличии</span></span>
-              </div>
+              ${coverHtml}
 
               <h3 class="card-title">${escapeHtml(game.title)}</h3>
               <div class="tags-row">${tagsHtml}</div>
@@ -2689,6 +2882,26 @@
             </a>
           `;
         }).join("");
+
+        gridEl.querySelectorAll(".card-cover-img").forEach(function (img) {
+          img.addEventListener("load", function () {
+            img.classList.add("is-loaded");
+          });
+          img.addEventListener("error", function () {
+            const raw = img.getAttribute("data-fallbacks") || "";
+            const queue = raw ? raw.split("|").filter(Boolean) : [];
+            if (queue.length > 0) {
+              const nextSrc = queue.shift();
+              img.setAttribute("data-fallbacks", queue.join("|"));
+              img.src = nextSrc;
+            } else {
+              img.classList.add("is-failed");
+            }
+          });
+          if (img.complete && img.naturalWidth > 0) {
+            img.classList.add("is-loaded");
+          }
+        });
 
         observeRevealElements(gridEl);
       }
@@ -2906,7 +3119,7 @@
       }
 
       /* ============================================================
-         INTERACTIVE 3D PRISMATIC GLASS CRYSTAL + ENERGY CORE + ORBITS
+         INTERACTIVE 4D TESSERACT CRYSTAL + PLASMA RIBBONS + GOD-RAYS
          ============================================================ */
       const heroStage = document.getElementById("hero3dStage");
       const heroCanvas = document.getElementById("hero3dCanvas");
@@ -2923,6 +3136,27 @@
       function normalizeVec(v) {
         const len = Math.hypot(v.x, v.y, v.z) || 1;
         return { x: v.x / len, y: v.y / len, z: v.z / len };
+      }
+
+      // Curated luxury crystal palettes cycled via Hold-to-Charge (strictly no green)
+      const CRYSTAL_PALETTES = [
+        { p1: [164, 212, 255], p2: [198, 168, 255], p3: [238, 246, 255], core: [122, 166, 255], aura: [138, 134, 245] },
+        { p1: [216, 152, 255], p2: [255, 138, 206], p3: [252, 238, 255], core: [188, 118, 255], aura: [176, 98, 238] },
+        { p1: [255, 208, 120], p2: [255, 134, 88],  p3: [255, 246, 224], core: [255, 178, 92],  aura: [238, 128, 72] },
+        { p1: [110, 182, 255], p2: [152, 168, 255], p3: [232, 244, 255], core: [88, 148, 255],  aura: [92, 126, 236] },
+        { p1: [255, 118, 154], p2: [186, 124, 255], p3: [255, 236, 242], core: [248, 86, 132],  aura: [212, 74, 156] }
+      ];
+      let paletteIdx = 0;
+      const curPal = {
+        p1: CRYSTAL_PALETTES[0].p1.slice(),
+        p2: CRYSTAL_PALETTES[0].p2.slice(),
+        p3: CRYSTAL_PALETTES[0].p3.slice(),
+        core: CRYSTAL_PALETTES[0].core.slice(),
+        aura: CRYSTAL_PALETTES[0].aura.slice()
+      };
+
+      function palStr(arr, alpha) {
+        return `rgba(${Math.round(arr[0])}, ${Math.round(arr[1])}, ${Math.round(arr[2])}, ${alpha})`;
       }
 
       const PHI = (1 + Math.sqrt(5)) / 2;
@@ -2942,6 +3176,24 @@
         [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]
       ];
 
+      // True 4D Tesseract (Hypercube) vertices & 32 edges
+      const TESS_VERTS = [];
+      for (let i = 0; i < 16; i++) {
+        TESS_VERTS.push({
+          x: (i & 1) ? 1 : -1,
+          y: (i & 2) ? 1 : -1,
+          z: (i & 4) ? 1 : -1,
+          w: (i & 8) ? 1 : -1
+        });
+      }
+      const TESS_EDGES = [];
+      for (let i = 0; i < 16; i++) {
+        for (let b = 0; b < 4; b++) {
+          const j = i ^ (1 << b);
+          if (j > i) TESS_EDGES.push([i, j]);
+        }
+      }
+
       // Inner luminous octahedron core
       const CORE_VERTS = [
         { x: 0, y: 0.54, z: 0 },
@@ -2955,6 +3207,19 @@
       const CORE_FACES = [
         [0, 2, 4], [0, 4, 3], [0, 3, 5], [0, 5, 2],
         [1, 4, 2], [1, 3, 4], [1, 5, 3], [1, 2, 5]
+      ];
+
+      // Twin inner reactor rings orbiting the singularity core
+      const CORE_RINGS = [
+        { radius: 0.64, tiltX: 0.85, tiltZ: 0.42, speed: 1.65 },
+        { radius: 0.72, tiltX: -0.78, tiltZ: -0.55, speed: -1.35 }
+      ];
+
+      // 3D Plasma Ribbons weaving continuously around the crystal
+      const PLASMA_RIBBONS = [
+        { radius: 1.38, freq: 2, amp: 0.36, speed: 0.72, tiltX: 0.55, tiltZ: 0.28, phase: 0.0, useP2: false },
+        { radius: 1.48, freq: 3, amp: 0.28, speed: -0.58, tiltX: -0.68, tiltZ: 0.42, phase: 2.1, useP2: true },
+        { radius: 1.56, freq: 2, amp: 0.42, speed: 0.46, tiltX: 0.22, tiltZ: -0.74, phase: 4.2, useP2: false }
       ];
 
       // Floating 3D micro-crystal shards (elongated bipyramids) orbiting the main relic
@@ -2973,42 +3238,41 @@
       ];
 
       const FLOATING_SHARDS = [
-        { orbitR: 1.56, angle: 0.3,  speed: 0.34,  tiltX: 0.48,  tiltZ: 0.25,  size: 0.115, spinX: 1.4,  spinY: 1.9,  tint: [176, 214, 255] },
-        { orbitR: 1.72, angle: 1.45, speed: -0.28, tiltX: -0.56, tiltZ: 0.44,  size: 0.10,  spinX: -1.6, spinY: 1.3,  tint: [204, 174, 255] },
-        { orbitR: 1.48, angle: 2.6,  speed: 0.42,  tiltX: 0.72,  tiltZ: -0.36, size: 0.095, spinX: 1.9,  spinY: -1.5, tint: [158, 198, 255] },
-        { orbitR: 1.82, angle: 3.7,  speed: -0.24, tiltX: -0.34, tiltZ: -0.52, size: 0.11,  spinX: -1.2, spinY: -1.8, tint: [224, 236, 255] },
-        { orbitR: 1.62, angle: 4.85, speed: 0.36,  tiltX: 0.24,  tiltZ: 0.68,  size: 0.09,  spinX: 1.7,  spinY: 1.1,  tint: [188, 168, 255] },
-        { orbitR: 1.52, angle: 5.8,  speed: -0.38, tiltX: -0.68, tiltZ: 0.18,  size: 0.105, spinX: -1.5, spinY: 2.0,  tint: [164, 212, 255] }
+        { orbitR: 1.56, angle: 0.3,  speed: 0.34,  tiltX: 0.48,  tiltZ: 0.25,  size: 0.115, spinX: 1.4,  spinY: 1.9,  useP2: false },
+        { orbitR: 1.72, angle: 1.45, speed: -0.28, tiltX: -0.56, tiltZ: 0.44,  size: 0.10,  spinX: -1.6, spinY: 1.3,  useP2: true  },
+        { orbitR: 1.48, angle: 2.6,  speed: 0.42,  tiltX: 0.72,  tiltZ: -0.36, size: 0.095, spinX: 1.9,  spinY: -1.5, useP2: false },
+        { orbitR: 1.82, angle: 3.7,  speed: -0.24, tiltX: -0.34, tiltZ: -0.52, size: 0.11,  spinX: -1.2, spinY: -1.8, useP2: true  },
+        { orbitR: 1.62, angle: 4.85, speed: 0.36,  tiltX: 0.24,  tiltZ: 0.68,  size: 0.09,  spinX: 1.7,  spinY: 1.1,  useP2: true  },
+        { orbitR: 1.52, angle: 5.8,  speed: -0.38, tiltX: -0.68, tiltZ: 0.18,  size: 0.105, spinX: -1.5, spinY: 2.0,  useP2: false }
       ];
 
-      // Outer floating wireframe octahedron cage
-      const OUTER_VERTS = [
-        { x: 0, y: 1.36, z: 0 },
-        { x: 0, y: -1.36, z: 0 },
-        { x: 1.36, y: 0, z: 0 },
-        { x: -1.36, y: 0, z: 0 },
-        { x: 0, y: 0, z: 1.36 },
-        { x: 0, y: 0, z: -1.36 }
-      ];
-
-      const OUTER_EDGES = [
-        [0, 2], [0, 3], [0, 4], [0, 5],
-        [1, 2], [1, 3], [1, 4], [1, 5],
-        [2, 4], [4, 3], [3, 5], [5, 2]
-      ];
-
-      // Orbital comet rings (strictly ice-blue / silver-violet palette, no green)
+      // Orbital comet rings
       const ORBIT_RINGS = [
-        { radius: 1.64, tiltX: 1.08, tiltZ: 0.36, speed: 0.42, cometOffset: 0.4, color: [168, 212, 255] },
-        { radius: 1.84, tiltX: -0.82, tiltZ: -0.58, speed: -0.31, cometOffset: 3.1, color: [198, 168, 255] }
+        { radius: 1.64, tiltX: 1.08, tiltZ: 0.36, speed: 0.42, cometOffset: 0.4, useP2: false },
+        { radius: 1.84, tiltX: -0.82, tiltZ: -0.58, speed: -0.31, cometOffset: 3.1, useP2: true }
       ];
 
       const GYRO_RING = { radius: 1.42, tiltX: 0.44, tiltZ: -0.78, speed: 0.18 };
 
+      // Precision 3D Astrolabe Equatorial Ring with segmented energy arcs & compass diamonds
+      const ASTROLABE_RING = { radius: 1.96, tiltX: 1.24, tiltZ: -0.22, speed: -0.14 };
+
+      // Rising holographic levitation motes drifting upward from floor projector into the crystal
+      const HOLO_MOTES = Array.from({ length: 18 }, function (_, idx) {
+        return {
+          xOff: ((idx * 37) % 100) / 100 * 2 - 1,
+          phase: (idx / 18) + (idx % 3) * 0.17,
+          speed: 0.24 + (idx % 5) * 0.06,
+          size: 0.9 + (idx % 3) * 0.45,
+          sway: 6 + (idx % 4) * 3.5,
+          useP2: idx % 2 === 1
+        };
+      });
+
       // Ambient 3D stardust around the crystal
-      const ORBIT_PARTICLES = Array.from({ length: 28 }, function (_, idx) {
-        const theta = (idx / 28) * Math.PI * 2 + (idx % 3) * 0.4;
-        const phi = Math.acos(1 - 2 * ((idx + 0.5) / 28));
+      const ORBIT_PARTICLES = Array.from({ length: 30 }, function (_, idx) {
+        const theta = (idx / 30) * Math.PI * 2 + (idx % 3) * 0.4;
+        const phi = Math.acos(1 - 2 * ((idx + 0.5) / 30));
         const r = 1.45 + (idx % 5) * 0.16;
         return {
           x: Math.sin(phi) * Math.cos(theta) * r,
@@ -3016,11 +3280,16 @@
           z: Math.sin(phi) * Math.sin(theta) * r,
           size: 1.0 + (idx % 3) * 0.55,
           phase: idx * 0.9,
-          tint: idx % 3 === 0 ? "214, 194, 255" : idx % 3 === 1 ? "178, 216, 255" : "240, 246, 255"
+          slot: idx % 3
         };
       });
 
       const RIM_LIGHT = normalizeVec({ x: 0.68, y: 0.44, z: 0.32 });
+
+      // Per-face tactile hover energy & prismatic scan sweep state
+      const faceHoverGlow = new Float32Array(ICO_FACES.length);
+      let hoveredFaceIdx = -1;
+      let prismSweepPhase = -2.2;
 
       let baseRotX = 0.35;
       let baseRotY = 0.55;
@@ -3036,6 +3305,12 @@
       let hoverEnergy = 0;
       let pulseEnergy = 0;
       let spinEnergy = 0;
+      let supernovaEnergy = 0;
+      let shakeEnergy = 0;
+      let chargeLevel = 0;
+      let isHolding3D = false;
+      let holdDuration = 0;
+      let lastClickTime = 0;
       let explodePos = 0;
       let explodeVel = 0;
       let isDragging3D = false;
@@ -3047,8 +3322,10 @@
       let dragMoved = false;
       let ringTime = 0;
       let flickSparkCooldown = 0;
+      let trailCooldown = 0;
       const shockwaves = [];
       const burstSparks = [];
+      const cursorTrail = [];
 
       function refreshStageRect() {
         stageRect = heroStage.getBoundingClientRect();
@@ -3088,6 +3365,38 @@
         };
       }
 
+      function project4Dto3D(v, aXW, aYW, aZW, scale4D) {
+        let x = v.x, y = v.y, z = v.z, w = v.w;
+
+        const cXW = Math.cos(aXW), sXW = Math.sin(aXW);
+        const x1 = x * cXW - w * sXW;
+        const w1 = x * sXW + w * cXW;
+        x = x1; w = w1;
+
+        const cYW = Math.cos(aYW), sYW = Math.sin(aYW);
+        const y1 = y * cYW - w * sYW;
+        const w2 = y * sYW + w * cYW;
+        y = y1; w = w2;
+
+        const cZW = Math.cos(aZW), sZW = Math.sin(aZW);
+        const z1 = z * cZW - w * sZW;
+        const w3 = z * sZW + w * cZW;
+        z = z1; w = w3;
+
+        const dist4 = 3.1;
+        const proj = scale4D / (dist4 - w);
+        return { x: x * proj, y: y * proj, z: z * proj, w: w };
+      }
+
+      function pointInTriangle(px, py, a, b, c) {
+        const d1 = (px - b.x) * (a.y - b.y) - (a.x - b.x) * (py - b.y);
+        const d2 = (px - c.x) * (b.y - c.y) - (b.x - c.x) * (py - c.y);
+        const d3 = (px - a.x) * (c.y - a.y) - (c.x - a.x) * (py - a.y);
+        const hasNeg = (d1 < 0) || (d2 < 0) || (d3 < 0);
+        const hasPos = (d1 > 0) || (d2 > 0) || (d3 > 0);
+        return !(hasNeg && hasPos);
+      }
+
       function computeRingPoint(radius, tiltX, tiltZ, angle, ax, ay, scale, fov, cx, cy) {
         const cosTX = Math.cos(tiltX);
         const sinTX = Math.sin(tiltX);
@@ -3105,12 +3414,13 @@
         return project3D(rp, scale, fov, cx, cy);
       }
 
-      function buildRingGeometry(ringCfg, spin, ax, ay, scale, fov, cx, cy) {
+      function buildRingGeometry(ringCfg, spin, ax, ay, scale, fov, cx, cy, pullScale) {
         const segs = 68;
+        const r = ringCfg.radius * pullScale;
         const pts = [];
         for (let i = 0; i <= segs; i++) {
           const a = (i / segs) * Math.PI * 2 + spin;
-          pts.push(computeRingPoint(ringCfg.radius, ringCfg.tiltX, ringCfg.tiltZ, a, ax, ay, scale, fov, cx, cy));
+          pts.push(computeRingPoint(r, ringCfg.tiltX, ringCfg.tiltZ, a, ax, ay, scale, fov, cx, cy));
         }
 
         const cometAngle = ringCfg.cometOffset + spin * 1.5;
@@ -3118,17 +3428,17 @@
         const trail = [];
         for (let t = 0; t < trailLen; t++) {
           const a = cometAngle - (ringCfg.speed > 0 ? 1 : -1) * t * 0.048;
-          trail.push(computeRingPoint(ringCfg.radius, ringCfg.tiltX, ringCfg.tiltZ, a, ax, ay, scale, fov, cx, cy));
+          trail.push(computeRingPoint(r, ringCfg.tiltX, ringCfg.tiltZ, a, ax, ay, scale, fov, cx, cy));
         }
 
-        return { pts: pts, trail: trail, color: ringCfg.color };
+        return { pts: pts, trail: trail, useP2: ringCfg.useP2 };
       }
 
       function drawRingPass(ringGeom, isFrontPass, energyBoost) {
         const pts = ringGeom.pts;
-        const c = ringGeom.color;
+        const c = ringGeom.useP2 ? curPal.p2 : curPal.p1;
         const baseAlpha = (isFrontPass ? 0.28 : 0.1) + energyBoost * 0.1;
-        hCtx.strokeStyle = `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${Math.min(0.65, baseAlpha).toFixed(3)})`;
+        hCtx.strokeStyle = palStr(c, Math.min(0.65, baseAlpha).toFixed(3));
         hCtx.lineWidth = isFrontPass ? 1.2 : 0.8;
         hCtx.beginPath();
 
@@ -3159,7 +3469,7 @@
             const pB = ringGeom.trail[i + 1];
             const ratio = 1 - i / ringGeom.trail.length;
             const fade = ratio * ratio * (isFrontPass ? 0.78 + energyBoost * 0.18 : 0.3);
-            hCtx.strokeStyle = `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${Math.min(0.95, fade).toFixed(3)})`;
+            hCtx.strokeStyle = palStr(c, Math.min(0.95, fade).toFixed(3));
             hCtx.lineWidth = Math.max(0.7, ratio * (isFrontPass ? 2.9 : 1.5));
             hCtx.beginPath();
             hCtx.moveTo(pA.x, pA.y);
@@ -3171,7 +3481,7 @@
           const glowRadius = isFrontPass ? 13 + energyBoost * 4 : 6.5;
           const glow = hCtx.createRadialGradient(head.x, head.y, 0, head.x, head.y, glowRadius);
           glow.addColorStop(0, `rgba(252, 254, 255, ${(isFrontPass ? 0.96 : 0.45).toFixed(2)})`);
-          glow.addColorStop(0.4, `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${(isFrontPass ? 0.5 : 0.18).toFixed(2)})`);
+          glow.addColorStop(0.4, palStr(c, (isFrontPass ? 0.5 : 0.18).toFixed(2)));
           glow.addColorStop(1, "rgba(0, 0, 0, 0)");
           hCtx.fillStyle = glow;
           hCtx.beginPath();
@@ -3186,32 +3496,199 @@
         }
       }
 
+      // 3D Plasma Ribbon weaving around the crystal in front/back depth passes
+      function drawPlasmaRibbonPass(ribbon, ax, ay, scale, fov, cx, cy, isFrontPass, energyBoost, pullScale) {
+        const segs = 48;
+        const rBase = ribbon.radius * pullScale;
+        const col = ribbon.useP2 ? curPal.p2 : curPal.p1;
+        const cosTX = Math.cos(ribbon.tiltX);
+        const sinTX = Math.sin(ribbon.tiltX);
+        const cosTZ = Math.cos(ribbon.tiltZ);
+        const sinTZ = Math.sin(ribbon.tiltZ);
+
+        const pts = [];
+        for (let i = 0; i <= segs; i++) {
+          const u = i / segs;
+          const ang = u * Math.PI * 2 + ringTime * ribbon.speed + ribbon.phase;
+          const wave = Math.sin(u * Math.PI * 2 * ribbon.freq + ringTime * 1.8) * ribbon.amp * pullScale;
+          const x = Math.cos(ang) * rBase;
+          const y = wave;
+          const z = Math.sin(ang) * rBase;
+
+          const y1 = y * cosTX - z * sinTX;
+          const z1 = y * sinTX + z * cosTX;
+          const x2 = x * cosTZ - y1 * sinTZ;
+          const y2 = x * sinTZ + y1 * cosTZ;
+
+          const rp = rotate3D({ x: x2, y: y2, z: z1 }, ax * 0.72, ay * 0.72);
+          pts.push(project3D(rp, scale, fov, cx, cy));
+        }
+
+        hCtx.save();
+        hCtx.globalCompositeOperation = "lighter";
+        hCtx.lineCap = "round";
+        for (let i = 0; i < pts.length - 1; i++) {
+          const pA = pts[i];
+          const pB = pts[i + 1];
+          const avgZ = (pA.z + pB.z) * 0.5;
+          if (isFrontPass ? avgZ < 0 : avgZ >= 0) continue;
+
+          const pulse = 0.5 + 0.5 * Math.sin((i / segs) * Math.PI * 4 - ringTime * 3.4 + ribbon.phase);
+          const alpha = (isFrontPass ? 0.12 + pulse * 0.28 : 0.04 + pulse * 0.1) + energyBoost * (isFrontPass ? 0.12 : 0.04);
+          hCtx.strokeStyle = palStr(col, Math.min(0.75, alpha).toFixed(3));
+          hCtx.lineWidth = (isFrontPass ? 1.0 + pulse * 1.7 : 0.75);
+          hCtx.beginPath();
+          hCtx.moveTo(pA.x, pA.y);
+          hCtx.lineTo(pB.x, pB.y);
+          hCtx.stroke();
+        }
+        hCtx.restore();
+      }
+
+      // Volumetric God-Rays shining outward from the luminous core through crystal seams
+      function drawVolumetricGodRays(cx, cy, scale, energyBoost) {
+        const rayCount = 8;
+        const rayPower = 0.11 + energyBoost * 0.16 + Math.max(0, explodePos) * 0.45 + chargeLevel * 0.18;
+        if (rayPower < 0.04) return;
+
+        hCtx.save();
+        hCtx.globalCompositeOperation = "lighter";
+        for (let i = 0; i < rayCount; i++) {
+          const ang = (i / rayCount) * Math.PI * 2 + ringTime * (i % 2 === 0 ? 0.22 : -0.17);
+          const spread = 0.11 + (i % 3) * 0.035;
+          const len = scale * (1.55 + (i % 3) * 0.28 + Math.max(0, explodePos) * 1.4 + supernovaEnergy * 0.9);
+          const col = i % 2 === 0 ? curPal.p1 : curPal.p2;
+          const xEnd = cx + Math.cos(ang) * len;
+          const yEnd = cy + Math.sin(ang) * len;
+
+          const grad = hCtx.createLinearGradient(cx, cy, xEnd, yEnd);
+          grad.addColorStop(0, palStr(curPal.p3, Math.min(0.42, rayPower).toFixed(3)));
+          grad.addColorStop(0.45, palStr(col, Math.min(0.22, rayPower * 0.52).toFixed(3)));
+          grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+
+          hCtx.fillStyle = grad;
+          hCtx.beginPath();
+          hCtx.moveTo(cx, cy);
+          hCtx.lineTo(cx + Math.cos(ang - spread) * len, cy + Math.sin(ang - spread) * len);
+          hCtx.lineTo(cx + Math.cos(ang + spread) * len, cy + Math.sin(ang + spread) * len);
+          hCtx.closePath();
+          hCtx.fill();
+        }
+        hCtx.restore();
+      }
+
+      // 3D Astrolabe Ring: precision segmented orbital arcs + 4 glowing diamond compass pointers
+      function drawAstrolabePass(spin, ax, ay, scale, fov, cx, cy, isFrontPass, energyBoost, pullScale) {
+        const r = ASTROLABE_RING.radius * pullScale;
+        const arcCount = 4;
+        const segsPerArc = 14;
+        const arcSpan = Math.PI * 0.34;
+        const baseAlpha = (isFrontPass ? 0.34 : 0.11) + energyBoost * 0.14;
+
+        hCtx.save();
+        hCtx.globalCompositeOperation = "lighter";
+        for (let aIdx = 0; aIdx < arcCount; aIdx++) {
+          const aStart = spin + (aIdx / arcCount) * Math.PI * 2;
+          const col = aIdx % 2 === 0 ? curPal.p1 : curPal.p2;
+          hCtx.strokeStyle = palStr(col, Math.min(0.75, baseAlpha).toFixed(3));
+          hCtx.lineWidth = isFrontPass ? 1.35 : 0.75;
+          hCtx.beginPath();
+
+          let drawing = false;
+          for (let s = 0; s <= segsPerArc; s++) {
+            const ang = aStart + (s / segsPerArc) * arcSpan;
+            const pt = computeRingPoint(r, ASTROLABE_RING.tiltX, ASTROLABE_RING.tiltZ, ang, ax * 0.65, ay * 0.65, scale, fov, cx, cy);
+            const inPass = isFrontPass ? pt.z >= 0 : pt.z < 0;
+            if (inPass) {
+              if (!drawing) {
+                hCtx.moveTo(pt.x, pt.y);
+                drawing = true;
+              }
+              hCtx.lineTo(pt.x, pt.y);
+            } else {
+              drawing = false;
+            }
+          }
+          hCtx.stroke();
+
+          // Glowing compass diamond node at the midpoint of each astrolabe arc
+          const midAng = aStart + arcSpan * 0.5;
+          const midPt = computeRingPoint(r + 0.06, ASTROLABE_RING.tiltX, ASTROLABE_RING.tiltZ, midAng, ax * 0.65, ay * 0.65, scale, fov, cx, cy);
+          if (isFrontPass ? midPt.z >= 0 : midPt.z < 0) {
+            const dSize = isFrontPass ? 3.2 + energyBoost * 1.1 : 1.9;
+            hCtx.fillStyle = palStr(curPal.p3, Math.min(0.95, baseAlpha * 1.9).toFixed(3));
+            hCtx.beginPath();
+            hCtx.moveTo(midPt.x, midPt.y - dSize);
+            hCtx.lineTo(midPt.x + dSize * 0.72, midPt.y);
+            hCtx.lineTo(midPt.x, midPt.y + dSize);
+            hCtx.lineTo(midPt.x - dSize * 0.72, midPt.y);
+            hCtx.closePath();
+            hCtx.fill();
+          }
+        }
+        hCtx.restore();
+      }
+
+      // Twin 3D Energy Helix spiraling inside the glass crystal around the diamond core
+      function drawInnerHelix(ax, ay, scale, fov, cx, cy, coreScale, energyBoost) {
+        const turns = 2.2;
+        const steps = 32;
+        const helixR = 0.58 * coreScale;
+        const helixH = 0.86 * coreScale;
+
+        hCtx.save();
+        hCtx.globalCompositeOperation = "lighter";
+        for (let strand = 0; strand < 2; strand++) {
+          const offset = strand * Math.PI;
+          const col = strand === 0 ? curPal.p1 : curPal.p2;
+          hCtx.strokeStyle = palStr(col, Math.min(0.76, 0.28 + energyBoost * 0.24).toFixed(3));
+          hCtx.lineWidth = 1.05 + energyBoost * 0.45;
+          hCtx.beginPath();
+          for (let i = 0; i <= steps; i++) {
+            const u = i / steps;
+            const taper = Math.sin(u * Math.PI);
+            const ang = u * Math.PI * 2 * turns + ringTime * 2.4 + offset;
+            const localPt = {
+              x: Math.cos(ang) * helixR * taper,
+              y: (u - 0.5) * 2 * helixH,
+              z: Math.sin(ang) * helixR * taper
+            };
+            const rp = rotate3D(localPt, -ax * 0.85, -ay * 0.95);
+            const proj = project3D(rp, scale, fov, cx, cy);
+            if (i === 0) hCtx.moveTo(proj.x, proj.y);
+            else hCtx.lineTo(proj.x, proj.y);
+          }
+          hCtx.stroke();
+        }
+        hCtx.restore();
+      }
+
       // Precision segmented gyroscopic ring with glowing tick marks
-      function drawGyroRingPass(spin, ax, ay, scale, fov, cx, cy, isFrontPass, energyBoost) {
-        const ticks = 36;
-        const innerR = GYRO_RING.radius - 0.045;
-        const outerR = GYRO_RING.radius + 0.045;
+      function drawGyroRingPass(spin, ax, ay, scale, fov, cx, cy, isFrontPass, energyBoost, pullScale) {
+        const ticks = 42;
+        const innerR = (GYRO_RING.radius - 0.045) * pullScale;
+        const outerR = (GYRO_RING.radius + 0.045) * pullScale;
         const alphaBase = (isFrontPass ? 0.24 : 0.08) + energyBoost * 0.12;
 
         hCtx.lineWidth = isFrontPass ? 1.0 : 0.7;
         for (let i = 0; i < ticks; i++) {
           const a = (i / ticks) * Math.PI * 2 + spin;
-          const isMajor = i % 6 === 0;
+          const isMajor = i % 7 === 0;
           const pIn = computeRingPoint(isMajor ? innerR - 0.035 : innerR, GYRO_RING.tiltX, GYRO_RING.tiltZ, a, ax, ay, scale, fov, cx, cy);
           const pOut = computeRingPoint(isMajor ? outerR + 0.035 : outerR, GYRO_RING.tiltX, GYRO_RING.tiltZ, a, ax, ay, scale, fov, cx, cy);
           const avgZ = (pIn.z + pOut.z) * 0.5;
           if (isFrontPass ? avgZ < 0 : avgZ >= 0) continue;
 
           hCtx.strokeStyle = isMajor
-            ? `rgba(218, 232, 255, ${Math.min(0.85, alphaBase * 2.1).toFixed(3)})`
-            : `rgba(176, 198, 240, ${Math.min(0.5, alphaBase).toFixed(3)})`;
+            ? palStr(curPal.p3, Math.min(0.88, alphaBase * 2.1).toFixed(3))
+            : palStr(curPal.p1, Math.min(0.52, alphaBase).toFixed(3));
           hCtx.beginPath();
           hCtx.moveTo(pIn.x, pIn.y);
           hCtx.lineTo(pOut.x, pOut.y);
           hCtx.stroke();
 
           if (isMajor && isFrontPass) {
-            hCtx.fillStyle = `rgba(240, 247, 255, ${Math.min(0.95, alphaBase * 2.4).toFixed(3)})`;
+            hCtx.fillStyle = palStr(curPal.p3, Math.min(0.95, alphaBase * 2.4).toFixed(3));
             hCtx.beginPath();
             hCtx.arc(pOut.x, pOut.y, 1.55, 0, Math.PI * 2);
             hCtx.fill();
@@ -3219,24 +3696,67 @@
         }
       }
 
-      // Render a faceted 3D orbiting micro-crystal shard
-      function drawMicroShard(shard, ax, ay, scale, fov, cx, cy, keyLight, isFrontPass, energyBoost) {
-        const orbitExpand = 1 + explodePos * 0.75 + hoverEnergy * 0.06;
+      // Render a faceted 3D orbiting micro-crystal shard with curved 3D orbital wake trail
+      function drawMicroShard(shard, ax, ay, scale, fov, cx, cy, keyLight, isFrontPass, energyBoost, pullScale) {
+        const orbitExpand = (1 + explodePos * 0.78 + hoverEnergy * 0.06) * pullScale;
         const a = shard.angle + ringTime * shard.speed;
         const cosTX = Math.cos(shard.tiltX);
         const sinTX = Math.sin(shard.tiltX);
         const cosTZ = Math.cos(shard.tiltZ);
         const sinTZ = Math.sin(shard.tiltZ);
 
-        const ox = Math.cos(a) * shard.orbitR * orbitExpand;
-        const oz = Math.sin(a) * shard.orbitR * orbitExpand;
-        const oy1 = -oz * sinTX;
-        const oz1 = oz * cosTX;
-        const ox2 = ox * cosTZ - oy1 * sinTZ;
-        const oy2 = ox * sinTZ + oy1 * cosTZ;
+        function shardOrbitPos(ang) {
+          const ox = Math.cos(ang) * shard.orbitR * orbitExpand;
+          const oz = Math.sin(ang) * shard.orbitR * orbitExpand;
+          const oy1 = -oz * sinTX;
+          const oz1 = oz * cosTX;
+          const ox2 = ox * cosTZ - oy1 * sinTZ;
+          const oy2 = ox * sinTZ + oy1 * cosTZ;
+          return rotate3D({ x: ox2, y: oy2, z: oz1 }, ax * 0.85, ay * 0.85);
+        }
 
-        const center3D = rotate3D({ x: ox2, y: oy2, z: oz1 }, ax * 0.85, ay * 0.85);
+        const center3D = shardOrbitPos(a);
         if (isFrontPass ? center3D.z < 0 : center3D.z >= 0) return;
+
+        const c = shard.useP2 ? curPal.p2 : curPal.p1;
+        const depthFade = isFrontPass ? 0.92 : 0.42;
+
+        // Luminous 3D curved orbital wake trail following behind each shard
+        const trailSteps = 9;
+        const dirSign = shard.speed >= 0 ? 1 : -1;
+        const trailStepAng = (0.065 + spinEnergy * 0.04 + chargeLevel * 0.04) * dirSign;
+        hCtx.save();
+        hCtx.globalCompositeOperation = "lighter";
+        hCtx.lineCap = "round";
+        let prevTrail = project3D(center3D, scale, fov, cx, cy);
+        for (let t = 1; t <= trailSteps; t++) {
+          const p3 = shardOrbitPos(a - trailStepAng * t);
+          const p2 = project3D(p3, scale, fov, cx, cy);
+          const fade = Math.pow(1 - t / (trailSteps + 1), 1.8) * (isFrontPass ? 0.56 + energyBoost * 0.2 : 0.2);
+          hCtx.strokeStyle = palStr(c, Math.min(0.85, fade).toFixed(3));
+          hCtx.lineWidth = Math.max(0.55, (1 - t / (trailSteps + 1)) * (isFrontPass ? 2.1 : 1.1));
+          hCtx.beginPath();
+          hCtx.moveTo(prevTrail.x, prevTrail.y);
+          hCtx.lineTo(p2.x, p2.y);
+          hCtx.stroke();
+          prevTrail = p2;
+        }
+
+        // Subtle gravity tether connecting shard to crystal core during charge or high spin
+        const tetherPower = Math.max(chargeLevel, supernovaEnergy * 0.85, Math.max(0, spinEnergy - 0.35) * 0.9);
+        if (tetherPower > 0.12 && isFrontPass) {
+          const sProj = project3D(center3D, scale, fov, cx, cy);
+          const tGrad = hCtx.createLinearGradient(cx, cy, sProj.x, sProj.y);
+          tGrad.addColorStop(0, palStr(curPal.p3, (tetherPower * 0.38).toFixed(3)));
+          tGrad.addColorStop(1, palStr(c, (tetherPower * 0.08).toFixed(3)));
+          hCtx.strokeStyle = tGrad;
+          hCtx.lineWidth = 0.85;
+          hCtx.beginPath();
+          hCtx.moveTo(cx, cy);
+          hCtx.lineTo(sProj.x, sProj.y);
+          hCtx.stroke();
+        }
+        hCtx.restore();
 
         const srx = ringTime * shard.spinX + ax;
         const sry = ringTime * shard.spinY + ay;
@@ -3258,9 +3778,6 @@
           SHARD_FACES
         );
 
-        const depthFade = isFrontPass ? 0.92 : 0.42;
-        const c = shard.tint;
-
         for (let i = 0; i < sortedFaces.length; i++) {
           const item = sortedFaces[i];
           if (item.nz <= 0) continue;
@@ -3276,9 +3793,9 @@
           hCtx.lineTo(p2.x, p2.y);
           hCtx.closePath();
 
-          hCtx.fillStyle = `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${(alpha * 0.58).toFixed(3)})`;
+          hCtx.fillStyle = palStr(c, (alpha * 0.58).toFixed(3));
           hCtx.fill();
-          hCtx.strokeStyle = `rgba(242, 248, 255, ${(alpha * 0.92).toFixed(3)})`;
+          hCtx.strokeStyle = palStr(curPal.p3, (alpha * 0.92).toFixed(3));
           hCtx.lineWidth = isFrontPass ? 0.85 : 0.55;
           hCtx.stroke();
         }
@@ -3296,7 +3813,7 @@
         hCtx.save();
         hCtx.globalCompositeOperation = "lighter";
 
-        hCtx.strokeStyle = `rgba(166, 198, 255, ${(alpha * 0.45).toFixed(3)})`;
+        hCtx.strokeStyle = palStr(curPal.p1, (alpha * 0.48).toFixed(3));
         hCtx.lineWidth = 2.6;
         hCtx.beginPath();
         hCtx.moveTo(x1, y1);
@@ -3314,7 +3831,7 @@
         hCtx.lineTo(x2, y2);
         hCtx.stroke();
 
-        hCtx.strokeStyle = `rgba(242, 248, 255, ${Math.min(0.95, alpha).toFixed(3)})`;
+        hCtx.strokeStyle = palStr(curPal.p3, Math.min(0.95, alpha).toFixed(3));
         hCtx.lineWidth = 0.95;
         hCtx.beginPath();
         hCtx.moveTo(pts[0].x, pts[0].y);
@@ -3325,30 +3842,45 @@
         hCtx.restore();
       }
 
+      // Cinematic horizontal anamorphic lens streak on strong glass highlights
+      function drawAnamorphicGlint(x, y, widthPx, alpha) {
+        hCtx.save();
+        hCtx.globalCompositeOperation = "lighter";
+        const grad = hCtx.createLinearGradient(x - widthPx, y, x + widthPx, y);
+        grad.addColorStop(0, "rgba(0, 0, 0, 0)");
+        grad.addColorStop(0.32, palStr(curPal.p1, (alpha * 0.35).toFixed(3)));
+        grad.addColorStop(0.5, palStr(curPal.p3, Math.min(0.95, alpha).toFixed(3)));
+        grad.addColorStop(0.68, palStr(curPal.p2, (alpha * 0.35).toFixed(3)));
+        grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+        hCtx.fillStyle = grad;
+        hCtx.fillRect(x - widthPx, y - 1.1, widthPx * 2, 2.2);
+        hCtx.restore();
+      }
+
       function drawStarFlare(x, y, radius, alpha) {
         hCtx.save();
         hCtx.globalCompositeOperation = "lighter";
         hCtx.translate(x, y);
         const halo = hCtx.createRadialGradient(0, 0, 0, 0, 0, radius * 3.1);
         halo.addColorStop(0, `rgba(250, 252, 255, ${(alpha * 0.95).toFixed(3)})`);
-        halo.addColorStop(0.32, `rgba(172, 208, 255, ${(alpha * 0.45).toFixed(3)})`);
-        halo.addColorStop(0.65, `rgba(182, 148, 255, ${(alpha * 0.16).toFixed(3)})`);
-        halo.addColorStop(1, "rgba(176, 206, 255, 0)");
+        halo.addColorStop(0.32, palStr(curPal.p1, (alpha * 0.45).toFixed(3)));
+        halo.addColorStop(0.65, palStr(curPal.p2, (alpha * 0.16).toFixed(3)));
+        halo.addColorStop(1, "rgba(0, 0, 0, 0)");
         hCtx.fillStyle = halo;
         hCtx.beginPath();
         hCtx.arc(0, 0, radius * 3.1, 0, Math.PI * 2);
         hCtx.fill();
 
-        hCtx.strokeStyle = `rgba(244, 249, 255, ${(alpha * 0.82).toFixed(3)})`;
+        hCtx.strokeStyle = palStr(curPal.p3, (alpha * 0.82).toFixed(3));
         hCtx.lineWidth = 0.9;
         hCtx.beginPath();
-        hCtx.moveTo(-radius * 2.5, 0);
-        hCtx.lineTo(radius * 2.5, 0);
-        hCtx.moveTo(0, -radius * 2.5);
-        hCtx.lineTo(0, radius * 2.5);
+        hCtx.moveTo(-radius * 2.6, 0);
+        hCtx.lineTo(radius * 2.6, 0);
+        hCtx.moveTo(0, -radius * 2.6);
+        hCtx.lineTo(0, radius * 2.6);
         hCtx.stroke();
 
-        hCtx.strokeStyle = `rgba(196, 178, 255, ${(alpha * 0.45).toFixed(3)})`;
+        hCtx.strokeStyle = palStr(curPal.p2, (alpha * 0.45).toFixed(3));
         hCtx.lineWidth = 0.65;
         const diag = radius * 1.15;
         hCtx.beginPath();
@@ -3366,7 +3898,7 @@
       }
 
       function spawnBurstSparks(count, speedBoost) {
-        const maxSparks = 52;
+        const maxSparks = 76;
         for (let i = 0; i < count; i++) {
           if (burstSparks.length >= maxSparks) burstSparks.shift();
           const theta = Math.random() * Math.PI * 2;
@@ -3374,36 +3906,57 @@
           const dirX = Math.sin(phi) * Math.cos(theta);
           const dirY = Math.cos(phi);
           const dirZ = Math.sin(phi) * Math.sin(theta);
-          const speed = (0.9 + Math.random() * 1.55) * speedBoost;
+          const speed = (0.95 + Math.random() * 1.7) * speedBoost;
           burstSparks.push({
-            x: dirX * 0.42,
-            y: dirY * 0.42,
-            z: dirZ * 0.42,
+            x: dirX * 0.38,
+            y: dirY * 0.38,
+            z: dirZ * 0.38,
+            px: dirX * 0.32,
+            py: dirY * 0.32,
+            pz: dirZ * 0.32,
             vx: dirX * speed,
             vy: dirY * speed,
             vz: dirZ * speed,
             life: 1,
-            decay: 1.05 + Math.random() * 0.75,
-            size: 1.1 + Math.random() * 1.65,
-            tint: i % 3 === 0 ? "212, 172, 255" : i % 3 === 1 ? "164, 218, 255" : "250, 252, 255"
+            decay: 0.95 + Math.random() * 0.72,
+            size: 1.15 + Math.random() * 1.75,
+            slot: i % 3
           });
         }
       }
 
       function triggerCrystalPulse() {
         pulseEnergy = 1;
-        explodeVel += 2.35;
-        dragVelY += (Math.random() > 0.5 ? 1 : -1) * 3.1;
+        prismSweepPhase = -1.6;
+        explodeVel += 2.55;
+        dragVelY += (Math.random() > 0.5 ? 1 : -1) * 3.2;
         dragVelX += (Math.random() - 0.5) * 1.6;
-        spawnBurstSparks(22, 1.2);
-        if (shockwaves.length < 4) {
-          shockwaves.push({ progress: 0, delay: 0, tint: "196, 224, 255" });
-          shockwaves.push({ progress: -0.14, delay: 0, tint: "184, 158, 255" });
+        spawnBurstSparks(24, 1.25);
+        if (shockwaves.length < 6) {
+          shockwaves.push({ progress: 0, useP2: false });
+          shockwaves.push({ progress: -0.14, useP2: true });
         }
       }
 
+      function triggerSupernova(cyclePalette) {
+        if (cyclePalette) {
+          paletteIdx = (paletteIdx + 1) % CRYSTAL_PALETTES.length;
+        }
+        pulseEnergy = 1.35;
+        supernovaEnergy = 1;
+        prismSweepPhase = -1.6;
+        shakeEnergy = 1;
+        explodeVel += 4.35;
+        dragVelY += (Math.random() > 0.5 ? 1 : -1) * 6.2;
+        dragVelX += (Math.random() - 0.5) * 3.1;
+        spawnBurstSparks(44, 1.65);
+        shockwaves.push({ progress: 0, useP2: false, big: true });
+        shockwaves.push({ progress: -0.11, useP2: true, big: true });
+        shockwaves.push({ progress: -0.22, useP2: false, big: true });
+      }
+
       function sortMeshFaces(verts, faces) {
-        return faces.map(function (face) {
+        return faces.map(function (face, faceIdx) {
           const a = verts[face[0]];
           const b = verts[face[1]];
           const c = verts[face[2]];
@@ -3423,7 +3976,7 @@
             nx = -nx; ny = -ny; nz = -nz;
           }
 
-          return { face: face, avgZ: fcz, nx: nx, ny: ny, nz: nz };
+          return { idx: faceIdx, face: face, avgX: fcx, avgY: fcy, avgZ: fcz, nx: nx, ny: ny, nz: nz };
         }).sort(function (f1, f2) {
           return f1.avgZ - f2.avgZ;
         });
@@ -3435,16 +3988,50 @@
           return;
         }
 
+        if (hWidth <= 0 || hHeight <= 0) {
+          resizeHero3D();
+          if (hWidth <= 0 || hHeight <= 0) {
+            heroRafId = requestAnimationFrame(renderHero3D);
+            return;
+          }
+        }
+
         if (!lastHeroTime) lastHeroTime = now;
-        const dt = Math.min((now - lastHeroTime) / 1000, 0.05);
+        const dt = Math.max(0, Math.min((now - lastHeroTime) / 1000, 0.05));
         lastHeroTime = now;
+
+        // Smooth palette interpolation
+        const targetPal = CRYSTAL_PALETTES[paletteIdx];
+        const palEase = 1 - Math.exp(-4.8 * dt);
+        for (let c = 0; c < 3; c++) {
+          curPal.p1[c] += (targetPal.p1[c] - curPal.p1[c]) * palEase;
+          curPal.p2[c] += (targetPal.p2[c] - curPal.p2[c]) * palEase;
+          curPal.p3[c] += (targetPal.p3[c] - curPal.p3[c]) * palEase;
+          curPal.core[c] += (targetPal.core[c] - curPal.core[c]) * palEase;
+          curPal.aura[c] += (targetPal.aura[c] - curPal.aura[c]) * palEase;
+        }
+
+        // Hold-to-Charge gravitational buildup
+        if (isHolding3D && !dragMoved) {
+          holdDuration += dt;
+          if (holdDuration > 0.22) {
+            chargeLevel = Math.min(1, chargeLevel + dt * 1.25);
+            baseRotY += (1.2 + chargeLevel * 4.5) * dt;
+            baseRotX += (0.4 + chargeLevel * 1.6) * dt;
+          }
+        } else {
+          chargeLevel = Math.max(0, chargeLevel - dt * 4.5);
+        }
 
         const velMag = Math.hypot(dragVelX, dragVelY);
         const targetSpinEnergy = Math.min(1, velMag / 4.2);
         spinEnergy += (targetSpinEnergy - spinEnergy) * (1 - Math.exp(-6.0 * dt));
 
-        ringTime += dt * (0.78 + spinEnergy * 0.85);
+        ringTime += dt * (0.78 + spinEnergy * 0.85 + chargeLevel * 1.55 + supernovaEnergy * 0.9);
+        prismSweepPhase += dt * (1.15 + spinEnergy * 0.8 + pulseEnergy * 1.35);
+        if (prismSweepPhase > 4.2) prismSweepPhase = -2.2;
         if (flickSparkCooldown > 0) flickSparkCooldown -= dt;
+        if (trailCooldown > 0) trailCooldown -= dt;
 
         if (!isDragging3D) {
           baseRotX += (0.14 + dragVelX) * dt;
@@ -3459,12 +4046,18 @@
         hoverCurrentY += (hoverTargetY - hoverCurrentY) * hoverSmooth;
         hoverEnergy += ((isHovering3D ? 1 : 0) - hoverEnergy) * (1 - Math.exp(-5.5 * dt));
         pulseEnergy *= Math.exp(-2.6 * dt);
+        supernovaEnergy *= Math.exp(-1.7 * dt);
+        shakeEnergy *= Math.exp(-8.5 * dt);
 
-        // Spring physics for exploded glass facet separation
-        const targetExplode = 0.012 + hoverEnergy * 0.05 + spinEnergy * 0.11;
+        // Spring physics for exploded glass facet separation (compresses inward while charging)
+        const targetExplode = chargeLevel > 0
+          ? -chargeLevel * 0.085
+          : (0.015 + hoverEnergy * 0.055 + spinEnergy * 0.12 + supernovaEnergy * 0.16);
         const springForce = (targetExplode - explodePos) * 44;
-        explodeVel = (explodeVel + springForce * dt) * Math.exp(-6.8 * dt);
-        explodePos = Math.max(0, Math.min(0.36, explodePos + explodeVel * dt));
+        explodeVel = (explodeVel + springForce * dt) * Math.exp(-6.5 * dt);
+        explodePos = Math.max(-0.1, Math.min(0.46, explodePos + explodeVel * dt));
+
+        const pullScale = 1 - chargeLevel * 0.24;
 
         // Dynamic light source sweeps with cursor position
         const keyLight = normalizeVec({
@@ -3482,48 +4075,111 @@
 
         const floatPhase = Math.sin(ringTime * 1.45);
         const floatY = floatPhase * 5.0;
-        const cx = hWidth * 0.5;
-        const cy = hHeight * 0.48 + floatY;
-        const scale = Math.min(hWidth, hHeight) * 0.252;
+        const shakeAmp = (shakeEnergy * 4.5) + (chargeLevel * chargeLevel * 2.2);
+        const shakeX = shakeAmp > 0.05 ? (Math.sin(now * 0.09) * shakeAmp) : 0;
+        const shakeY = shakeAmp > 0.05 ? (Math.cos(now * 0.11) * shakeAmp) : 0;
+        const cx = hWidth * 0.5 + shakeX;
+        const cy = hHeight * 0.47 + floatY + shakeY;
+        const scale = Math.max(10, Math.min(hWidth, hHeight) * 0.25);
         const fov = 4.4;
         const ax = baseRotX + hoverCurrentX * 0.34;
         const ay = baseRotY + hoverCurrentY * 0.34;
-        const energyBoost = hoverEnergy * 0.42 + pulseEnergy * 0.92 + spinEnergy * 0.62;
-        const breathe = 1 + Math.sin(ringTime * 2.2) * 0.018 + pulseEnergy * 0.04;
+        const energyBoost = hoverEnergy * 0.42 + pulseEnergy * 0.92 + spinEnergy * 0.62 + chargeLevel * 0.85 + supernovaEnergy * 0.75;
+        const breathe = (1 + Math.sin(ringTime * 2.2) * 0.018 + pulseEnergy * 0.045) * (1 - chargeLevel * 0.09);
 
-        // 0. Holographic caustic floor reflection directly beneath the levitating crystal
-        const floorY = hHeight * 0.48 + scale * 1.58;
-        if (floorY < hHeight + 20) {
+        // 0. Holographic projector cone & multi-ring caustic platform below the levitating relic
+        const floorY = hHeight * 0.47 + scale * 1.56;
+        if (floorY < hHeight + 24) {
           const proximity = 0.5 + 0.5 * floatPhase;
-          const reflRx = scale * (0.98 - proximity * 0.14 + explodePos * 0.65);
-          const reflRy = scale * (0.17 - proximity * 0.02);
-          const reflAlpha = (0.12 + proximity * 0.07 + energyBoost * 0.12);
+          const reflRx = Math.max(1, scale * (1.02 - proximity * 0.14 + Math.max(0, explodePos) * 0.62) * pullScale);
+          const reflRy = Math.max(1, scale * (0.18 - proximity * 0.02));
+          const reflAlpha = 0.13 + proximity * 0.07 + energyBoost * 0.12;
 
           hCtx.save();
           hCtx.globalCompositeOperation = "lighter";
+
+          // Soft upward projection beam
+          const coneGrad = hCtx.createLinearGradient(cx, floorY, cx, cy);
+          coneGrad.addColorStop(0, palStr(curPal.p1, Math.min(0.26, reflAlpha * 0.68).toFixed(3)));
+          coneGrad.addColorStop(0.55, palStr(curPal.p2, Math.min(0.11, reflAlpha * 0.30).toFixed(3)));
+          coneGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+          hCtx.fillStyle = coneGrad;
+          hCtx.beginPath();
+          hCtx.moveTo(cx - reflRx * 0.68, floorY);
+          hCtx.lineTo(cx + reflRx * 0.68, floorY);
+          hCtx.lineTo(cx + scale * 0.96, cy);
+          hCtx.lineTo(cx - scale * 0.96, cy);
+          hCtx.closePath();
+          hCtx.fill();
+
+          // Rising holographic energy motes ascending from the projector platform into the crystal
+          const riseSpan = Math.max(40, floorY - (cy - scale * 0.35));
+          for (let m = 0; m < HOLO_MOTES.length; m++) {
+            const mt = HOLO_MOTES[m];
+            const prog = (mt.phase + ringTime * mt.speed * (1 + chargeLevel * 1.8)) % 1;
+            const env = Math.sin(prog * Math.PI);
+            const spread = (1 - prog * 0.45) * reflRx * 0.56;
+            const mx = cx + mt.xOff * spread + Math.sin(ringTime * 2.2 + m) * mt.sway * (1 - prog * 0.4);
+            const my = floorY - prog * riseSpan;
+            const mAlpha = env * (0.36 + energyBoost * 0.24);
+            const mCol = mt.useP2 ? curPal.p2 : curPal.p1;
+            hCtx.fillStyle = palStr(mCol, Math.min(0.88, mAlpha).toFixed(3));
+            hCtx.beginPath();
+            hCtx.arc(mx, my, mt.size * (0.7 + env * 0.55), 0, Math.PI * 2);
+            hCtx.fill();
+          }
+
+          // Concentric holographic floor platform
           hCtx.translate(cx, floorY);
           hCtx.scale(1, reflRy / Math.max(1, reflRx));
           const floorGrad = hCtx.createRadialGradient(0, 0, 0, 0, 0, reflRx);
-          floorGrad.addColorStop(0, `rgba(196, 224, 255, ${Math.min(0.42, reflAlpha).toFixed(3)})`);
-          floorGrad.addColorStop(0.45, `rgba(148, 138, 245, ${Math.min(0.22, reflAlpha * 0.55).toFixed(3)})`);
+          floorGrad.addColorStop(0, palStr(curPal.p3, Math.min(0.45, reflAlpha).toFixed(3)));
+          floorGrad.addColorStop(0.45, palStr(curPal.p1, Math.min(0.24, reflAlpha * 0.56).toFixed(3)));
           floorGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
           hCtx.fillStyle = floorGrad;
           hCtx.beginPath();
           hCtx.arc(0, 0, reflRx, 0, Math.PI * 2);
           hCtx.fill();
 
-          hCtx.strokeStyle = `rgba(186, 212, 255, ${Math.min(0.32, reflAlpha * 0.72).toFixed(3)})`;
+          hCtx.strokeStyle = palStr(curPal.p1, Math.min(0.36, reflAlpha * 0.78).toFixed(3));
           hCtx.lineWidth = 1.6;
           hCtx.beginPath();
           hCtx.arc(0, 0, reflRx * 0.68, 0, Math.PI * 2);
           hCtx.stroke();
+
+          hCtx.strokeStyle = palStr(curPal.p2, Math.min(0.28, reflAlpha * 0.55).toFixed(3));
+          hCtx.lineWidth = 1.2;
+          hCtx.beginPath();
+          hCtx.arc(0, 0, reflRx * 0.94, ringTime * 0.7, ringTime * 0.7 + Math.PI * 1.35);
+          hCtx.stroke();
+
+          // Secondary counter-rotating precision floor scanner arc
+          hCtx.strokeStyle = palStr(curPal.p3, Math.min(0.32, reflAlpha * 0.62).toFixed(3));
+          hCtx.lineWidth = 1.05;
+          hCtx.beginPath();
+          hCtx.arc(0, 0, reflRx * 0.46, -ringTime * 1.15, -ringTime * 1.15 + Math.PI * 0.95);
+          hCtx.stroke();
+
+          // Synchronized holographic floor shock-ripples triggered on pulse & detonation
+          for (let sIdx = 0; sIdx < shockwaves.length; sIdx++) {
+            const sw = shockwaves[sIdx];
+            if (sw.progress <= 0 || sw.progress >= 1) continue;
+            const ripEase = 1 - Math.pow(1 - sw.progress, 2.5);
+            const ripR = reflRx * (0.45 + ripEase * (sw.big ? 1.55 : 1.15));
+            const ripA = (1 - sw.progress) * (sw.big ? 0.55 : 0.38);
+            hCtx.strokeStyle = palStr(sw.useP2 ? curPal.p2 : curPal.p1, ripA.toFixed(3));
+            hCtx.lineWidth = Math.max(0.8, (1 - sw.progress) * 2.6);
+            hCtx.beginPath();
+            hCtx.arc(0, 0, ripR, 0, Math.PI * 2);
+            hCtx.stroke();
+          }
           hCtx.restore();
         }
 
-        // 1. Volumetric multi-layer ambient aura
+        // 1. Volumetric multi-layer ambient aura + 3D shockwaves + charge progress ring
         hCtx.save();
         hCtx.globalCompositeOperation = "lighter";
-        const haloRadius = scale * (2.02 + pulseEnergy * 0.3 + spinEnergy * 0.16);
+        const haloRadius = Math.max(1, scale * (2.06 + pulseEnergy * 0.34 + spinEnergy * 0.18 + supernovaEnergy * 0.25));
         const halo = hCtx.createRadialGradient(
           cx + hoverCurrentY * 14,
           cy + hoverCurrentX * 14,
@@ -3532,51 +4188,128 @@
           cy,
           haloRadius
         );
-        halo.addColorStop(0, `rgba(170, 206, 255, ${(0.20 + energyBoost * 0.11).toFixed(3)})`);
-        halo.addColorStop(0.42, `rgba(138, 134, 245, ${(0.09 + energyBoost * 0.05).toFixed(3)})`);
-        halo.addColorStop(0.75, `rgba(96, 86, 200, ${(0.025 + energyBoost * 0.02).toFixed(3)})`);
+        halo.addColorStop(0, palStr(curPal.p1, Math.min(0.45, 0.21 + energyBoost * 0.1).toFixed(3)));
+        halo.addColorStop(0.42, palStr(curPal.aura, Math.min(0.24, 0.095 + energyBoost * 0.05).toFixed(3)));
+        halo.addColorStop(0.75, palStr(curPal.p2, Math.min(0.1, 0.025 + energyBoost * 0.02).toFixed(3)));
         halo.addColorStop(1, "rgba(5, 6, 8, 0)");
         hCtx.fillStyle = halo;
         hCtx.beginPath();
         hCtx.arc(cx, cy, haloRadius, 0, Math.PI * 2);
         hCtx.fill();
 
-        // Click harmonic energy shockwaves
+        // Click / Supernova / Charge release 3D-tilted energy shockwaves
         for (let i = shockwaves.length - 1; i >= 0; i--) {
           const sw = shockwaves[i];
-          sw.progress += dt * 1.4;
+          sw.progress += dt * (sw.big ? 1.15 : 1.4);
           if (sw.progress < 0) continue;
           if (sw.progress >= 1) {
             shockwaves.splice(i, 1);
             continue;
           }
           const easeOut = 1 - Math.pow(1 - sw.progress, 3);
-          const swRadius = scale * (0.82 + easeOut * 1.45);
-          const swAlpha = (1 - sw.progress) * 0.62;
-          hCtx.strokeStyle = `rgba(${sw.tint}, ${swAlpha.toFixed(3)})`;
-          hCtx.lineWidth = Math.max(0.6, (1 - sw.progress) * 2.5);
+          const swRadius = scale * (0.78 + easeOut * (sw.big ? 1.92 : 1.48));
+          const swAlpha = (1 - sw.progress) * (sw.big ? 0.82 : 0.65);
+          hCtx.strokeStyle = palStr(sw.useP2 ? curPal.p2 : curPal.p1, swAlpha.toFixed(3));
+          hCtx.lineWidth = Math.max(0.6, (1 - sw.progress) * (sw.big ? 3.2 : 2.4));
           hCtx.beginPath();
           hCtx.arc(cx, cy, swRadius, 0, Math.PI * 2);
+          hCtx.stroke();
+
+          // Perspective tilted equatorial shock-ring for 3D depth on bursts
+          hCtx.save();
+          hCtx.translate(cx, cy);
+          hCtx.rotate(sw.useP2 ? -0.34 : 0.34);
+          hCtx.scale(1, 0.36);
+          hCtx.strokeStyle = palStr(curPal.p3, (swAlpha * 0.72).toFixed(3));
+          hCtx.lineWidth = Math.max(0.7, (1 - sw.progress) * 2.6);
+          hCtx.beginPath();
+          hCtx.arc(0, 0, swRadius * 1.12, 0, Math.PI * 2);
+          hCtx.stroke();
+          hCtx.restore();
+        }
+
+        // Gravitational charge progress arc while user presses & holds on crystal
+        if (chargeLevel > 0.02) {
+          const chRadius = scale * (1.26 - chargeLevel * 0.16);
+          hCtx.strokeStyle = palStr(curPal.p1, (0.18 + chargeLevel * 0.22).toFixed(3));
+          hCtx.lineWidth = 1.4;
+          hCtx.beginPath();
+          hCtx.arc(cx, cy, chRadius, 0, Math.PI * 2);
+          hCtx.stroke();
+
+          hCtx.strokeStyle = palStr(curPal.p3, (0.55 + chargeLevel * 0.45).toFixed(3));
+          hCtx.lineWidth = 2.6;
+          hCtx.lineCap = "round";
+          hCtx.beginPath();
+          hCtx.arc(cx, cy, chRadius, -Math.PI / 2, -Math.PI / 2 + chargeLevel * Math.PI * 2);
           hCtx.stroke();
         }
         hCtx.restore();
 
-        // Precompute orbital ring geometry & particles for true front/back depth sorting
+        // Precompute orbital ring geometry, 4D tesseract & particles for true front/back depth sorting
         const ringGeoms = ORBIT_RINGS.map(function (cfg) {
-          return buildRingGeometry(cfg, ringTime * cfg.speed, ax, ay, scale, fov, cx, cy);
+          return buildRingGeometry(cfg, ringTime * cfg.speed, ax, ay, scale, fov, cx, cy, pullScale);
         });
 
+        // 4D Tesseract transformation & projection
+        const tessScale = (1.16 + hoverEnergy * 0.05 + Math.max(0, explodePos) * 0.35) * pullScale;
+        const tess3D = TESS_VERTS.map(function (v) {
+          const p4 = project4Dto3D(v, ringTime * 0.58, ringTime * 0.37, ringTime * 0.24, tessScale);
+          const rp = rotate3D(p4, -ax * 0.48, -ay * 0.56);
+          return { x: rp.x, y: rp.y, z: rp.z, w: p4.w };
+        });
+        const tessProj = tess3D.map(function (v) {
+          return project3D(v, scale, fov, cx, cy);
+        });
+
+        function drawTesseractPass(isFrontPass) {
+          hCtx.save();
+          hCtx.globalCompositeOperation = "lighter";
+          for (let i = 0; i < TESS_EDGES.length; i++) {
+            const aIdx = TESS_EDGES[i][0];
+            const bIdx = TESS_EDGES[i][1];
+            const avgZ = (tess3D[aIdx].z + tess3D[bIdx].z) * 0.5;
+            if (isFrontPass ? avgZ < 0 : avgZ >= 0) continue;
+            const wNorm = ((tess3D[aIdx].w + tess3D[bIdx].w) * 0.5 + 1.5) / 3;
+            const alpha = (isFrontPass ? 0.16 + wNorm * 0.24 : 0.06 + wNorm * 0.09) + energyBoost * 0.08;
+            const col = wNorm > 0.5 ? curPal.p1 : curPal.p2;
+            hCtx.strokeStyle = palStr(col, Math.min(0.68, alpha).toFixed(3));
+            hCtx.lineWidth = isFrontPass ? 0.9 + wNorm * 0.55 : 0.65;
+            hCtx.beginPath();
+            hCtx.moveTo(tessProj[aIdx].x, tessProj[aIdx].y);
+            hCtx.lineTo(tessProj[bIdx].x, tessProj[bIdx].y);
+            hCtx.stroke();
+          }
+
+          if (isFrontPass) {
+            for (let i = 0; i < tessProj.length; i++) {
+              if (tess3D[i].z < 0) continue;
+              const p = tessProj[i];
+              const wNorm = (tess3D[i].w + 1.5) / 3;
+              const nodeAlpha = Math.min(0.92, 0.28 + wNorm * 0.48 + energyBoost * 0.16);
+              hCtx.fillStyle = palStr(curPal.p3, nodeAlpha.toFixed(3));
+              hCtx.beginPath();
+              hCtx.arc(p.x, p.y, 1.35 + wNorm * 1.15, 0, Math.PI * 2);
+              hCtx.fill();
+            }
+          }
+          hCtx.restore();
+        }
+
         const transformedParticles = ORBIT_PARTICLES.map(function (pt) {
-          const rp = rotate3D(pt, ax * 0.85, ay * 0.85 + ringTime * 0.25);
+          const rp = rotate3D({ x: pt.x * pullScale, y: pt.y * pullScale, z: pt.z * pullScale }, ax * 0.85, ay * 0.85 + ringTime * 0.25);
           const proj = project3D(rp, scale, fov, cx, cy);
           return { pt: pt, rp: rp, proj: proj };
         });
 
-        // Update 3D burst sparks
+        // Update 3D burst sparks (with previous positions for crisp velocity streaks)
         const projSparks = [];
-        const sparkDrag = Math.exp(-2.1 * dt);
+        const sparkDrag = Math.exp(-2.0 * dt);
         for (let i = burstSparks.length - 1; i >= 0; i--) {
           const sp = burstSparks[i];
+          sp.px = sp.x;
+          sp.py = sp.y;
+          sp.pz = sp.z;
           sp.x += sp.vx * dt;
           sp.y += sp.vy * dt;
           sp.z += sp.vz * dt;
@@ -3589,17 +4322,46 @@
             continue;
           }
           const rp = rotate3D(sp, ax * 0.4, ay * 0.4);
-          projSparks.push({ sp: sp, rp: rp, proj: project3D(rp, scale, fov, cx, cy) });
+          const prevRp = rotate3D({ x: sp.px, y: sp.py, z: sp.pz }, ax * 0.4, ay * 0.4);
+          projSparks.push({
+            sp: sp,
+            rp: rp,
+            proj: project3D(rp, scale, fov, cx, cy),
+            prevProj: project3D(prevRp, scale, fov, cx, cy)
+          });
         }
 
-        // 2. Back-half orbital rings, gyro ring, orbiting micro-shards & back particles
+        // Update magnetic cursor spark trail pulled gently toward crystal center
+        for (let i = cursorTrail.length - 1; i >= 0; i--) {
+          const tp = cursorTrail[i];
+          const toX = cx - tp.x;
+          const toY = cy - tp.y;
+          const dist = Math.hypot(toX, toY) || 1;
+          tp.vx += (toX / dist) * 145 * dt;
+          tp.vy += (toY / dist) * 145 * dt;
+          tp.vx *= Math.exp(-2.5 * dt);
+          tp.vy *= Math.exp(-2.5 * dt);
+          tp.x += tp.vx * dt;
+          tp.y += tp.vy * dt;
+          tp.life -= dt * 1.75;
+          if (tp.life <= 0 || dist < 10) {
+            cursorTrail.splice(i, 1);
+          }
+        }
+
+        // 2. Back-half astrolabe, orbital rings, plasma ribbons, 4D tesseract, gyro ring, shards & particles
+        drawAstrolabePass(ringTime * ASTROLABE_RING.speed, ax, ay, scale, fov, cx, cy, false, energyBoost, pullScale);
         for (let i = 0; i < ringGeoms.length; i++) {
           drawRingPass(ringGeoms[i], false, energyBoost);
         }
-        drawGyroRingPass(ringTime * GYRO_RING.speed, ax, ay, scale, fov, cx, cy, false, energyBoost);
+        for (let i = 0; i < PLASMA_RIBBONS.length; i++) {
+          drawPlasmaRibbonPass(PLASMA_RIBBONS[i], ax, ay, scale, fov, cx, cy, false, energyBoost, pullScale);
+        }
+        drawTesseractPass(false);
+        drawGyroRingPass(ringTime * GYRO_RING.speed, ax, ay, scale, fov, cx, cy, false, energyBoost, pullScale);
 
         for (let i = 0; i < FLOATING_SHARDS.length; i++) {
-          drawMicroShard(FLOATING_SHARDS[i], ax, ay, scale, fov, cx, cy, keyLight, false, energyBoost);
+          drawMicroShard(FLOATING_SHARDS[i], ax, ay, scale, fov, cx, cy, keyLight, false, energyBoost, pullScale);
         }
 
         for (let i = 0; i < transformedParticles.length; i++) {
@@ -3607,7 +4369,8 @@
           if (item.rp.z >= 0) continue;
           const depthAlpha = Math.max(0.1, Math.min(0.45, (item.rp.z + 2.0) * 0.22));
           const twinkle = 0.72 + Math.sin(ringTime * 2.4 + item.pt.phase) * 0.28;
-          hCtx.fillStyle = `rgba(${item.pt.tint}, ${(depthAlpha * twinkle).toFixed(3)})`;
+          const pCol = item.pt.slot === 0 ? curPal.p2 : item.pt.slot === 1 ? curPal.p1 : curPal.p3;
+          hCtx.fillStyle = palStr(pCol, (depthAlpha * twinkle).toFixed(3));
           hCtx.beginPath();
           hCtx.arc(item.proj.x, item.proj.y, item.pt.size * (item.proj.factor / scale) * 0.8, 0, Math.PI * 2);
           hCtx.fill();
@@ -3625,9 +4388,11 @@
         const icoSorted = sortMeshFaces(icoTransformed, ICO_FACES);
 
         function projectExplodedFace(item) {
-          const ox = item.nx * explodePos;
-          const oy = item.ny * explodePos;
-          const oz = item.nz * explodePos;
+          const hoverPop = faceHoverGlow[item.idx] * 0.068;
+          const totalOut = explodePos + hoverPop;
+          const ox = item.nx * totalOut;
+          const oy = item.ny * totalOut;
+          const oz = item.nz * totalOut;
           const v0 = icoTransformed[item.face[0]];
           const v1 = icoTransformed[item.face[1]];
           const v2 = icoTransformed[item.face[2]];
@@ -3636,6 +4401,25 @@
             project3D({ x: v1.x + ox, y: v1.y + oy, z: v1.z + oz }, scale, fov, cx, cy),
             project3D({ x: v2.x + ox, y: v2.y + oy, z: v2.z + oz }, scale, fov, cx, cy)
           ];
+        }
+
+        // Tactile 3D face picking: detect which exact glass facet the cursor hovers over
+        hoveredFaceIdx = -1;
+        if (isHovering3D && !isDragging3D) {
+          for (let i = icoSorted.length - 1; i >= 0; i--) {
+            const item = icoSorted[i];
+            if (item.nz <= 0) continue;
+            const tri = projectExplodedFace(item);
+            if (pointInTriangle(pointerCanvasX, pointerCanvasY, tri[0], tri[1], tri[2])) {
+              hoveredFaceIdx = item.idx;
+              break;
+            }
+          }
+        }
+        const faceHoverEase = 1 - Math.exp(-11 * dt);
+        for (let f = 0; f < ICO_FACES.length; f++) {
+          const targetF = f === hoveredFaceIdx ? 1 : 0;
+          faceHoverGlow[f] += (targetF - faceHoverGlow[f]) * faceHoverEase;
         }
 
         // 3. Outer icosahedron BACK faces
@@ -3653,13 +4437,16 @@
 
           hCtx.fillStyle = "rgba(15, 22, 42, 0.24)";
           hCtx.fill();
-          hCtx.strokeStyle = "rgba(178, 198, 245, 0.14)";
+          hCtx.strokeStyle = palStr(curPal.p1, "0.14");
           hCtx.lineWidth = 0.65;
           hCtx.stroke();
         }
 
-        // 4. Glowing inner energy core + plasma heart + energy filaments
-        const coreScale = 1 + Math.sin(ringTime * 3.2) * 0.06 + hoverEnergy * 0.08 + pulseEnergy * 0.22 + spinEnergy * 0.12;
+        // 3.5 Volumetric God-Rays pouring out behind the front glass shell
+        drawVolumetricGodRays(cx, cy, scale, energyBoost);
+
+        // 4. Glowing inner energy core + twin reactor rings + 3D energy helix + singularity heart + filaments
+        const coreScale = 1 + Math.sin(ringTime * 3.2) * 0.06 + hoverEnergy * 0.08 + pulseEnergy * 0.22 + spinEnergy * 0.12 + chargeLevel * 0.24;
         const coreTransformed = CORE_VERTS.map(function (v) {
           const rp = rotate3D(v, -ax * 1.18 - ringTime * 0.6, -ay * 1.28 - ringTime * 0.95);
           return { x: rp.x * coreScale, y: rp.y * coreScale, z: rp.z * coreScale };
@@ -3669,8 +4456,28 @@
         });
         const coreSorted = sortMeshFaces(coreTransformed, CORE_FACES);
 
+        drawInnerHelix(ax, ay, scale, fov, cx, cy, coreScale, energyBoost);
+
         hCtx.save();
         hCtx.globalCompositeOperation = "lighter";
+
+        // Fast counter-rotating inner reactor rings
+        for (let rIdx = 0; rIdx < CORE_RINGS.length; rIdx++) {
+          const cr = CORE_RINGS[rIdx];
+          const segs = 36;
+          hCtx.strokeStyle = palStr(rIdx === 0 ? curPal.p1 : curPal.p2, Math.min(0.85, 0.34 + energyBoost * 0.22).toFixed(3));
+          hCtx.lineWidth = 1.15;
+          hCtx.beginPath();
+          for (let s = 0; s <= segs; s++) {
+            const a = (s / segs) * Math.PI * 2 + ringTime * cr.speed;
+            const pt = computeRingPoint(cr.radius * coreScale * 0.92, cr.tiltX, cr.tiltZ, a, ax * 0.6, ay * 0.6, scale, fov, cx, cy);
+            if (s === 0) hCtx.moveTo(pt.x, pt.y);
+            else hCtx.lineTo(pt.x, pt.y);
+          }
+          hCtx.stroke();
+        }
+
+        // Energy filaments connecting inner diamond vertices to outer crystal
         for (let i = 0; i < coreTransformed.length; i++) {
           const cv = coreTransformed[i];
           const cp = coreProjected[i];
@@ -3687,9 +4494,9 @@
           const targetP = icoProjected[bestIdx];
           const filAlpha = 0.15 + 0.11 * Math.sin(ringTime * 4 + i * 1.3) + energyBoost * 0.24;
           const grad = hCtx.createLinearGradient(cp.x, cp.y, targetP.x, targetP.y);
-          grad.addColorStop(0, `rgba(224, 240, 255, ${Math.min(0.9, filAlpha * 1.6).toFixed(3)})`);
-          grad.addColorStop(0.55, `rgba(164, 166, 255, ${Math.min(0.65, filAlpha).toFixed(3)})`);
-          grad.addColorStop(1, "rgba(140, 178, 255, 0.02)");
+          grad.addColorStop(0, palStr(curPal.p3, Math.min(0.9, filAlpha * 1.6).toFixed(3)));
+          grad.addColorStop(0.55, palStr(curPal.p2, Math.min(0.65, filAlpha).toFixed(3)));
+          grad.addColorStop(1, palStr(curPal.p1, "0.02"));
           hCtx.strokeStyle = grad;
           hCtx.lineWidth = 0.9 + energyBoost * 0.6;
           hCtx.beginPath();
@@ -3698,16 +4505,41 @@
           hCtx.stroke();
         }
 
-        const coreBloomRadius = scale * (0.74 + hoverEnergy * 0.15 + pulseEnergy * 0.34 + spinEnergy * 0.18 + explodePos * 0.8);
+        const coreBloomRadius = Math.max(1, scale * (0.74 + hoverEnergy * 0.15 + pulseEnergy * 0.34 + spinEnergy * 0.18 + Math.max(0, explodePos) * 0.8 + chargeLevel * 0.25));
         const coreBloom = hCtx.createRadialGradient(cx, cy, 0, cx, cy, coreBloomRadius);
-        coreBloom.addColorStop(0, `rgba(246, 250, 255, ${Math.min(0.96, 0.56 + energyBoost * 0.32).toFixed(3)})`);
-        coreBloom.addColorStop(0.32, `rgba(148, 188, 255, ${Math.min(0.76, 0.32 + energyBoost * 0.24).toFixed(3)})`);
-        coreBloom.addColorStop(0.68, `rgba(146, 122, 255, ${Math.min(0.38, 0.13 + energyBoost * 0.12).toFixed(3)})`);
-        coreBloom.addColorStop(1, "rgba(80, 96, 210, 0)");
+        coreBloom.addColorStop(0, palStr(curPal.p3, Math.min(0.96, 0.56 + energyBoost * 0.32).toFixed(3)));
+        coreBloom.addColorStop(0.32, palStr(curPal.p1, Math.min(0.76, 0.32 + energyBoost * 0.24).toFixed(3)));
+        coreBloom.addColorStop(0.68, palStr(curPal.p2, Math.min(0.38, 0.13 + energyBoost * 0.12).toFixed(3)));
+        coreBloom.addColorStop(1, "rgba(0, 0, 0, 0)");
         hCtx.fillStyle = coreBloom;
         hCtx.beginPath();
         hCtx.arc(cx, cy, coreBloomRadius, 0, Math.PI * 2);
         hCtx.fill();
+        hCtx.restore();
+
+        // Optical double-refraction ghost echoes of the inner diamond core
+        hCtx.save();
+        hCtx.globalCompositeOperation = "lighter";
+        const refrShift = 2.6 + energyBoost * 2.2;
+        for (let ghost = -1; ghost <= 1; ghost += 2) {
+          const gx = ghost * refrShift * (0.8 + hoverCurrentY * 0.5);
+          const gy = ghost * refrShift * 0.45 * (0.8 + hoverCurrentX * 0.5);
+          hCtx.strokeStyle = palStr(ghost < 0 ? curPal.p1 : curPal.p2, (0.16 + energyBoost * 0.14).toFixed(3));
+          hCtx.lineWidth = 0.8;
+          hCtx.beginPath();
+          for (let i = 0; i < coreSorted.length; i++) {
+            const item = coreSorted[i];
+            if (item.nz <= 0) continue;
+            const p0 = coreProjected[item.face[0]];
+            const p1 = coreProjected[item.face[1]];
+            const p2 = coreProjected[item.face[2]];
+            hCtx.moveTo(p0.x + gx, p0.y + gy);
+            hCtx.lineTo(p1.x + gx, p1.y + gy);
+            hCtx.lineTo(p2.x + gx, p2.y + gy);
+            hCtx.closePath();
+          }
+          hCtx.stroke();
+        }
         hCtx.restore();
 
         // Render faceted inner diamond core
@@ -3720,9 +4552,9 @@
           const diff = Math.max(0, item.nx * keyLight.x + item.ny * keyLight.y + item.nz * keyLight.z);
           const spec = Math.pow(Math.max(0, item.nx * keyHalf.x + item.ny * keyHalf.y + item.nz * keyHalf.z), 10);
           const isFront = item.nz > 0;
-          const r = Math.min(255, Math.round(112 + diff * 118 + spec * 90 + energyBoost * 28));
-          const g = Math.min(255, Math.round(142 + diff * 102 + spec * 90 + energyBoost * 22));
-          const b = 255;
+          const r = Math.min(255, Math.round(curPal.core[0] * 0.85 + diff * 118 + spec * 95 + energyBoost * 28));
+          const g = Math.min(255, Math.round(curPal.core[1] * 0.85 + diff * 102 + spec * 95 + energyBoost * 22));
+          const b = Math.min(255, Math.round(curPal.core[2] * 0.92 + diff * 88 + spec * 95 + energyBoost * 24));
           const alpha = isFront ? Math.min(0.98, 0.56 + diff * 0.34 + spec * 0.2 + energyBoost * 0.14) : 0.24;
 
           hCtx.beginPath();
@@ -3734,12 +4566,63 @@
           hCtx.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha.toFixed(3)})`;
           hCtx.fill();
 
-          hCtx.strokeStyle = `rgba(248, 251, 255, ${(isFront ? 0.78 + diff * 0.22 : 0.22).toFixed(3)})`;
+          hCtx.strokeStyle = palStr(curPal.p3, (isFront ? 0.78 + diff * 0.22 : 0.22).toFixed(3));
           hCtx.lineWidth = isFront ? 1.05 : 0.55;
           hCtx.stroke();
         }
 
-        // 5. Outer icosahedron FRONT prismatic glass faces
+        // Pulsing singularity heart + gravitational lensing halo + prismatic starburst corona
+        hCtx.save();
+        hCtx.globalCompositeOperation = "lighter";
+        const heartR = Math.max(1, scale * (0.14 + Math.sin(ringTime * 6.0) * 0.02 + chargeLevel * 0.08 + pulseEnergy * 0.06));
+        const heartGrad = hCtx.createRadialGradient(cx, cy, 0, cx, cy, heartR * 2.4);
+        heartGrad.addColorStop(0, "rgba(255, 255, 255, 0.98)");
+        heartGrad.addColorStop(0.38, palStr(curPal.p1, "0.78"));
+        heartGrad.addColorStop(0.72, palStr(curPal.p2, "0.28"));
+        heartGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+        hCtx.fillStyle = heartGrad;
+        hCtx.beginPath();
+        hCtx.arc(cx, cy, heartR * 2.4, 0, Math.PI * 2);
+        hCtx.fill();
+
+        // Gravitational lensing accretion ring intensifies during charge, spin, or supernova
+        const lensPower = Math.min(1, chargeLevel * 0.95 + supernovaEnergy * 0.85 + Math.max(0, spinEnergy - 0.2) * 0.75);
+        if (lensPower > 0.06) {
+          const lensR = scale * (0.58 + lensPower * 0.34 - chargeLevel * 0.14);
+          hCtx.strokeStyle = palStr(curPal.p3, (lensPower * 0.52).toFixed(3));
+          hCtx.lineWidth = 1.2 + lensPower * 1.4;
+          hCtx.beginPath();
+          hCtx.arc(cx, cy, lensR, 0, Math.PI * 2);
+          hCtx.stroke();
+
+          hCtx.strokeStyle = palStr(curPal.p1, (lensPower * 0.34).toFixed(3));
+          hCtx.lineWidth = 0.8;
+          hCtx.beginPath();
+          hCtx.arc(cx, cy, lensR * 1.12, ringTime * 1.8, ringTime * 1.8 + Math.PI * 1.25);
+          hCtx.stroke();
+        }
+
+        if (pulseEnergy > 0.15 || supernovaEnergy > 0.1) {
+          const starLen = scale * (0.55 + pulseEnergy * 0.72 + supernovaEnergy * 0.95);
+          const starAlpha = Math.min(0.85, pulseEnergy * 0.55 + supernovaEnergy * 0.65);
+          const hGrad = hCtx.createLinearGradient(cx - starLen, cy, cx + starLen, cy);
+          hGrad.addColorStop(0, "rgba(0, 0, 0, 0)");
+          hGrad.addColorStop(0.5, palStr(curPal.p3, starAlpha.toFixed(3)));
+          hGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+          hCtx.fillStyle = hGrad;
+          hCtx.fillRect(cx - starLen, cy - 1.3, starLen * 2, 2.6);
+
+          const vGrad = hCtx.createLinearGradient(cx, cy - starLen * 0.65, cx, cy + starLen * 0.65);
+          vGrad.addColorStop(0, "rgba(0, 0, 0, 0)");
+          vGrad.addColorStop(0.5, palStr(curPal.p1, (starAlpha * 0.85).toFixed(3)));
+          vGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+          hCtx.fillStyle = vGrad;
+          hCtx.fillRect(cx - 1.1, cy - starLen * 0.65, 2.2, starLen * 1.3);
+        }
+        hCtx.restore();
+
+        // 5. Outer icosahedron FRONT thick beveled prismatic glass faces
+        let brightestGlint = null;
         for (let i = 0; i < icoSorted.length; i++) {
           const item = icoSorted[i];
           if (item.nz <= 0) continue;
@@ -3752,14 +4635,22 @@
           const fresnel = Math.pow(1 - Math.max(0, item.nz), 2.0);
           const irid = 0.5 + 0.5 * Math.sin(item.nx * 3.1 - item.ny * 2.4 + ringTime * 0.65);
 
-          const baseR = Math.min(255, Math.round(24 + diff * 54 + rim * 56 + irid * 48 + spec * 185 + fresnel * 36));
-          const baseG = Math.min(255, Math.round(32 + diff * 72 + rim * 34 + (1 - irid) * 42 + spec * 190 + fresnel * 48));
-          const baseB = Math.min(255, Math.round(68 + diff * 112 + rim * 96 + spec * 200 + fresnel * 84));
-          const fillAlpha = Math.min(0.72, 0.14 + diff * 0.17 + rim * 0.08 + spec * 0.38 + fresnel * 0.16);
+          // 3D prismatic refraction scan wave sweeping across crystal facets + tactile hover energy
+          const sweepCoord = item.avgY * 0.85 + item.avgX * 0.45;
+          const sweepHit = Math.exp(-Math.pow((sweepCoord - prismSweepPhase) * 3.6, 2));
+          const fHover = faceHoverGlow[item.idx];
+
+          const tintR = curPal.p1[0] * (1 - irid) + curPal.p2[0] * irid;
+          const tintG = curPal.p1[1] * (1 - irid) + curPal.p2[1] * irid;
+          const tintB = curPal.p1[2] * (1 - irid) + curPal.p2[2] * irid;
+          const baseR = Math.min(255, Math.round(18 + tintR * (0.28 + diff * 0.34) + rim * 46 + spec * 185 + fresnel * 32 + fHover * 78 + sweepHit * 65));
+          const baseG = Math.min(255, Math.round(22 + tintG * (0.28 + diff * 0.34) + rim * 34 + spec * 190 + fresnel * 42 + fHover * 86 + sweepHit * 72));
+          const baseB = Math.min(255, Math.round(42 + tintB * (0.34 + diff * 0.38) + rim * 76 + spec * 200 + fresnel * 72 + fHover * 96 + sweepHit * 84));
+          const fillAlpha = Math.min(0.84, 0.14 + diff * 0.18 + rim * 0.08 + spec * 0.38 + fresnel * 0.16 + fHover * 0.26 + sweepHit * 0.22);
 
           const faceGrad = hCtx.createLinearGradient(p0.x, p0.y, (p1.x + p2.x) * 0.5, (p1.y + p2.y) * 0.5);
-          faceGrad.addColorStop(0, `rgba(${Math.min(255, baseR + 28)}, ${Math.min(255, baseG + 34)}, 255, ${Math.min(0.78, fillAlpha + 0.07).toFixed(3)})`);
-          faceGrad.addColorStop(1, `rgba(${Math.max(12, baseR - 14)}, ${Math.max(16, baseG - 16)}, ${Math.max(40, baseB - 24)}, ${Math.max(0.08, fillAlpha - 0.05).toFixed(3)})`);
+          faceGrad.addColorStop(0, `rgba(${Math.min(255, baseR + 28)}, ${Math.min(255, baseG + 32)}, ${Math.min(255, baseB + 36)}, ${Math.min(0.86, fillAlpha + 0.07).toFixed(3)})`);
+          faceGrad.addColorStop(1, `rgba(${Math.max(12, baseR - 16)}, ${Math.max(16, baseG - 16)}, ${Math.max(30, baseB - 24)}, ${Math.max(0.08, fillAlpha - 0.05).toFixed(3)})`);
 
           hCtx.beginPath();
           hCtx.moveTo(p0.x, p0.y);
@@ -3770,13 +4661,53 @@
           hCtx.fillStyle = faceGrad;
           hCtx.fill();
 
-          const prismPower = spec * 0.9 + energyBoost * 0.34;
-          if (prismPower > 0.26) {
-            const shift = Math.min(2.3, 0.8 + prismPower * 1.15);
+          // Inner glass bevel highlight + dynamic caustic light-sweep band (cut diamond depth)
+          const fcx = (p0.x + p1.x + p2.x) / 3;
+          const fcy = (p0.y + p1.y + p2.y) / 3;
+          const bScale = 0.78;
+          hCtx.beginPath();
+          hCtx.moveTo(fcx + (p0.x - fcx) * bScale, fcy + (p0.y - fcy) * bScale);
+          hCtx.lineTo(fcx + (p1.x - fcx) * bScale, fcy + (p1.y - fcy) * bScale);
+          hCtx.lineTo(fcx + (p2.x - fcx) * bScale, fcy + (p2.y - fcy) * bScale);
+          hCtx.closePath();
+          hCtx.strokeStyle = palStr(curPal.p3, Math.min(0.82, 0.10 + spec * 0.38 + diff * 0.12 + fHover * 0.42 + sweepHit * 0.36).toFixed(3));
+          hCtx.lineWidth = 0.7 + fHover * 0.65 + sweepHit * 0.45;
+          hCtx.stroke();
+
+          // Sliding diamond sheen reflection across sunlit, swept, or hovered glass facets
+          if (spec > 0.14 || diff > 0.68 || fHover > 0.08 || sweepHit > 0.2) {
+            hCtx.save();
+            hCtx.beginPath();
+            hCtx.moveTo(p0.x, p0.y);
+            hCtx.lineTo(p1.x, p1.y);
+            hCtx.lineTo(p2.x, p2.y);
+            hCtx.closePath();
+            hCtx.clip();
+
+            const sweep = Math.sin(ringTime * 1.9 + i * 0.9) * scale * 0.32;
+            const sheenGrad = hCtx.createLinearGradient(fcx - scale * 0.35 + sweep, fcy - scale * 0.35, fcx + scale * 0.35 + sweep, fcy + scale * 0.35);
+            const sheenAlpha = Math.min(0.58, spec * 0.44 + Math.max(0, diff - 0.65) * 0.25 + fHover * 0.32 + sweepHit * 0.28);
+            sheenGrad.addColorStop(0, "rgba(255, 255, 255, 0)");
+            sheenGrad.addColorStop(0.5, palStr(curPal.p3, sheenAlpha.toFixed(3)));
+            sheenGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
+            hCtx.fillStyle = sheenGrad;
+            hCtx.fill();
+            hCtx.restore();
+          }
+
+          const glintScore = spec + fHover * 0.48 + sweepHit * 0.32;
+          if (glintScore > 0.38 && (!brightestGlint || glintScore > brightestGlint.spec)) {
+            brightestGlint = { x: fcx, y: fcy, spec: Math.min(1.15, glintScore) };
+          }
+
+          // Prismatic chromatic edge split on highlights, hover, sweep & energy surges
+          const prismPower = spec * 0.9 + energyBoost * 0.34 + fHover * 0.55 + sweepHit * 0.45;
+          if (prismPower > 0.25) {
+            const shift = Math.min(2.6, 0.8 + prismPower * 1.15);
             hCtx.save();
             hCtx.globalCompositeOperation = "lighter";
-            hCtx.lineWidth = 0.85;
-            hCtx.strokeStyle = `rgba(128, 212, 255, ${Math.min(0.54, prismPower * 0.44).toFixed(3)})`;
+            hCtx.lineWidth = 0.85 + fHover * 0.35;
+            hCtx.strokeStyle = palStr(curPal.p1, Math.min(0.62, prismPower * 0.44).toFixed(3));
             hCtx.beginPath();
             hCtx.moveTo(p0.x - shift, p0.y);
             hCtx.lineTo(p1.x - shift, p1.y);
@@ -3784,7 +4715,7 @@
             hCtx.closePath();
             hCtx.stroke();
 
-            hCtx.strokeStyle = `rgba(216, 148, 255, ${Math.min(0.5, prismPower * 0.4).toFixed(3)})`;
+            hCtx.strokeStyle = palStr(curPal.p2, Math.min(0.58, prismPower * 0.4).toFixed(3));
             hCtx.beginPath();
             hCtx.moveTo(p0.x + shift, p0.y);
             hCtx.lineTo(p1.x + shift, p1.y);
@@ -3794,45 +4725,36 @@
             hCtx.restore();
           }
 
-          const edgeAlpha = Math.min(0.98, 0.36 + diff * 0.36 + spec * 0.38 + energyBoost * 0.16);
-          hCtx.strokeStyle = `rgba(238, 246, 255, ${edgeAlpha.toFixed(3)})`;
-          hCtx.lineWidth = spec > 0.3 ? 1.55 : 1.05;
+          const edgeAlpha = Math.min(0.99, 0.36 + diff * 0.36 + spec * 0.38 + energyBoost * 0.16 + fHover * 0.38 + sweepHit * 0.28);
+          hCtx.strokeStyle = palStr(curPal.p3, edgeAlpha.toFixed(3));
+          hCtx.lineWidth = (spec > 0.3 || fHover > 0.25 || sweepHit > 0.45) ? 1.65 : 1.05;
+          hCtx.beginPath();
+          hCtx.moveTo(p0.x, p0.y);
+          hCtx.lineTo(p1.x, p1.y);
+          hCtx.lineTo(p2.x, p2.y);
+          hCtx.closePath();
           hCtx.stroke();
         }
 
-        // 6. Outer floating wireframe cage + crackling plasma discharges
-        const cageScale = 1 + hoverEnergy * 0.08 + pulseEnergy * 0.2 + spinEnergy * 0.1 + explodePos * 0.45;
-        const outerTrans = OUTER_VERTS.map(function (v) {
-          const rp = rotate3D(v, -ax * 0.52, -ay * 0.62);
-          return { x: rp.x * cageScale, y: rp.y * cageScale, z: rp.z * cageScale };
-        });
-        const outerProj = outerTrans.map(function (v) {
-          return project3D(v, scale, fov, cx, cy);
-        });
-
-        hCtx.strokeStyle = `rgba(196, 214, 252, ${(0.20 + energyBoost * 0.18).toFixed(3)})`;
-        hCtx.lineWidth = 0.9;
-        hCtx.beginPath();
-        for (let i = 0; i < OUTER_EDGES.length; i++) {
-          const pA = outerProj[OUTER_EDGES[i][0]];
-          const pB = outerProj[OUTER_EDGES[i][1]];
-          hCtx.moveTo(pA.x, pA.y);
-          hCtx.lineTo(pB.x, pB.y);
+        if (brightestGlint) {
+          drawAnamorphicGlint(
+            brightestGlint.x,
+            brightestGlint.y,
+            scale * (0.45 + brightestGlint.spec * 0.65),
+            Math.min(0.9, brightestGlint.spec * 0.95)
+          );
         }
-        hCtx.stroke();
 
-        const dischargePower = Math.max(pulseEnergy, spinEnergy * 0.85);
-        for (let i = 0; i < outerProj.length; i++) {
-          const v = outerTrans[i];
-          const p = outerProj[i];
-          const tipAlpha = Math.max(0.2, Math.min(0.9, (v.z + 1.5) * 0.34 + energyBoost * 0.24));
-          hCtx.fillStyle = `rgba(228, 238, 255, ${tipAlpha.toFixed(3)})`;
-          hCtx.beginPath();
-          hCtx.arc(p.x, p.y, 1.95, 0, Math.PI * 2);
-          hCtx.fill();
+        // 6. Front 4D Tesseract edges + crackling plasma discharges to hypercube nodes
+        drawTesseractPass(true);
 
-          if (dischargePower > 0.26 && v.z > -0.25 && i % 2 === Math.floor(ringTime * 6) % 2) {
-            drawPlasmaArc(cx, cy, p.x, p.y, dischargePower * 0.78, 8.5 * dischargePower, i + 1);
+        const dischargePower = Math.max(pulseEnergy, spinEnergy * 0.85, chargeLevel * 0.95);
+        if (dischargePower > 0.24) {
+          const tickSlot = Math.floor(ringTime * 7) % 4;
+          for (let i = 0; i < tessProj.length; i++) {
+            if (tess3D[i].z > 0.1 && i % 4 === tickSlot) {
+              drawPlasmaArc(cx, cy, tessProj[i].x, tessProj[i].y, dischargePower * 0.72, 8.5 * dischargePower, i + 1);
+            }
           }
         }
 
@@ -3853,7 +4775,7 @@
             }
             if (nearestP && nearestDist < scale * 1.35) {
               const proximity = (1 - nearestDist / (scale * 1.35)) * hoverEnergy;
-              drawPlasmaArc(nearestP.x, nearestP.y, pointerCanvasX, pointerCanvasY, proximity * 0.42, 4.5, 9);
+              drawPlasmaArc(nearestP.x, nearestP.y, pointerCanvasX, pointerCanvasY, proximity * 0.44, 4.5, 9);
             }
           }
         }
@@ -3867,21 +4789,25 @@
             drawStarFlare(p.x, p.y, 2.35 + energyBoost * 0.72, flareAlpha);
           } else if (v.z > -0.2) {
             const alpha = Math.max(0.26, Math.min(0.9, (v.z + 0.45) * 0.78));
-            hCtx.fillStyle = `rgba(242, 248, 255, ${alpha.toFixed(3)})`;
+            hCtx.fillStyle = palStr(curPal.p3, alpha.toFixed(3));
             hCtx.beginPath();
             hCtx.arc(p.x, p.y, 2.0, 0, Math.PI * 2);
             hCtx.fill();
           }
         }
 
-        // 8. Front-half gyro ring, orbital rings, orbiting micro-shards, front particles & 3D sparks
-        drawGyroRingPass(ringTime * GYRO_RING.speed, ax, ay, scale, fov, cx, cy, true, energyBoost);
+        // 8. Front-half gyro ring, astrolabe, plasma ribbons, orbital rings, shards, front particles & 3D sparks
+        drawGyroRingPass(ringTime * GYRO_RING.speed, ax, ay, scale, fov, cx, cy, true, energyBoost, pullScale);
+        drawAstrolabePass(ringTime * ASTROLABE_RING.speed, ax, ay, scale, fov, cx, cy, true, energyBoost, pullScale);
+        for (let i = 0; i < PLASMA_RIBBONS.length; i++) {
+          drawPlasmaRibbonPass(PLASMA_RIBBONS[i], ax, ay, scale, fov, cx, cy, true, energyBoost, pullScale);
+        }
         for (let i = 0; i < ringGeoms.length; i++) {
           drawRingPass(ringGeoms[i], true, energyBoost);
         }
 
         for (let i = 0; i < FLOATING_SHARDS.length; i++) {
-          drawMicroShard(FLOATING_SHARDS[i], ax, ay, scale, fov, cx, cy, keyLight, true, energyBoost);
+          drawMicroShard(FLOATING_SHARDS[i], ax, ay, scale, fov, cx, cy, keyLight, true, energyBoost, pullScale);
         }
 
         for (let i = 0; i < transformedParticles.length; i++) {
@@ -3889,12 +4815,51 @@
           if (item.rp.z < 0) continue;
           const depthAlpha = Math.max(0.35, Math.min(0.94, (item.rp.z + 1.2) * 0.38));
           const twinkle = 0.76 + Math.sin(ringTime * 2.4 + item.pt.phase) * 0.24;
-          hCtx.fillStyle = `rgba(${item.pt.tint}, ${(depthAlpha * twinkle).toFixed(3)})`;
+          const pCol = item.pt.slot === 0 ? curPal.p2 : item.pt.slot === 1 ? curPal.p1 : curPal.p3;
+          const pr = item.pt.size * (item.proj.factor / scale) * 0.92;
+
+          // Subtle foreground bokeh halo for closest 3D stardust particles
+          if (item.rp.z > 0.95 && Number.isFinite(pr) && pr > 0.05 && Number.isFinite(item.proj.x) && Number.isFinite(item.proj.y)) {
+            hCtx.save();
+            hCtx.globalCompositeOperation = "lighter";
+            const bg = hCtx.createRadialGradient(item.proj.x, item.proj.y, 0, item.proj.x, item.proj.y, pr * 3.4);
+            bg.addColorStop(0, palStr(curPal.p3, (depthAlpha * twinkle * 0.85).toFixed(3)));
+            bg.addColorStop(0.45, palStr(pCol, (depthAlpha * twinkle * 0.32).toFixed(3)));
+            bg.addColorStop(1, "rgba(0, 0, 0, 0)");
+            hCtx.fillStyle = bg;
+            hCtx.beginPath();
+            hCtx.arc(item.proj.x, item.proj.y, pr * 3.4, 0, Math.PI * 2);
+            hCtx.fill();
+            hCtx.restore();
+          }
+
+          hCtx.fillStyle = palStr(pCol, (depthAlpha * twinkle).toFixed(3));
           hCtx.beginPath();
-          hCtx.arc(item.proj.x, item.proj.y, item.pt.size * (item.proj.factor / scale) * 0.92, 0, Math.PI * 2);
+          hCtx.arc(item.proj.x, item.proj.y, pr, 0, Math.PI * 2);
           hCtx.fill();
         }
 
+        // Magnetic cursor trail sparks
+        if (cursorTrail.length > 0) {
+          hCtx.save();
+          hCtx.globalCompositeOperation = "lighter";
+          for (let i = 0; i < cursorTrail.length; i++) {
+            const tp = cursorTrail[i];
+            if (!Number.isFinite(tp.x) || !Number.isFinite(tp.y) || !Number.isFinite(tp.size) || tp.size <= 0) continue;
+            const col = tp.useP2 ? curPal.p2 : curPal.p1;
+            const g = hCtx.createRadialGradient(tp.x, tp.y, 0, tp.x, tp.y, tp.size * 3.2);
+            g.addColorStop(0, `rgba(255, 255, 255, ${(tp.life * 0.85).toFixed(3)})`);
+            g.addColorStop(0.45, palStr(col, (tp.life * 0.45).toFixed(3)));
+            g.addColorStop(1, "rgba(0, 0, 0, 0)");
+            hCtx.fillStyle = g;
+            hCtx.beginPath();
+            hCtx.arc(tp.x, tp.y, tp.size * 3.2, 0, Math.PI * 2);
+            hCtx.fill();
+          }
+          hCtx.restore();
+        }
+
+        // 3D Burst Sparks with velocity streaks
         if (projSparks.length > 0) {
           hCtx.save();
           hCtx.globalCompositeOperation = "lighter";
@@ -3902,9 +4867,19 @@
             const item = projSparks[i];
             const alpha = Math.max(0, Math.min(1, item.sp.life));
             const r = item.sp.size * (item.proj.factor / scale) * (0.55 + alpha * 0.65);
+            if (!Number.isFinite(r) || r <= 0.05 || !Number.isFinite(item.proj.x) || !Number.isFinite(item.proj.y)) continue;
+            const sCol = item.sp.slot === 0 ? curPal.p2 : item.sp.slot === 1 ? curPal.p1 : curPal.p3;
+
+            hCtx.strokeStyle = palStr(sCol, (alpha * 0.68).toFixed(3));
+            hCtx.lineWidth = Math.max(0.7, r * 0.8);
+            hCtx.beginPath();
+            hCtx.moveTo(item.prevProj.x, item.prevProj.y);
+            hCtx.lineTo(item.proj.x, item.proj.y);
+            hCtx.stroke();
+
             const spGlow = hCtx.createRadialGradient(item.proj.x, item.proj.y, 0, item.proj.x, item.proj.y, r * 3.2);
             spGlow.addColorStop(0, `rgba(255, 255, 255, ${(alpha * 0.95).toFixed(3)})`);
-            spGlow.addColorStop(0.45, `rgba(${item.sp.tint}, ${(alpha * 0.55).toFixed(3)})`);
+            spGlow.addColorStop(0.45, palStr(sCol, (alpha * 0.55).toFixed(3)));
             spGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
             hCtx.fillStyle = spGlow;
             hCtx.beginPath();
@@ -3932,6 +4907,8 @@
       heroStage.addEventListener("pointerdown", function (e) {
         refreshStageRect();
         isDragging3D = true;
+        isHolding3D = true;
+        holdDuration = 0;
         lastDragX = e.clientX;
         lastDragY = e.clientY;
         downX = e.clientX;
@@ -3957,14 +4934,15 @@
           lastDragY = e.clientY;
           if (!dragMoved && Math.hypot(e.clientX - downX, e.clientY - downY) > 6) {
             dragMoved = true;
+            isHolding3D = false;
           }
           baseRotY += dx * 0.01;
           baseRotX += dy * 0.01;
           dragVelY = Math.max(-8, Math.min(8, dx * 0.28));
           dragVelX = Math.max(-8, Math.min(8, dy * 0.28));
           if (Math.hypot(dx, dy) > 14 && flickSparkCooldown <= 0) {
-            spawnBurstSparks(4, 0.85);
-            flickSparkCooldown = 0.09;
+            spawnBurstSparks(5, 0.9);
+            flickSparkCooldown = 0.08;
           }
         } else if (e.pointerType === "mouse" && stageRect && stageRect.width > 0 && stageRect.height > 0) {
           isHovering3D = true;
@@ -3972,20 +4950,49 @@
           const ny = ((e.clientY - stageRect.top) / stageRect.height) * 2 - 1;
           hoverTargetY = Math.max(-1, Math.min(1, nx));
           hoverTargetX = Math.max(-1, Math.min(1, ny));
+
+          if (trailCooldown <= 0 && cursorTrail.length < 24) {
+            cursorTrail.push({
+              x: pointerCanvasX,
+              y: pointerCanvasY,
+              vx: (Math.random() - 0.5) * 26,
+              vy: (Math.random() - 0.5) * 26,
+              size: 1.2 + Math.random() * 1.4,
+              life: 1,
+              useP2: Math.random() > 0.5
+            });
+            trailCooldown = 0.035;
+          }
         }
       }, { passive: true });
 
       function stopDrag3D(e) {
-        if (isDragging3D && !dragMoved && e && e.type === "pointerup" && performance.now() - downTime < 350) {
-          triggerCrystalPulse();
+        const now = performance.now();
+        if (isDragging3D && e && e.type === "pointerup") {
+          if (chargeLevel >= 0.35 && !dragMoved) {
+            // Charged gravitational detonation + smooth color palette shift
+            triggerSupernova(true);
+          } else if (!dragMoved && now - downTime < 350) {
+            if (now - lastClickTime < 320) {
+              triggerSupernova(false);
+              lastClickTime = 0;
+            } else {
+              triggerCrystalPulse();
+              lastClickTime = now;
+            }
+          }
         }
         isDragging3D = false;
+        isHolding3D = false;
+        holdDuration = 0;
       }
 
       heroStage.addEventListener("pointerup", stopDrag3D);
       heroStage.addEventListener("pointercancel", stopDrag3D);
       heroStage.addEventListener("pointerleave", function () {
         isDragging3D = false;
+        isHolding3D = false;
+        holdDuration = 0;
         isHovering3D = false;
         hoverTargetX = 0;
         hoverTargetY = 0;
@@ -3995,7 +5002,11 @@
         const heroObserver = new IntersectionObserver(function (entries) {
           heroVisible = Boolean(entries[0] && entries[0].isIntersecting);
           if (heroVisible) {
-            refreshStageRect();
+            if (hWidth <= 0 || hHeight <= 0) {
+              resizeHero3D();
+            } else {
+              refreshStageRect();
+            }
             startHero3D();
           }
         }, { threshold: 0.02 });
