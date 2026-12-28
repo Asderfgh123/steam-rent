@@ -1895,12 +1895,20 @@
     }
 
     /* Disable mouse spotlight effects on touch devices */
-    @media (hover: none) {
+    @media (hover: none), (pointer: coarse) {
       #ambientCursorGlow,
       .game-card::before,
       .game-card::after,
       .glow-target::after {
         display: none !important;
+      }
+
+      .search-kbd {
+        display: none !important;
+      }
+
+      a, button, label, select, input {
+        -webkit-tap-highlight-color: transparent;
       }
     }
 
@@ -1929,6 +1937,43 @@
     }
 
     @media (max-width: 720px) {
+      /* GPU & scroll performance optimization strictly for mobile screens */
+      .header {
+        height: 56px;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+
+      .hero-badge,
+      .btn-secondary,
+      .search-input,
+      .sort-select,
+      .view-switch,
+      .chip,
+      .game-card,
+      .empty-state,
+      .footer {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+
+      .game-card {
+        background:
+          radial-gradient(200px circle at 12% 0%, rgba(var(--card-rgb, 180, 205, 255), 0.08), transparent 62%),
+          rgba(13, 16, 22, 0.94);
+        content-visibility: auto;
+        contain-intrinsic-size: auto 360px;
+        will-change: auto;
+      }
+
+      .game-card:active {
+        transform: scale(0.985) !important;
+      }
+
+      .hero-visual {
+        touch-action: pan-y;
+      }
+
       .header-nav {
         display: none;
       }
@@ -1936,10 +1981,12 @@
       .trust-banner {
         flex-direction: column;
         align-items: flex-start;
+        gap: 12px;
       }
 
       .trust-link {
         width: 100%;
+        height: 40px;
         justify-content: center;
       }
 
@@ -1979,33 +2026,99 @@
       }
 
       .hero {
-        padding: 24px 0 22px;
+        padding: 20px 0 18px;
+      }
+
+      .hero-grid {
+        gap: 16px;
+      }
+
+      .hero-badge {
+        font-size: 0.74rem;
+        padding: 5px 11px;
+        margin-bottom: 14px;
+      }
+
+      .hero-title {
+        font-size: clamp(1.68rem, 7.2vw, 2.15rem);
+        margin-bottom: 10px;
+      }
+
+      .hero-subtitle {
+        font-size: 0.88rem;
+        margin-bottom: 18px;
+      }
+
+      .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        width: 100%;
+        margin-bottom: 20px;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+        height: 44px;
+        padding: 0 12px;
+        font-size: 0.84rem;
       }
 
       .hero-stats {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 12px;
+        gap: 10px;
       }
 
       .stat-card {
         padding: 2px 0;
       }
 
+      .stat-card:not(:first-child)::before {
+        left: -5px;
+      }
+
       .stat-value {
-        font-size: 1.05rem;
+        font-size: 1.02rem;
+      }
+
+      .stat-label {
+        font-size: 0.7rem;
       }
 
       .hero-visual {
-        height: 230px;
+        height: 215px;
       }
 
-      .games-grid {
-        grid-template-columns: 1fr;
+      .main {
+        padding: 20px 0 44px;
       }
 
+      .controls-panel {
+        gap: 11px;
+        margin-bottom: 18px;
+      }
+
+      .controls-row-top {
+        gap: 8px;
+      }
+
+      /* 16px font-size prevents unwanted iOS Safari zoom on tap */
       .search-box {
         max-width: none;
         flex: 1 1 100%;
+      }
+
+      .search-input {
+        height: 42px;
+        font-size: 16px;
+        background: rgba(13, 16, 22, 0.94);
+      }
+
+      .search-clear {
+        width: 28px;
+        height: 28px;
+        right: 7px;
       }
 
       .sort-wrap {
@@ -2015,11 +2128,92 @@
       .sort-select {
         width: 100%;
         min-width: 0;
+        height: 40px;
+        font-size: 15px;
+        background: rgba(13, 16, 22, 0.94);
+      }
+
+      .view-switch {
+        height: 40px;
+        background: rgba(13, 16, 22, 0.94);
+      }
+
+      .view-btn {
+        padding: 0 11px;
+        font-size: 0.8rem;
       }
 
       .controls-right {
         width: 100%;
         justify-content: space-between;
+        padding-top: 2px;
+      }
+
+      /* Smooth horizontal swipeable category chips on phones */
+      .chips-row {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        margin: 0 -14px;
+        padding: 2px 14px 4px;
+        gap: 7px;
+      }
+
+      .chips-row::-webkit-scrollbar {
+        display: none;
+      }
+
+      .chip {
+        height: 36px;
+        padding: 0 13px;
+        flex-shrink: 0;
+        background: rgba(13, 16, 22, 0.92);
+      }
+
+      .chip:hover {
+        transform: none;
+      }
+
+      .chip:active {
+        transform: scale(0.96);
+      }
+
+      .games-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+      }
+
+      .game-card {
+        padding: 16px;
+        border-radius: 16px;
+      }
+
+      .card-cover {
+        margin: -16px -16px 14px -16px;
+      }
+
+      .card-title {
+        font-size: 1.03rem;
+        margin-bottom: 8px;
+      }
+
+      .tags-row {
+        margin-bottom: 16px;
+      }
+
+      .price-value {
+        font-size: 1.38rem;
+      }
+
+      .card-cta {
+        padding: 12px 14px;
+        min-height: 44px;
+      }
+
+      .footer {
+        padding: 18px 0 calc(22px + env(safe-area-inset-bottom, 0px));
+        background: rgba(7, 9, 13, 0.92);
       }
 
       .footer-inner {
@@ -2027,13 +2221,65 @@
         align-items: flex-start;
       }
 
+      .footer-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+
       .back-to-top {
         right: 14px;
-        bottom: 14px;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        width: 44px;
+        height: 44px;
+      }
+
+      /* Native bottom-sheet feel for modal on mobile */
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+      }
+
+      .modal-card {
+        max-width: 100%;
+        border-radius: 22px 22px 0 0;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+        padding: 20px 16px calc(22px + env(safe-area-inset-bottom, 0px));
+        transform: translateY(28px);
+      }
+
+      .modal-backdrop.is-open .modal-card {
+        transform: translateY(0);
       }
 
       .modal-actions {
         flex-direction: column;
+      }
+
+      .modal-action,
+      .modal-action-secondary {
+        height: 46px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .brand {
+        font-size: 0.94rem;
+        gap: 8px;
+      }
+
+      .funpay-pill {
+        padding: 0 12px;
+        font-size: 0.8rem;
+      }
+
+      .hero-visual {
+        height: 195px;
+      }
+
+      .stat-value {
+        font-size: 0.95rem;
       }
     }
   </style>
@@ -3099,6 +3345,7 @@
 
       /* Smooth Global Cursor Glow + Card Border/Surface Sheen + 3D Tilt + Parallax */
       const canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      let isMobileMode = window.innerWidth <= 768 || !canHover;
       const catalogSection = document.getElementById("catalog");
       let parallaxTargetX = 0;
       let parallaxTargetY = 0;
@@ -3441,7 +3688,7 @@
 
       function resizeHero3D() {
         refreshStageRect();
-        hDpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        hDpr = Math.min(window.devicePixelRatio || 1, isMobileMode ? 1.15 : 1.5);
         hWidth = Math.max(100, stageRect.width);
         hHeight = Math.max(100, stageRect.height);
         heroCanvas.width = Math.floor(hWidth * hDpr);
@@ -3523,7 +3770,7 @@
       }
 
       function buildRingGeometry(ringCfg, spin, ax, ay, scale, fov, cx, cy, pullScale) {
-        const segs = 68;
+        const segs = isMobileMode ? 36 : 68;
         const r = ringCfg.radius * pullScale;
         const pts = [];
         for (let i = 0; i <= segs; i++) {
@@ -3532,7 +3779,7 @@
         }
 
         const cometAngle = ringCfg.cometOffset + spin * 1.5;
-        const trailLen = 14;
+        const trailLen = isMobileMode ? 8 : 14;
         const trail = [];
         for (let t = 0; t < trailLen; t++) {
           const a = cometAngle - (ringCfg.speed > 0 ? 1 : -1) * t * 0.048;
@@ -3606,7 +3853,7 @@
 
       // 3D Plasma Ribbon weaving around the crystal in front/back depth passes
       function drawPlasmaRibbonPass(ribbon, ax, ay, scale, fov, cx, cy, isFrontPass, energyBoost, pullScale) {
-        const segs = 48;
+        const segs = isMobileMode ? 24 : 48;
         const rBase = ribbon.radius * pullScale;
         const col = ribbon.useP2 ? curPal.p2 : curPal.p1;
         const cosTX = Math.cos(ribbon.tiltX);
@@ -3773,7 +4020,7 @@
 
       // Precision segmented gyroscopic ring with glowing tick marks
       function drawGyroRingPass(spin, ax, ay, scale, fov, cx, cy, isFrontPass, energyBoost, pullScale) {
-        const ticks = 42;
+        const ticks = isMobileMode ? 24 : 42;
         const innerR = (GYRO_RING.radius - 0.045) * pullScale;
         const outerR = (GYRO_RING.radius + 0.045) * pullScale;
         const alphaBase = (isFrontPass ? 0.24 : 0.08) + energyBoost * 0.12;
@@ -3830,7 +4077,7 @@
         const depthFade = isFrontPass ? 0.92 : 0.42;
 
         // Luminous 3D curved orbital wake trail following behind each shard
-        const trailSteps = 9;
+        const trailSteps = isMobileMode ? 5 : 9;
         const dirSign = shard.speed >= 0 ? 1 : -1;
         const trailStepAng = (0.065 + spinEnergy * 0.04 + chargeLevel * 0.04) * dirSign;
         hCtx.save();
@@ -4091,8 +4338,13 @@
       }
 
       function renderHero3D(now) {
-        if (!heroVisible) {
+        if (!heroVisible || document.hidden) {
           heroRafId = null;
+          return;
+        }
+
+        if (isMobileMode && lastHeroTime && now - lastHeroTime < 23) {
+          heroRafId = requestAnimationFrame(renderHero3D);
           return;
         }
 
@@ -4222,7 +4474,8 @@
 
           // Rising holographic energy motes ascending from the projector platform into the crystal
           const riseSpan = Math.max(40, floorY - (cy - scale * 0.35));
-          for (let m = 0; m < HOLO_MOTES.length; m++) {
+          const moteStep = isMobileMode ? 2 : 1;
+          for (let m = 0; m < HOLO_MOTES.length; m += moteStep) {
             const mt = HOLO_MOTES[m];
             const prog = (mt.phase + ringTime * mt.speed * (1 + chargeLevel * 1.8)) % 1;
             const env = Math.sin(prog * Math.PI);
@@ -4462,7 +4715,8 @@
         for (let i = 0; i < ringGeoms.length; i++) {
           drawRingPass(ringGeoms[i], false, energyBoost);
         }
-        for (let i = 0; i < PLASMA_RIBBONS.length; i++) {
+        const ribbonLimit = isMobileMode ? 2 : PLASMA_RIBBONS.length;
+        for (let i = 0; i < ribbonLimit; i++) {
           drawPlasmaRibbonPass(PLASMA_RIBBONS[i], ax, ay, scale, fov, cx, cy, false, energyBoost, pullScale);
         }
         drawTesseractPass(false);
@@ -4907,7 +5161,7 @@
         // 8. Front-half gyro ring, astrolabe, plasma ribbons, orbital rings, shards, front particles & 3D sparks
         drawGyroRingPass(ringTime * GYRO_RING.speed, ax, ay, scale, fov, cx, cy, true, energyBoost, pullScale);
         drawAstrolabePass(ringTime * ASTROLABE_RING.speed, ax, ay, scale, fov, cx, cy, true, energyBoost, pullScale);
-        for (let i = 0; i < PLASMA_RIBBONS.length; i++) {
+        for (let i = 0; i < ribbonLimit; i++) {
           drawPlasmaRibbonPass(PLASMA_RIBBONS[i], ax, ay, scale, fov, cx, cy, true, energyBoost, pullScale);
         }
         for (let i = 0; i < ringGeoms.length; i++) {
@@ -4927,7 +5181,7 @@
           const pr = item.pt.size * (item.proj.factor / scale) * 0.92;
 
           // Subtle foreground bokeh halo for closest 3D stardust particles
-          if (item.rp.z > 0.95 && Number.isFinite(pr) && pr > 0.05 && Number.isFinite(item.proj.x) && Number.isFinite(item.proj.y)) {
+          if (!isMobileMode && item.rp.z > 0.95 && Number.isFinite(pr) && pr > 0.05 && Number.isFinite(item.proj.x) && Number.isFinite(item.proj.y)) {
             hCtx.save();
             hCtx.globalCompositeOperation = "lighter";
             const bg = hCtx.createRadialGradient(item.proj.x, item.proj.y, 0, item.proj.x, item.proj.y, pr * 3.4);
@@ -5025,7 +5279,7 @@
         dragMoved = false;
         dragVelX = 0;
         dragVelY = 0;
-        if (heroStage.setPointerCapture) {
+        if (e.pointerType !== "touch" && heroStage.setPointerCapture) {
           heroStage.setPointerCapture(e.pointerId);
         }
       });
@@ -5036,6 +5290,16 @@
           pointerCanvasY = e.clientY - stageRect.top;
         }
         if (isDragging3D) {
+          if (e.pointerType === "touch" && !dragMoved) {
+            const totalDx = Math.abs(e.clientX - downX);
+            const totalDy = Math.abs(e.clientY - downY);
+            if (totalDy > 10 && totalDy > totalDx * 1.15) {
+              isDragging3D = false;
+              isHolding3D = false;
+              holdDuration = 0;
+              return;
+            }
+          }
           const dx = e.clientX - lastDragX;
           const dy = e.clientY - lastDragY;
           lastDragX = e.clientX;
@@ -5130,6 +5394,7 @@
       let dpr = 1;
       let particles = [];
       let snowRafId = null;
+      let lastSnowTime = 0;
 
       function pickParticleX() {
         return Math.random() * width;
@@ -5175,17 +5440,17 @@
       }
 
       function initSnow() {
-        dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         width = window.innerWidth;
         height = window.innerHeight;
+        const isMobile = width < 700 || isMobileMode;
+        dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
         snowCanvas.width = Math.floor(width * dpr);
         snowCanvas.height = Math.floor(height * dpr);
         snowCanvas.style.width = `${width}px`;
         snowCanvas.style.height = `${height}px`;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        const isMobile = width < 700;
-        const count = isMobile ? 55 : Math.min(145, Math.max(95, Math.floor((width * height) / 10000)));
+        const count = isMobile ? 32 : Math.min(145, Math.max(95, Math.floor((width * height) / 10000)));
         particles = [];
         for (let i = 0; i < count; i++) {
           particles.push(createParticle(true));
@@ -5209,7 +5474,7 @@
           ctx.lineTo(cos * radius, sin * radius);
           ctx.stroke();
 
-          if (radius >= 4.2) {
+          if (!isMobileMode && radius >= 4.2) {
             const bStart = radius * 0.56;
             const bLen = radius * 0.3;
             const bx = cos * bStart;
@@ -5225,11 +5490,19 @@
         ctx.restore();
       }
 
-      function renderSnow() {
-        if (!state.snowEnabled) {
+      function renderSnow(now) {
+        if (!state.snowEnabled || document.hidden) {
           snowRafId = null;
           return;
         }
+
+        const ts = now || performance.now();
+        if (isMobileMode && lastSnowTime && ts - lastSnowTime < 32) {
+          snowRafId = requestAnimationFrame(renderSnow);
+          return;
+        }
+        const snowScale = isMobileMode && lastSnowTime ? Math.min(2.4, (ts - lastSnowTime) / 16.67) : 1;
+        lastSnowTime = ts;
 
         ctx.clearRect(0, 0, width, height);
 
@@ -5238,11 +5511,11 @@
 
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
-          p.phase += p.driftFreq;
-          p.twinklePhase += p.twinkleFreq;
-          p.y += p.speedY;
-          p.x += Math.sin(p.phase) * p.driftAmp;
-          p.rotation += p.rotSpeed;
+          p.phase += p.driftFreq * snowScale;
+          p.twinklePhase += p.twinkleFreq * snowScale;
+          p.y += p.speedY * snowScale;
+          p.x += Math.sin(p.phase) * p.driftAmp * snowScale;
+          p.rotation += p.rotSpeed * snowScale;
 
           if (p.y > height + 18) {
             p.y = -14;
@@ -5258,13 +5531,20 @@
           if (p.type === "crystal") {
             drawCrystal(drawX, drawY, p.radius, p.rotation, alpha);
           } else if (p.type === "bokeh") {
-            const grad = ctx.createRadialGradient(drawX, drawY, 0, drawX, drawY, p.radius * 1.6);
-            grad.addColorStop(0, `rgba(230, 236, 245, ${alpha.toFixed(3)})`);
-            grad.addColorStop(1, "rgba(230, 236, 245, 0)");
-            ctx.fillStyle = grad;
-            ctx.beginPath();
-            ctx.arc(drawX, drawY, p.radius * 1.6, 0, Math.PI * 2);
-            ctx.fill();
+            if (isMobileMode) {
+              ctx.fillStyle = `rgba(230, 236, 245, ${(alpha * 0.65).toFixed(3)})`;
+              ctx.beginPath();
+              ctx.arc(drawX, drawY, p.radius * 1.15, 0, Math.PI * 2);
+              ctx.fill();
+            } else {
+              const grad = ctx.createRadialGradient(drawX, drawY, 0, drawX, drawY, p.radius * 1.6);
+              grad.addColorStop(0, `rgba(230, 236, 245, ${alpha.toFixed(3)})`);
+              grad.addColorStop(1, "rgba(230, 236, 245, 0)");
+              ctx.fillStyle = grad;
+              ctx.beginPath();
+              ctx.arc(drawX, drawY, p.radius * 1.6, 0, Math.PI * 2);
+              ctx.fill();
+            }
           } else {
             ctx.fillStyle = `rgba(230, 236, 245, ${alpha.toFixed(3)})`;
             ctx.beginPath();
@@ -5284,7 +5564,20 @@
         snowToggleText.textContent = state.snowEnabled ? "Снег: вкл" : "Снег: выкл";
 
         if (state.snowEnabled && !snowRafId) {
+          lastSnowTime = 0;
           snowRafId = requestAnimationFrame(renderSnow);
+        }
+      });
+
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) {
+          if (state.snowEnabled && !snowRafId) {
+            lastSnowTime = 0;
+            snowRafId = requestAnimationFrame(renderSnow);
+          }
+          if (heroVisible) {
+            startHero3D();
+          }
         }
       });
 
@@ -5292,6 +5585,7 @@
       window.addEventListener("resize", function () {
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(function () {
+          isMobileMode = window.innerWidth <= 768 || !canHover;
           initSnow();
           resizeHero3D();
         }, 140);
