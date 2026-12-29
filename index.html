@@ -13,6 +13,7 @@
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://shared.fastly.steamstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
@@ -115,16 +116,22 @@
       opacity: 0;
     }
 
-    /* Global ambient mouse spotlight layer */
+    /* Global ambient mouse spotlight layer (GPU-composited via translate3d, zero style recalc) */
     #ambientCursorGlow {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
+      width: 960px;
+      height: 960px;
+      margin: -480px 0 0 -480px;
       z-index: 2;
       pointer-events: none;
       opacity: 0;
+      will-change: transform;
+      transform: translate3d(50vw, 25vh, 0);
       transition: opacity 0.35s ease;
       background: radial-gradient(
-        480px circle at var(--cursor-x) var(--cursor-y),
+        circle at center,
         rgba(230, 236, 245, 0.055),
         rgba(230, 236, 245, 0.018) 38%,
         transparent 70%
@@ -189,6 +196,7 @@
     }
 
     .brand-icon {
+      position: relative;
       width: 28px;
       height: 28px;
       border-radius: 9px;
@@ -199,6 +207,259 @@
       justify-content: center;
       color: var(--text);
       transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    /* New Year Santa hat & frosted logo (zero CSS filter/drop-shadow for 60 FPS scroll) */
+    .santa-hat {
+      position: absolute;
+      top: -9px;
+      left: -10px;
+      width: 28px;
+      height: 22px;
+      pointer-events: none;
+      transform: rotate(-22deg);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .brand:hover .santa-hat {
+      transform: rotate(-27deg) translateY(-1px);
+    }
+
+    .brand-wordmark {
+      position: relative;
+      display: inline-flex;
+      align-items: baseline;
+      line-height: 1;
+    }
+
+    .ny-ch {
+      position: relative;
+      display: inline-block;
+      line-height: 1;
+    }
+
+    .ny-g {
+      display: inline-block;
+    }
+
+    .brand-steam {
+      color: #ffffff;
+    }
+
+    .brand-rent-1 {
+      background: linear-gradient(180deg, #e0f0ff 0%, #a5ccff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .brand-rent-2 {
+      background: linear-gradient(180deg, #c6e2ff 0%, #93c5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .brand-rent-3 {
+      background: linear-gradient(180deg, #b2d2ff 0%, #a9b8fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .brand-rent-4 {
+      background: linear-gradient(180deg, #bac4ff 0%, #c4b5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Per-letter snow caps resting directly on top of capital & lowercase glyphs */
+    .ny-snow {
+      position: absolute;
+      pointer-events: none;
+      z-index: 2;
+      background: linear-gradient(180deg, #ffffff 0%, #eef5ff 58%, #c4d6ee 100%);
+      box-shadow: 0 1.2px 0 rgba(5, 8, 15, 0.72);
+      transition: opacity 0.25s ease;
+    }
+
+    .ny-cap .ny-snow {
+      top: 0.04em;
+      left: 0.02em;
+      right: 0.03em;
+      height: 0.25em;
+      border-radius: 58% 46% 36% 42% / 84% 76% 30% 34%;
+    }
+
+    .ny-t .ny-snow {
+      top: 0.08em;
+      left: 0.03em;
+      right: 0.06em;
+      height: 0.23em;
+      border-radius: 55% 55% 38% 38% / 82% 82% 32% 32%;
+    }
+
+    .ny-x .ny-snow {
+      top: 0.22em;
+      left: 0.02em;
+      right: 0.02em;
+      height: 0.24em;
+      border-radius: 54% 48% 36% 38% / 82% 78% 30% 32%;
+    }
+
+    .ny-alt .ny-snow {
+      border-radius: 46% 58% 38% 34% / 76% 84% 32% 30%;
+    }
+
+    /* Lightweight top New Year garland (scrolls off-screen naturally -> zero catalog scroll lag) */
+    .ny-garland {
+      position: relative;
+      z-index: 42;
+      width: 100%;
+      height: 30px;
+      margin-bottom: -10px;
+      pointer-events: none;
+      overflow: hidden;
+      contain: layout style paint;
+      transition: opacity 0.3s ease, height 0.3s ease, margin-bottom 0.3s ease;
+    }
+
+    .ny-garland.is-paused .ny-lamp::after {
+      animation-play-state: paused;
+    }
+
+    .ny-garland-wire {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 24px;
+      display: block;
+    }
+
+    .ny-bulbs {
+      position: relative;
+      max-width: 1320px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .ny-bulb {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: var(--drop, 7px);
+    }
+
+    .ny-socket {
+      width: 6px;
+      height: 5px;
+      border-radius: 2px 2px 1px 1px;
+      background: #272d3a;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .ny-lamp {
+      position: relative;
+      width: 8px;
+      height: 12px;
+      margin-top: -1px;
+      border-radius: 45% 45% 50% 50%;
+      background: radial-gradient(circle at 35% 35%, #ffffff 0%, var(--bulb-color) 62%, var(--bulb-deep) 100%);
+      opacity: 0.92;
+    }
+
+    .ny-lamp::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 30px;
+      height: 30px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--bulb-glow) 0%, transparent 70%);
+      animation: nyTwinkle var(--twinkle-dur, 2.8s) ease-in-out var(--twinkle-delay, 0s) infinite;
+    }
+
+    .ny-bulb.c-ice {
+      --bulb-color: #7dd3fc;
+      --bulb-deep: #0284c7;
+      --bulb-glow: rgba(125, 211, 252, 0.65);
+    }
+
+    .ny-bulb.c-gold {
+      --bulb-color: #fde047;
+      --bulb-deep: #d97706;
+      --bulb-glow: rgba(251, 191, 36, 0.62);
+    }
+
+    .ny-bulb.c-ruby {
+      --bulb-color: #fb7185;
+      --bulb-deep: #be123c;
+      --bulb-glow: rgba(251, 113, 133, 0.62);
+    }
+
+    .ny-bulb.c-violet {
+      --bulb-color: #c4b5fd;
+      --bulb-deep: #6d28d9;
+      --bulb-glow: rgba(196, 181, 253, 0.65);
+    }
+
+    @keyframes nyTwinkle {
+      0%, 100% {
+        opacity: 0.35;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+
+    /* Subtle festive snow glaze on hero badge & primary CTA */
+    .hero-badge {
+      position: relative;
+      box-shadow: inset 0 1px 0 rgba(214, 234, 255, 0.28);
+    }
+
+    .hero-badge-snow {
+      width: 14px;
+      height: 14px;
+      color: #bae6fd;
+      flex-shrink: 0;
+    }
+
+    .btn-primary-wrap {
+      position: relative;
+      display: inline-flex;
+    }
+
+    .btn-snow-cap {
+      position: absolute;
+      top: -5px;
+      left: 10px;
+      width: 58px;
+      height: 11px;
+      pointer-events: none;
+      z-index: 3;
+      transition: opacity 0.25s ease;
+    }
+
+    body.ny-off .ny-garland {
+      height: 0;
+      margin-bottom: 0;
+      opacity: 0;
+    }
+
+    body.ny-off .santa-hat,
+    body.ny-off .ny-snow,
+    body.ny-off .btn-snow-cap {
+      opacity: 0;
     }
 
     .brand:hover .brand-icon {
@@ -407,10 +668,12 @@
 
     @keyframes pulseDot {
       0%, 100% {
-        box-shadow: 0 0 0 0 rgba(210, 228, 255, 0.55), 0 0 10px rgba(244, 246, 249, 0.75);
+        opacity: 0.72;
+        transform: scale(0.92);
       }
       55% {
-        box-shadow: 0 0 0 5px rgba(210, 228, 255, 0), 0 0 12px rgba(244, 246, 249, 0.9);
+        opacity: 1;
+        transform: scale(1.18);
       }
     }
 
@@ -797,7 +1060,8 @@
       .hero-stats .stat-card,
       .hero-visual,
       .trust-banner,
-      .status-dot {
+      .status-dot,
+      .ny-lamp::after {
         animation: none !important;
       }
 
@@ -1188,12 +1452,14 @@
       background:
         radial-gradient(240px circle at 12% 0%, rgba(var(--card-rgb, 180, 205, 255), 0.085), transparent 62%),
         var(--surface-glass);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 20px;
       overflow: hidden;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 380px;
       transition: transform 0.2s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.24s ease;
       --mx: 50%;
       --my: 50%;
@@ -1951,10 +2217,16 @@
       .view-switch,
       .chip,
       .game-card,
+      .card-cover .status-badge,
+      .back-to-top,
       .empty-state,
       .footer {
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
+      }
+
+      .card-cover .status-badge {
+        background: rgba(7, 9, 13, 0.88);
       }
 
       .game-card {
@@ -2021,6 +2293,19 @@
     }
 
     @media (max-width: 600px) {
+      .ny-garland {
+        height: 26px;
+        margin-bottom: -8px;
+      }
+
+      .ny-bulb:nth-child(even) {
+        display: none;
+      }
+
+      .btn-primary-wrap {
+        width: 100%;
+      }
+
       .container {
         padding: 0 14px;
       }
@@ -2298,16 +2583,65 @@
   <div id="ambientCursorGlow" aria-hidden="true"></div>
 
   <div class="app-shell">
+    <!-- Lightweight Festive New Year Garland (drapes at top & scrolls off smoothly) -->
+    <div class="ny-garland" id="nyGarland" aria-hidden="true">
+      <svg class="ny-garland-wire" viewBox="0 0 1200 24" preserveAspectRatio="none">
+        <path
+          d="M0,2 Q100,19 200,4 T400,4 T600,4 T800,4 T1000,4 T1200,2"
+          fill="none"
+          stroke="rgba(196, 212, 238, 0.24)"
+          stroke-width="1.35"
+        />
+      </svg>
+      <div class="ny-bulbs">
+        <span class="ny-bulb c-ice" style="--drop: 6px; --twinkle-dur: 2.6s; --twinkle-delay: 0s;"><span class="ny-socket"></span><span class="ny-lamp"></span></span>
+        <span class="ny-bulb c-gold" style="--drop: 11px; --twinkle-dur: 3.1s; --twinkle-delay: -0.7s;"><span class="ny-socket"></span><span class="ny-lamp"></span></span>
+        <span class="ny-bulb c-ruby" style="--drop: 7px; --twinkle-dur: 2.4s; --twinkle-delay: -1.4s;"><span class="ny-socket"></span><span class="ny-lamp"></span></span>
+        <span class="ny-bulb c-violet" style="--drop: 10px; --twinkle-dur: 2.9s; --twinkle-delay: -0.3s;"><span class="ny-socket"></span><span class="ny-lamp"></span></span>
+        <span class="ny-bulb c-ice" style="--drop: 12px; --twinkle-dur: 3.3s; --twinkle-delay: -1.8s;"><span class="ny-socket"></span><span class="ny-lamp"></span></span>
+        <span class="ny-bulb c-gold" style="--drop: 7px; --twinkle-dur: 2.5s; --twinkle-delay: -0.9s;"><span class="ny-socket"></span><span class="ny-lamp"></span></span>
+        <span class="ny-bulb c-ruby" style="--drop: 11px; --twinkle-dur: 3.0s; --twinkle-delay: -2.1s;"><span class="ny-socket"></span><span class="ny-lamp"></span></span>
+        <span class="ny-bulb c-violet" style="--drop: 7px; --twinkle-dur: 2.7s; --twinkle-delay: -0.5s;"><span class="ny-socket"></span><span class="ny-lamp"></span></span>
+        <span class="ny-bulb c-ice" style="--drop: 11px; --twinkle-dur: 3.2s; --twinkle-delay: -1.2s;"><span class="ny-socket"></span><span class="ny-lamp"></span></span>
+        <span class="ny-bulb c-gold" style="--drop: 8px; --twinkle-dur: 2.4s; --twinkle-delay: -1.9s;"><span class="ny-socket"></span><span class="ny-lamp"></span></span>
+        <span class="ny-bulb c-ruby" style="--drop: 12px; --twinkle-dur: 2.8s; --twinkle-delay: -0.4s;"><span class="ny-socket"></span><span class="ny-lamp"></span></span>
+        <span class="ny-bulb c-violet" style="--drop: 7px; --twinkle-dur: 3.1s; --twinkle-delay: -1.6s;"><span class="ny-socket"></span><span class="ny-lamp"></span></span>
+        <span class="ny-bulb c-ice" style="--drop: 10px; --twinkle-dur: 2.5s; --twinkle-delay: -0.8s;"><span class="ny-socket"></span><span class="ny-lamp"></span></span>
+        <span class="ny-bulb c-gold" style="--drop: 6px; --twinkle-dur: 2.9s; --twinkle-delay: -1.3s;"><span class="ny-socket"></span><span class="ny-lamp"></span></span>
+      </div>
+    </div>
+
     <!-- Sticky Top Header -->
     <header class="header">
       <div class="container header-inner">
         <a href="#catalog" class="brand" aria-label="SteamRent — Главная">
           <span class="brand-icon" aria-hidden="true">
+            <svg class="santa-hat" viewBox="0 0 36 28" fill="none">
+              <defs>
+                <linearGradient id="nyHatRed" x1="4" y1="4" x2="28" y2="20" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#f43f5e"/>
+                  <stop offset="100%" stop-color="#9f1239"/>
+                </linearGradient>
+                <linearGradient id="nyHatFur" x1="0" y1="18" x2="0" y2="26" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="100%" stop-color="#cbd5e1"/>
+                </linearGradient>
+              </defs>
+              <path d="M5 19C6.8 9.2 14.5 3.6 22.8 4.4C27.2 4.9 30.2 7.5 31.6 10.6C29.4 10.3 26.8 11.2 25.2 13.4C24.3 15 24.4 16.9 25 18.6Z" fill="url(#nyHatRed)"/>
+              <path d="M9.5 14C12 9 17 6.5 22 7" stroke="rgba(255,255,255,0.28)" stroke-width="1.4" stroke-linecap="round"/>
+              <rect x="3" y="17.5" width="23.5" height="6.2" rx="3.1" fill="url(#nyHatFur)"/>
+              <circle cx="31.2" cy="11.6" r="3.4" fill="url(#nyHatFur)"/>
+            </svg>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
               <path d="M13 2L4.5 13.2h6.2L9.8 22l9.7-11.5h-6.4L13 2z"/>
             </svg>
           </span>
-          <span>SteamRent</span>
+          <span class="brand-wordmark">
+            <svg class="brand-snow-cap" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M2,7 C12,1 24,2 34,6 C43,2 56,1 67,6 C78,1 92,1 103,6 C110,3 116,4 119,7 C115,9.5 109,8.5 102,9 C90,9.8 79,8.2 68,9.2 C55,10 44,8.2 33,9.2 C22,9.8 11,8.8 2,7 Z" fill="rgba(241, 247, 255, 0.92)"/>
+          <span class="brand-wordmark" aria-label="SteamRent">
+            <span class="ny-ch ny-cap"><span class="ny-g brand-steam">S</span><span class="ny-snow" aria-hidden="true"></span></span><span class="ny-ch ny-t"><span class="ny-g brand-steam">t</span><span class="ny-snow" aria-hidden="true"></span></span><span class="ny-ch ny-x"><span class="ny-g brand-steam">e</span><span class="ny-snow" aria-hidden="true"></span></span><span class="ny-ch ny-x ny-alt"><span class="ny-g brand-steam">a</span><span class="ny-snow" aria-hidden="true"></span></span><span class="ny-ch ny-x"><span class="ny-g brand-steam">m</span><span class="ny-snow" aria-hidden="true"></span></span><span class="ny-ch ny-cap ny-alt"><span class="ny-g brand-rent-1">R</span><span class="ny-snow" aria-hidden="true"></span></span><span class="ny-ch ny-x"><span class="ny-g brand-rent-2">e</span><span class="ny-snow" aria-hidden="true"></span></span><span class="ny-ch ny-x ny-alt"><span class="ny-g brand-rent-3">n</span><span class="ny-snow" aria-hidden="true"></span></span><span class="ny-ch ny-t"><span class="ny-g brand-rent-4">t</span><span class="ny-snow" aria-hidden="true"></span></span>
+          </span>
         </a>
 
         <nav class="header-nav" aria-label="Основная навигация">
@@ -2349,8 +2683,13 @@
         <div class="hero-grid">
           <div class="hero-content">
             <div class="hero-badge">
-              <span class="hero-badge-dot" aria-hidden="true"></span>
-              <span>Безопасная аренда · Оплата через FunPay</span>
+              <svg class="hero-badge-snow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="2" x2="12" y2="22"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+                <line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/>
+              </svg>
+              <span>С наступающим 2027 · Безопасная аренда через FunPay</span>
             </div>
 
             <h1 class="hero-title">
@@ -2362,13 +2701,18 @@
             </p>
 
             <div class="hero-actions">
-              <a href="#catalog" class="btn-primary glow-target">
-                <span>Выбрать игру</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 5v14"/>
-                  <path d="M19 12l-7 7-7-7"/>
+              <span class="btn-primary-wrap">
+                <svg class="btn-snow-cap" viewBox="0 0 72 14" aria-hidden="true">
+                  <path d="M2,9 C9,2 20,1 30,6 C39,2 51,2 60,6 C65,4 69,6 70,9 C64,12 56,10 48,11 C38,12 29,9.5 19,11 C12,11.8 6,10.8 2,9 Z" fill="#f8fbff"/>
                 </svg>
-              </a>
+                <a href="#catalog" class="btn-primary glow-target">
+                  <span>Выбрать игру</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 5v14"/>
+                    <path d="M19 12l-7 7-7-7"/>
+                  </svg>
+                </a>
+              </span>
 
               <button type="button" id="heroHowToBtn" class="btn-secondary glow-target">
                 <span>Как арендовать</span>
@@ -2466,7 +2810,7 @@
             </div>
 
             <div class="controls-right">
-              <span class="games-counter">Игр: <strong id="gamesCount">18</strong></span>
+              <span class="games-counter">Игр: <strong id="gamesCount">20</strong></span>
 
               <label class="toggle-label">
                 <input type="checkbox" id="inStockToggle" class="toggle-input" checked />
@@ -2479,12 +2823,12 @@
           </div>
 
           <div class="chips-row" role="group" aria-label="Категории игр">
-            <button type="button" class="chip glow-target active" data-category="all"><span>Все игры</span><span class="chip-count" data-cat-count="all">18</span></button>
-            <button type="button" class="chip glow-target" data-category="auto"><span>Автовыдача</span><span class="chip-count" data-cat-count="auto">17</span></button>
-            <button type="button" class="chip glow-target" data-category="online"><span>Онлайн</span><span class="chip-count" data-cat-count="online">12</span></button>
+            <button type="button" class="chip glow-target active" data-category="all"><span>Все игры</span><span class="chip-count" data-cat-count="all">20</span></button>
+            <button type="button" class="chip glow-target" data-category="auto"><span>Автовыдача</span><span class="chip-count" data-cat-count="auto">19</span></button>
+            <button type="button" class="chip glow-target" data-category="online"><span>Онлайн</span><span class="chip-count" data-cat-count="online">14</span></button>
             <button type="button" class="chip glow-target" data-category="story"><span>Сюжетные</span><span class="chip-count" data-cat-count="story">2</span></button>
             <button type="button" class="chip glow-target" data-category="sandbox"><span>Песочница / Кооп</span><span class="chip-count" data-cat-count="sandbox">11</span></button>
-            <button type="button" class="chip glow-target" data-category="horror"><span>Хоррор</span><span class="chip-count" data-cat-count="horror">5</span></button>
+            <button type="button" class="chip glow-target" data-category="horror"><span>Хоррор</span><span class="chip-count" data-cat-count="horror">7</span></button>
           </div>
         </section>
 
@@ -2512,6 +2856,12 @@
           >
             funpay.com/users/15978460/
           </a>
+          <button type="button" id="festiveToggleBtn" class="snow-toggle glow-target" aria-pressed="true" title="Включить или выключить новогодний декор">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/>
+            </svg>
+            <span id="festiveToggleText">Декор: вкл</span>
+          </button>
           <button type="button" id="snowToggleBtn" class="snow-toggle glow-target" aria-pressed="true" title="Включить или выключить снег">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="12" y1="2" x2="12" y2="22"/>
@@ -2609,7 +2959,9 @@
         fish: `<path d="M4 12s3.5-5 9-5c3.2 0 5.5 1.8 7 5-1.5 3.2-3.8 5-7 5-5.5 0-9-5-9-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 12L2 9v6l2-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="15.5" cy="11.2" r="1.1" fill="currentColor"/>`,
         camera: `<rect x="3.5" y="6.5" width="17" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="9.4" r="0.9" fill="currentColor"/>`,
         truck: `<path d="M2.5 15.5V8.5h11v7M13.5 10.5h4.2l2.8 3v2h-2M2.5 15.5h2.2M8.7 15.5h5.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.7" cy="16" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.8" cy="16" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/>`,
-        shield: `<path d="M12 3.2l7.2 3v5.8c0 4.4-3 7.6-7.2 9-4.2-1.4-7.2-4.6-7.2-9V6.2l7.2-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 7.5v9M8.5 11.5h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>`
+        shield: `<path d="M12 3.2l7.2 3v5.8c0 4.4-3 7.6-7.2 9-4.2-1.4-7.2-4.6-7.2-9V6.2l7.2-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 7.5v9M8.5 11.5h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>`,
+        mask: `<path d="M5 6.5c2.2-1.2 4.6-1.8 7-1.8s4.8.6 7 1.8v4.8c0 4.6-3 7.8-7 9.2-4-1.4-7-4.6-7-9.2V6.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="9.2" cy="11" r="1.2" fill="currentColor"/><circle cx="14.8" cy="11" r="1.2" fill="currentColor"/><path d="M9.5 15.2c.8-.9 1.6-1.2 2.5-1.2s1.7.3 2.5 1.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>`,
+        goggles: `<rect x="3" y="8.5" width="7.2" height="7" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.8" y="8.5" width="7.2" height="7" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.2 12h3.6M4.5 8.8L6 6.2h12l1.5 2.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.6" cy="12" r="1.1" fill="currentColor"/><circle cx="17.4" cy="12" r="1.1" fill="currentColor"/>`
       };
 
       // Strictly NO green colors anywhere in gradients, glows, or rgb accents
@@ -2991,6 +3343,48 @@
           gradient: "linear-gradient(135deg, #f59e0b, #7c2d12)",
           glow: "rgba(245, 158, 11, 0.34)",
           rgb: "245, 158, 11"
+        },
+        {
+          id: "mimesis",
+          appId: 2827200,
+          covers: [
+            "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2827200/53c429fa056cf5008c3bb2f45e47431c9e738c4f/capsule_616x353.jpg",
+            "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2827200/9108c2901a1d8ddc96bc68c6c5996fcb2b777ec0/library_header_2x.jpg",
+            "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2827200/header.jpg"
+          ],
+          title: "MIMESIS",
+          price: 1.22,
+          caption: "От 1 часа",
+          tags: ["Автовыдача 24/7", "Онлайн", "Хоррор", "Steam"],
+          categories: ["auto", "online", "hour", "horror"],
+          auto: true,
+          inStock: true,
+          url: "https://funpay.com/lots/offer?id=87059773",
+          icon: "mask",
+          gradient: "linear-gradient(135deg, #6366f1, #312e81)",
+          glow: "rgba(99, 102, 241, 0.34)",
+          rgb: "99, 102, 241"
+        },
+        {
+          id: "the-outlast-trials",
+          appId: 1304930,
+          covers: [
+            "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1304930/5143547592147425e5f62ff488f5a15da18ccc56/header.jpg",
+            "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1304930/5143547592147425e5f62ff488f5a15da18ccc56/header.jpg",
+            "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1304930/header.jpg"
+          ],
+          title: "The Outlast Trials",
+          price: 1.22,
+          caption: "От 1 часа",
+          tags: ["Автовыдача 24/7", "Онлайн", "Хоррор", "Steam"],
+          categories: ["auto", "online", "hour", "horror"],
+          auto: true,
+          inStock: true,
+          url: "https://funpay.com/lots/offer?id=87060118",
+          icon: "goggles",
+          gradient: "linear-gradient(135deg, #e11d48, #4c0519)",
+          glow: "rgba(225, 29, 72, 0.34)",
+          rgb: "225, 29, 72"
         }
       ];
 
@@ -3001,7 +3395,8 @@
         category: "all",
         inStockOnly: true,
         currency: "RUB",
-        snowEnabled: true
+        snowEnabled: true,
+        festiveEnabled: true
       };
 
       const gridEl = document.getElementById("gamesGrid");
@@ -3018,6 +3413,8 @@
       const headerEl = document.querySelector(".header");
       const scrollProgressEl = document.getElementById("scrollProgress");
       const backToTopBtn = document.getElementById("backToTopBtn");
+      const nyGarlandEl = document.getElementById("nyGarland");
+      const ambientCursorGlowEl = document.getElementById("ambientCursorGlow");
 
       // Modal elements
       const modalEl = document.getElementById("howToModal");
@@ -3026,10 +3423,19 @@
       const closeHowToBtn = document.getElementById("closeHowToBtn");
       const modalDoneBtn = document.getElementById("modalDoneBtn");
 
-      // Snow toggle elements
+      // Snow & festive decor toggle elements
       const snowCanvas = document.getElementById("snowCanvas");
       const snowToggleBtn = document.getElementById("snowToggleBtn");
       const snowToggleText = document.getElementById("snowToggleText");
+      const festiveToggleBtn = document.getElementById("festiveToggleBtn");
+      const festiveToggleText = document.getElementById("festiveToggleText");
+
+      let cachedCards = [];
+      let cachedMaxScrollY = 1;
+
+      function refreshScrollMetrics() {
+        cachedMaxScrollY = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      }
 
       function escapeHtml(str) {
         return String(str).replace(/[&<>"']/g, function (ch) {
@@ -3106,6 +3512,7 @@
           : "Ориентировочный пересчёт · оплата на FunPay в ₽";
 
         if (list.length === 0) {
+          cachedCards = [];
           gridEl.innerHTML = `
             <div class="empty-state">
               <div>По выбранным параметрам игры не найдены.</div>
@@ -3127,13 +3534,15 @@
               render();
             });
           }
+          refreshScrollMetrics();
           return;
         }
 
-        gridEl.innerHTML = list.map(function (game) {
+        gridEl.innerHTML = list.map(function (game, idx) {
           const iconSvg = ICONS[game.icon] || ICONS.cube;
           const safeUrl = game.url || PROFILE_URL;
           const cardRgb = game.rgb || "180, 205, 255";
+          const imgLoading = idx < 6 ? "eager" : "lazy";
           const coverList = Array.isArray(game.covers) && game.covers.length
             ? game.covers
             : (game.appId
@@ -3158,7 +3567,7 @@
                   <svg viewBox="0 0 24 24">${iconSvg}</svg>
                 </div>
               </div>
-              ${coverPrimary ? `<img class="card-cover-img" src="${escapeHtml(coverPrimary)}" data-fallbacks="${escapeHtml(coverFallbacks)}" alt="${escapeHtml(game.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />` : ""}
+              ${coverPrimary ? `<img class="card-cover-img" src="${escapeHtml(coverPrimary)}" data-fallbacks="${escapeHtml(coverFallbacks)}" alt="${escapeHtml(game.title)}" loading="${imgLoading}" decoding="async" referrerpolicy="no-referrer" />` : ""}
               <div class="card-cover-scrim" aria-hidden="true"></div>
               <span class="status-badge"><span class="status-dot"></span><span>В наличии</span></span>
             </div>
@@ -3257,7 +3666,9 @@
           }
         });
 
+        cachedCards = Array.from(gridEl.querySelectorAll(".game-card"));
         observeRevealElements(gridEl);
+        refreshScrollMetrics();
       }
 
       /* UI Event Listeners */
@@ -3357,7 +3768,7 @@
         let targetY = window.innerHeight * 0.25;
         let currentX = targetX;
         let currentY = targetY;
-        let spotlightStarted = false;
+        let spotlightRaf = null;
         let cardGlowRaf = null;
         let lastPointerX = targetX;
         let lastPointerY = targetY;
@@ -3365,14 +3776,19 @@
         function animateSpotlight() {
           currentX += (targetX - currentX) * 0.14;
           currentY += (targetY - currentY) * 0.14;
-          document.documentElement.style.setProperty("--cursor-x", `${currentX.toFixed(1)}px`);
-          document.documentElement.style.setProperty("--cursor-y", `${currentY.toFixed(1)}px`);
-          requestAnimationFrame(animateSpotlight);
+          if (ambientCursorGlowEl) {
+            ambientCursorGlowEl.style.transform = `translate3d(${currentX.toFixed(1)}px, ${currentY.toFixed(1)}px, 0)`;
+          }
+          if (Math.abs(targetX - currentX) > 0.25 || Math.abs(targetY - currentY) > 0.25) {
+            spotlightRaf = requestAnimationFrame(animateSpotlight);
+          } else {
+            spotlightRaf = null;
+          }
         }
 
         function updateCardProximityGlow() {
           cardGlowRaf = null;
-          if (!catalogSection) return;
+          if (!catalogSection || !cachedCards.length) return;
 
           const catRect = catalogSection.getBoundingClientRect();
           const inCatalogBounds =
@@ -3383,10 +3799,12 @@
 
           if (!inCatalogBounds) return;
 
-          const cards = gridEl.querySelectorAll(".game-card");
-          for (let i = 0; i < cards.length; i++) {
-            const card = cards[i];
+          const vh = window.innerHeight;
+          for (let i = 0; i < cachedCards.length; i++) {
+            const card = cachedCards[i];
             const rect = card.getBoundingClientRect();
+            if (rect.bottom < -170 || rect.top > vh + 170) continue;
+
             const dx = Math.max(rect.left - lastPointerX, 0, lastPointerX - rect.right);
             const dy = Math.max(rect.top - lastPointerY, 0, lastPointerY - rect.bottom);
             const dist = Math.hypot(dx, dy);
@@ -3410,10 +3828,11 @@
           parallaxTargetX = (e.clientX / window.innerWidth - 0.5) * 2;
           parallaxTargetY = (e.clientY / window.innerHeight - 0.5) * 2;
 
-          if (!spotlightStarted) {
-            spotlightStarted = true;
+          if (!document.body.classList.contains("has-pointer")) {
             document.body.classList.add("has-pointer");
-            requestAnimationFrame(animateSpotlight);
+          }
+          if (!spotlightRaf) {
+            spotlightRaf = requestAnimationFrame(animateSpotlight);
           }
 
           if (!cardGlowRaf) {
@@ -3432,12 +3851,13 @@
           document.body.classList.remove("has-pointer");
           parallaxTargetX = 0;
           parallaxTargetY = 0;
-          gridEl.querySelectorAll(".game-card").forEach(function (card) {
+          for (let i = 0; i < cachedCards.length; i++) {
+            const card = cachedCards[i];
             card.style.setProperty("--border-opacity", "0");
             card.style.setProperty("--tilt-x", "0deg");
             card.style.setProperty("--tilt-y", "0deg");
             card.classList.remove("is-tilting");
-          });
+          }
         });
 
         // Subtle interactive 3D micro-tilt on desktop game cards (grid mode only)
@@ -5396,6 +5816,21 @@
       let snowRafId = null;
       let lastSnowTime = 0;
 
+      // Pre-rendered soft bokeh sprite (eliminates per-frame radial gradient allocation)
+      const bokehSprite = document.createElement("canvas");
+      bokehSprite.width = 32;
+      bokehSprite.height = 32;
+      (function () {
+        const bCtx = bokehSprite.getContext("2d");
+        const grad = bCtx.createRadialGradient(16, 16, 0, 16, 16, 16);
+        grad.addColorStop(0, "rgba(230, 236, 245, 1)");
+        grad.addColorStop(1, "rgba(230, 236, 245, 0)");
+        bCtx.fillStyle = grad;
+        bCtx.beginPath();
+        bCtx.arc(16, 16, 16, 0, Math.PI * 2);
+        bCtx.fill();
+      })();
+
       function pickParticleX() {
         return Math.random() * width;
       }
@@ -5537,13 +5972,10 @@
               ctx.arc(drawX, drawY, p.radius * 1.15, 0, Math.PI * 2);
               ctx.fill();
             } else {
-              const grad = ctx.createRadialGradient(drawX, drawY, 0, drawX, drawY, p.radius * 1.6);
-              grad.addColorStop(0, `rgba(230, 236, 245, ${alpha.toFixed(3)})`);
-              grad.addColorStop(1, "rgba(230, 236, 245, 0)");
-              ctx.fillStyle = grad;
-              ctx.beginPath();
-              ctx.arc(drawX, drawY, p.radius * 1.6, 0, Math.PI * 2);
-              ctx.fill();
+              const size = p.radius * 3.2;
+              ctx.globalAlpha = alpha;
+              ctx.drawImage(bokehSprite, drawX - size * 0.5, drawY - size * 0.5, size, size);
+              ctx.globalAlpha = 1;
             }
           } else {
             ctx.fillStyle = `rgba(230, 236, 245, ${alpha.toFixed(3)})`;
@@ -5569,6 +6001,19 @@
         }
       });
 
+      if (festiveToggleBtn) {
+        festiveToggleBtn.addEventListener("click", function () {
+          state.festiveEnabled = !state.festiveEnabled;
+          document.body.classList.toggle("ny-off", !state.festiveEnabled);
+          festiveToggleBtn.classList.toggle("is-off", !state.festiveEnabled);
+          festiveToggleBtn.setAttribute("aria-pressed", String(state.festiveEnabled));
+          if (festiveToggleText) {
+            festiveToggleText.textContent = state.festiveEnabled ? "Декор: вкл" : "Декор: выкл";
+          }
+          refreshScrollMetrics();
+        });
+      }
+
       document.addEventListener("visibilitychange", function () {
         if (!document.hidden) {
           if (state.snowEnabled && !snowRafId) {
@@ -5588,6 +6033,7 @@
           isMobileMode = window.innerWidth <= 768 || !canHover;
           initSnow();
           resizeHero3D();
+          refreshScrollMetrics();
         }, 140);
       });
 
@@ -5597,6 +6043,7 @@
       const prefersReducedMotion =
         window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let revealObserver = null;
+      let scrollTicking = false;
       let smoothScrollToY = function (destY) {
         window.scrollTo({
           top: destY,
@@ -5607,11 +6054,13 @@
 
       function updateScrollChrome() {
         const y = window.scrollY;
-        const maxY = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        const progress = Math.max(0, Math.min(1, y / maxY));
+        const progress = Math.max(0, Math.min(1, y / cachedMaxScrollY));
 
         if (headerEl) {
           headerEl.classList.toggle("is-scrolled", y > 16);
+        }
+        if (nyGarlandEl) {
+          nyGarlandEl.classList.toggle("is-paused", y > 80);
         }
         if (scrollProgressEl) {
           scrollProgressEl.style.transform = `scaleX(${progress.toFixed(4)})`;
@@ -5623,8 +6072,13 @@
       }
 
       window.addEventListener("scroll", function () {
-        if (heroVisible) refreshStageRect();
-        updateScrollChrome();
+        if (scrollTicking) return;
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+          scrollTicking = false;
+          if (heroVisible) refreshStageRect();
+          updateScrollChrome();
+        });
       }, { passive: true });
 
       function animateHeroStatCounters() {
@@ -5705,7 +6159,7 @@
 
       function initSmoothWheelScroll() {
         function maxScrollY() {
-          return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+          return Math.max(0, cachedMaxScrollY);
         }
 
         if (!canHover || prefersReducedMotion) {
@@ -5715,6 +6169,7 @@
               const targetEl = id ? document.getElementById(id) : null;
               if (!targetEl) return;
               e.preventDefault();
+              refreshScrollMetrics();
               const rect = targetEl.getBoundingClientRect();
               const dest = Math.max(0, Math.min(maxScrollY(), window.scrollY + rect.top - 68));
               window.scrollTo({
@@ -5769,6 +6224,7 @@
           else if (e.deltaMode === 2) delta *= window.innerHeight;
 
           if (!wheelRaf) {
+            refreshScrollMetrics();
             currentY = window.scrollY;
             targetY = currentY;
             lastFrameTime = performance.now() - 16;
@@ -5795,6 +6251,7 @@
             const targetEl = id ? document.getElementById(id) : null;
             if (!targetEl) return;
             e.preventDefault();
+            refreshScrollMetrics();
             currentY = window.scrollY;
             const rect = targetEl.getBoundingClientRect();
             targetY = Math.max(0, Math.min(maxScrollY(), window.scrollY + rect.top - 68));
@@ -5806,6 +6263,7 @@
         });
 
         smoothScrollToY = function (destY) {
+          refreshScrollMetrics();
           currentY = window.scrollY;
           targetY = Math.max(0, Math.min(maxScrollY(), destY));
           lastFrameTime = performance.now() - 16;
@@ -5831,6 +6289,7 @@
           startHero3D();
           render();
           observeRevealElements(document);
+          refreshScrollMetrics();
           updateScrollChrome();
           animateHeroStatCounters();
         } catch (err) {
